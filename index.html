@@ -3,250 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>buna — قريباً</title>
+  <title>buna — تجربة رقمية مصممة بوضوح</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-color: #fbfbfe;
-      --surface-color: #ffffff;
-      --border-color: #e6e2f5;
-      --text-primary: #141738;
-      --text-secondary: #5c5a7a;
-      --brand-navy: #132257;
-      --brand-violet: #582699;
-      --brand-purple: #8921b8;
-      --brand-gradient: linear-gradient(90deg, #132257 0%, #582699 52%, #8921b8 100%);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'IBM Plex Sans Arabic', sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-primary);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      padding: 2rem 1.5rem;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* هالات لونية مستوحاة من تدرج الشعار */
-    .glow-top {
-      position: absolute;
-      top: -140px;
-      right: -120px;
-      width: 440px;
-      height: 440px;
-      background: radial-gradient(circle, rgba(137, 33, 184, 0.14) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .glow-bottom {
-      position: absolute;
-      bottom: -160px;
-      left: -120px;
-      width: 480px;
-      height: 480px;
-      background: radial-gradient(circle, rgba(19, 34, 87, 0.12) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    header, main, footer {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 640px;
-      text-align: center;
-    }
-
-    header {
-      display: flex;
-      justify-content: center;
-      padding-top: 0.5rem;
-    }
-
-    /* شعار buna المدمج بالتدرج الأصلي */
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      padding: 0.35rem 0.75rem;
-      border-radius: 1rem;
-      transition: transform 0.2s ease;
-    }
-
-    .brand-logo:hover {
-      transform: translateY(-1px);
-    }
-
-    .brand-logo svg {
-      height: 44px;
-      width: auto;
-      display: block;
-    }
-
-    main {
-      margin: auto 0;
-      padding: 2rem 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.4rem;
-    }
-
-    .badge {
-      background: var(--surface-color);
-      border: 1px solid var(--border-color);
-      box-shadow: 0 4px 18px rgba(88, 38, 153, 0.06);
-      padding: 0.45rem 1.1rem;
-      border-radius: 9999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--brand-violet);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-    }
-
-    .pulse {
-      width: 7px;
-      height: 7px;
-      background: var(--brand-gradient);
-      border-radius: 50%;
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(1.25); }
-      100% { opacity: 1; transform: scale(1); }
-    }
-
-    h1 {
-      font-size: clamp(2.1rem, 5vw, 3.3rem);
-      font-weight: 700;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-      background: var(--brand-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    p {
-      font-size: 1.08rem;
-      color: var(--text-secondary);
-      line-height: 1.7;
-      max-width: 490px;
-    }
-
-    /* بطاقة نموذج الانتظار */
-    .waitlist-card {
-      width: 100%;
-      max-width: 460px;
-      background: var(--surface-color);
-      border: 1px solid var(--border-color);
-      box-shadow: 0 12px 32px rgba(19, 34, 87, 0.06);
-      border-radius: 1rem;
-      padding: 0.65rem;
-      margin-top: 0.4rem;
-    }
-
-    .waitlist-form {
-      display: flex;
-      gap: 0.5rem;
-      width: 100%;
-    }
-
-    .waitlist-form input {
-      flex: 1;
-      background: transparent;
-      border: 1px solid transparent;
-      padding: 0.75rem 0.95rem;
-      border-radius: 0.65rem;
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s, background-color 0.2s;
-    }
-
-    .waitlist-form input::placeholder {
-      color: #8e8ca8;
-    }
-
-    .waitlist-form input:focus {
-      background: #f8f7fc;
-      border-color: rgba(137, 33, 184, 0.35);
-    }
-
-    .waitlist-form button {
-      background: var(--brand-gradient);
-      color: #ffffff;
-      border: none;
-      padding: 0.78rem 1.45rem;
-      border-radius: 0.65rem;
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 6px 18px rgba(88, 38, 153, 0.22);
-      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-    }
-
-    .waitlist-form button:hover {
-      opacity: 0.96;
-      box-shadow: 0 8px 22px rgba(88, 38, 153, 0.3);
-    }
-
-    .waitlist-form button:active {
-      transform: scale(0.98);
-    }
-
-    .feedback-msg {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--brand-violet);
-      min-height: 1.4rem;
-    }
-
-    footer {
-      font-size: 0.85rem;
-      color: #7b7994;
-      padding-bottom: 0.5rem;
-    }
-
-    @media (max-width: 500px) {
-      .waitlist-card {
-        padding: 0.8rem;
-      }
-      .waitlist-form {
-        flex-direction: column;
-      }
-      .waitlist-form button {
-        width: 100%;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="glow glow-top"></div>
+  <div class="glow glow-bottom"></div>
 
-  <div class="glow-top"></div>
-  <div class="glow-bottom"></div>
-
-  <header>
+  <header class="site-header">
     <a href="#" class="brand-logo" aria-label="buna">
       <svg viewBox="0 0 220 68" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار buna">
         <defs>
@@ -268,46 +35,62 @@
         >buna</text>
       </svg>
     </a>
+    <span class="header-tagline">منصة متكاملة للأداء الحديث</span>
   </header>
 
-  <main>
-    <div class="badge">
-      <span class="pulse"></span>
-      <span>قيد التطوير والبناء</span>
-    </div>
+  <main class="container">
+    <section class="hero">
+      <div class="status-pill">
+        <span class="dot"></span>
+        <span>الجيل الجديد من البساطة والفاعلية</span>
+      </div>
 
-    <h1>نُعيد صياغة التجربة، خطوة بخطوة.</h1>
+      <h1>تجربة صُمّمت لتمنحك الوضوح والتحكم الكامل.</h1>
 
-    <p>
-      نعمل حالياً على بناء شيء جديد كلياً. تجربة مصممة بعناية لتكون أبسط وأكثر فاعلية. كن أول من يعلم عند الإطلاق.
-    </p>
+      <p class="lead">
+        تجمع <strong>buna</strong> بين دقة التصميم وسلاسة الاستخدام لتقديم بيئة عمل متوازنة تساعدك على الإنجاز بثقة وتركيز أعلى.
+      </p>
+    </section>
 
-    <div class="waitlist-card">
+    <section class="goal-selector" aria-label="ركائز التجربة">
+      <div class="goal-tabs" role="tablist">
+        <button class="goal-btn active" data-goal="speed" role="tab" aria-selected="true">
+          الأداء السلس
+        </button>
+        <button class="goal-btn" data-goal="organize" role="tab" aria-selected="false">
+          التنظيم الذكي
+        </button>
+        <button class="goal-btn" data-goal="launch" role="tab" aria-selected="false">
+          الموثوقية والمرونة
+        </button>
+      </div>
+
+      <div class="goal-panel" id="goalPanel">
+        <h2 id="goalTitle">واجهة تضع الأولويات في المقدمة</h2>
+        <p id="goalDesc">
+          تجربة خالية من التعقيد تتيح لك الوصول المباشر لما تحتاجه بأقل جهد وأعلى استجابة.
+        </p>
+      </div>
+    </section>
+
+    <section class="waitlist-section">
       <form class="waitlist-form" id="waitlistForm">
-        <input type="email" id="emailInput" placeholder="أدخل بريدك الإلكتروني..." required />
-        <button type="submit">أعلمني</button>
+        <input
+          type="email"
+          id="emailInput"
+          placeholder="أدخل بريدك الإلكتروني للانضمام..."
+          required
+        />
+        <button type="submit">ابدأ الآن</button>
       </form>
-    </div>
-    <div class="feedback-msg" id="feedbackMsg"></div>
+      <p class="feedback" id="feedbackMsg" aria-live="polite"></p>
+    </section>
   </main>
 
-  <footer>
-    &copy; 2026 buna. جميع الحقوق محفوظة.
+  <footer class="site-footer">
+    <span>&copy; 2026 buna. جميع الحقوق محفوظة.</span>
   </footer>
 
-  <script>
-    const form = document.getElementById('waitlistForm');
-    const emailInput = document.getElementById('emailInput');
-    const feedbackMsg = document.getElementById('feedbackMsg');
-
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      if (emailInput.value) {
-        feedbackMsg.textContent = 'شكراً لاهتمامك! تم تسجيل بريدك في قائمة الانتظار.';
-        emailInput.value = '';
-      }
-    });
-  </script>
-
+  <script src="app.js"></script>
 </body>
 </html>
