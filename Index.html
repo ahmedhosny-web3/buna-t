@@ -1,1 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buna — قريباً</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #09090b;
+      --surface-color: rgba(255, 255, 255, 0.03);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --accent-glow: rgba(99, 102, 241, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* إضاءة خلفية ناعمة */
+    .ambient-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 640px;
+      text-align: center;
+    }
+
+    header {
+      display: flex;
+      justify-content: center;
+      padding-top: 1rem;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #6366f1;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    main {
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .badge {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      padding: 0.4rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pulse {
+      width: 6px;
+      height: 6px;
+      background-color: #10b981;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.2); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      background: linear-gradient(to bottom, #ffffff, #a1a1aa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 480px;
+    }
+
+    /* نموذج قائمة الانتظار */
+    .waitlist-form {
+      display: flex;
+      gap: 0.5rem;
+      width: 100%;
+      max-width: 420px;
+      margin-top: 0.5rem;
+    }
+
+    .waitlist-form input {
+      flex: 1;
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      padding: 0.8rem 1rem;
+      border-radius: 0.6rem;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .waitlist-form input:focus {
+      border-color: #6366f1;
+    }
+
+    .waitlist-form button {
+      background: var(--text-primary);
+      color: var(--bg-color);
+      border: none;
+      padding: 0.8rem 1.4rem;
+      border-radius: 0.6rem;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .waitlist-form button:hover {
+      opacity: 0.9;
+    }
+
+    .waitlist-form button:active {
+      transform: scale(0.98);
+    }
+
+    .feedback-msg {
+      font-size: 0.9rem;
+      color: #10b981;
+      min-height: 1.4rem;
+    }
+
+    footer {
+      font-size: 0.85rem;
+      color: #52525b;
+      padding-bottom: 1rem;
+    }
+
+    @media (max-width: 480px) {
+      .waitlist-form {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-glow"></div>
+
+  <header>
+    <a href="#" class="logo">
+      <span class="logo-dot"></span>
+      <span>Buna</span>
+    </a>
+  </header>
+
+  <main>
+    <div class="badge">
+      <span class="pulse"></span>
+      <span>قيد التطوير والبناء</span>
+    </div>
+
+    <h1>نُعيد صياغة التجربة، خطوة بخطوة.</h1>
+
+    <p>
+      نعمل حالياً على بناء شيء جديد كلياً. تجربة مصممة بعناية لتكون أبسط وأكثر فاعلية. كن أول من يعلم عند الإطلاق.
+    </p>
+
+    <form class="waitlist-form" id="waitlistForm">
+      <input type="email" id="emailInput" placeholder="أدخل بريدك الإلكتروني..." required />
+      <button type="submit">أعلمني</button>
+    </form>
+    <div class="feedback-msg" id="feedbackMsg"></div>
+  </main>
+
+  <footer>
+    &copy; 2026 Buna. جميع الحقوق محفوظة.
+  </footer>
+
+  <script>
+    const form = document.getElementById('waitlistForm');
+    const emailInput = document.getElementById('emailInput');
+    const feedbackMsg = document.getElementById('feedbackMsg');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (emailInput.value) {
+        feedbackMsg.textContent = 'شكراً لاهتمامك! تم تسجيل بريدك في قائمة الانتظار.';
+        emailInput.value = '';
+      }
+    });
+  </script>
+
+</body>
+</html>
 
