@@ -1,1 +1,1442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>buna — Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f3fa;
+      --surface: #ffffff;
+      --soft: #efeaf9;
+      --border: #dfd8f3;
+      --text: #13183b;
+      --muted: #5d5a7c;
+      --navy: #112054;
+      --violet: #562598;
+      --grad: linear-gradient(135deg, #112054 0%, #562598 55%, #8b1fb9 100%);
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 265px 1fr;
+      min-height: 100vh;
+    }
+
+    /* القائمة الجانبية */
+    .sidebar {
+      background: var(--navy);
+      color: #fff;
+      padding: 1.15rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .brand-logo {
+      font-size: 1.65rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: linear-gradient(135deg, #7c3aed 0%, #a855f7 48%, #d8b4fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: blur(0.45px);
+      text-shadow: 0 0 16px rgba(168, 85, 247, 0.55);
+      letter-spacing: 0.5px;
+    }
+
+    .side-label {
+      font-size: 0.78rem;
+      color: #c4b5fd;
+      margin-bottom: 0.42rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .side-select, .side-input {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-radius: 0.55rem;
+      padding: 0.52rem 0.65rem;
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .side-input { cursor: text; }
+    .side-select option { color: var(--text); background: #fff; }
+    .side-input::placeholder { color: rgba(255, 255, 255, 0.65); }
+
+    .side-row { display: flex; gap: 0.35rem; margin-top: 0.45rem; }
+
+    .side-add-btn {
+      border: none;
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.68rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #7c3aed;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .side-foot {
+      margin-top: auto;
+      padding-top: 0.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .side-foot a { color: #e9d5ff; text-decoration: none; font-weight: 600; }
+
+    /* المحتوى الرئيسي */
+    .main {
+      padding: 1.15rem 1.4rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 1520px;
+      width: 100%;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .topbar h1 { font-size: 1.2rem; color: var(--navy); }
+    .topbar p { font-size: 0.83rem; color: var(--muted); }
+
+    .btn {
+      border: none;
+      border-radius: 0.55rem;
+      padding: 0.5rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary { background: var(--grad); color: #fff; }
+    .btn-light { background: var(--soft); color: var(--navy); border: 1px solid var(--border); }
+
+    .toast {
+      background: #f3e8ff;
+      border: 1px solid #d8b4fe;
+      color: var(--navy);
+      padding: 0.55rem 0.9rem;
+      border-radius: 0.65rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.95rem;
+      padding: 1.15rem;
+      display: none;
+    }
+    .panel.active { display: block; }
+
+    .team-box {
+      background: #faf8ff;
+      border: 1px solid var(--border);
+      border-radius: 0.8rem;
+      padding: 0.85rem 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-top: 0.6rem; }
+
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 0.86rem;
+      border: 1px solid var(--border);
+      border-radius: 0.55rem;
+      padding: 0.48rem 0.68rem;
+      background: #faf9fe;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus { border-color: var(--violet); }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.65rem; }
+    .pill {
+      background: var(--soft);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* كانبان */
+    .kanban {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+      margin-top: 0.95rem;
+      align-items: start;
+    }
+
+    .col {
+      background: #ece8f7;
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 0.8rem;
+    }
+
+    .col-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+    }
+    .col-head h3 { font-size: 0.94rem; color: var(--navy); }
+
+    .cnt {
+      background: #fff;
+      color: var(--violet);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .task {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 0.7rem;
+      padding: 0.75rem;
+      margin-bottom: 0.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .task.crit { border-color: #dc2626; }
+
+    .tags { display: flex; gap: 0.35rem; align-items: center; flex-wrap: wrap; }
+    .dot-bar { height: 6px; width: 34px; border-radius: 999px; }
+    .p-high { background: #dc2626; }
+    .p-medium { background: #7c3aed; }
+    .p-low { background: #0284c7; }
+    .tag-txt { font-size: 0.73rem; font-weight: 700; color: var(--muted); }
+    .crit-tag { background: #fee2e2; color: #991b1b; font-size: 0.68rem; font-weight: 700; padding: 0.08rem 0.42rem; border-radius: 999px; }
+
+    .task-title { font-size: 0.92rem; font-weight: 700; }
+    .task-meta { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); gap: 0.4rem; flex-wrap: wrap; }
+
+    .tiny {
+      border: 1px solid var(--border);
+      background: #f8f6fd;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 0.2rem 0.48rem;
+      border-radius: 0.42rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .edit-box {
+      background: #faf8ff;
+      border: 1px solid #c4b5fd;
+      border-radius: 0.6rem;
+      padding: 0.65rem;
+      margin-top: 0.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .edit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+    }
+
+    .edit-grid input, .edit-grid select {
+      padding: 0.36rem 0.5rem;
+      font-size: 0.78rem;
+      width: 100%;
+    }
+
+    /* جانت */
+    .cp-bar {
+      margin-top: 0.7rem;
+      background: #fff5f5;
+      border: 1px solid #fecaca;
+      border-radius: 0.7rem;
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: #7f1d1d;
+    }
+
+    .gantt-wrap {
+      margin-top: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.7rem;
+      overflow-x: auto;
+      background: #fff;
+    }
+
+    .gantt-grid { min-width: 1390px; }
+
+    .g-row {
+      display: grid;
+      grid-template-columns: 68px 180px 70px 80px 82px 84px 114px 104px 86px 86px 1fr;
+      border-bottom: 1px solid #e2e8f0;
+      align-items: center;
+    }
+
+    .g-head { background: #1e293b; color: #fff; font-weight: 700; font-size: 0.74rem; }
+
+    .g-cell {
+      padding: 0.46rem 0.38rem;
+      border-inline-end: 1px solid #e2e8f0;
+      font-size: 0.75rem;
+    }
+
+    .g-head .g-cell { border-inline-end-color: rgba(255, 255, 255, 0.14); text-align: center; }
+
+    .actual-inline-input {
+      width: 50px;
+      padding: 0.18rem 0.25rem;
+      font-size: 0.74rem;
+      text-align: center;
+      border-radius: 0.38rem;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+    }
+
+    .bar-color-select {
+      width: 92px;
+      padding: 0.2rem 0.3rem;
+      font-size: 0.72rem;
+      border-radius: 0.4rem;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .eval-badge {
+      display: inline-block;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .eval-ahead { background: #14532d; color: #ffffff; }
+    .eval-ontrack { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .eval-delayed { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+
+    .g-slots { display: grid; width: 100%; }
+    .g-slot {
+      border-inline-end: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 0.4rem 0.2rem;
+      text-align: center;
+      font-size: 0.71rem;
+    }
+
+    .g-track { position: relative; width: 100%; min-height: 32px; display: flex; align-items: center; }
+    .g-bar {
+      position: relative;
+      height: 16px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      border: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      overflow: visible;
+    }
+    .g-bar.crit { border: 2px solid #dc2626; }
+    .g-fill { height: 100%; border-radius: 3px; transition: width 0.2s ease; }
+    .g-lbl {
+      position: absolute;
+      inset-inline-start: calc(100% + 6px);
+      font-size: 0.7rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* البيانات والرسوم */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .kpi {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 0.8rem;
+      padding: 0.85rem;
+      text-align: center;
+    }
+    .kpi b { display: block; font-size: 1.45rem; color: var(--violet); }
+    .kpi span { font-size: 0.8rem; color: var(--muted); }
+
+    .chart-card {
+      margin-top: 1rem;
+      background: #fcfbff;
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 0.95rem;
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1fr 230px;
+      gap: 0.9rem;
+      align-items: center;
+      margin-top: 0.7rem;
+    }
+
+    canvas { width: 100%; height: 280px; display: block; }
+
+    .legend-box {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 0.7rem;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+    }
+
+    .mail-request-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .direct-mail-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.8rem;
+      border-radius: 0.65rem;
+      font-size: 0.85rem;
+    }
+
+    .direct-mail-link {
+      color: var(--violet);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; }
+      .kanban, .kpis, .chart-grid, .edit-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- القائمة الجانبية -->
+    <aside class="sidebar">
+      <div class="brand-bar">
+        <a href="index.html" class="brand-logo">buna</a>
+      </div>
+
+      <div>
+        <div class="side-label">
+          <span id="lblSections">أقسام المنصة</span>
+        </div>
+        <select class="side-select" id="sectionSelect" aria-label="أقسام المنصة">
+          <option value="kanban" id="optSecKanban">لوحة المهام (Kanban)</option>
+          <option value="gantt" id="optSecGantt">مخطط جانت (Gantt)</option>
+          <option value="analytics" id="optSecAnalytics">البيانات والرسوم البيانية</option>
+          <option value="email_request" id="optSecEmail">طلب خدمات استشارية</option>
+        </select>
+      </div>
+
+      <div>
+        <div class="side-label"><span id="lblProj">المشاريع</span></div>
+        <select class="side-select" id="projectSelect"></select>
+        <div class="side-row">
+          <input type="text" class="side-input" id="newProjInput" placeholder="اسم مشروع جديد..." />
+          <button type="button" class="side-add-btn" id="addProjBtn">+ إضافة</button>
+        </div>
+      </div>
+
+      <div class="side-foot">
+        <div><span id="lblMembersCount">أعضاء الفريق</span>: <strong id="sideTeamCount">0</strong></div>
+        <a href="index.html" id="lblHome">الصفحة الرئيسية</a>
+      </div>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">لوحة المهام (Kanban)</h1>
+          <p id="pageSub">إدارة الفريق وتوزيع المهام ومتابعة البطاقات</p>
+        </div>
+        <button type="button" class="btn btn-light" id="exportBtn">تصدير Excel</button>
+      </header>
+
+      <div class="toast" id="toastBox"></div>
+
+      <!-- القسم 1: لوحة المهام -->
+      <section class="panel active" id="panel-kanban">
+        <div class="team-box">
+          <strong style="color:var(--navy); font-size:0.95rem;" id="lblTeamTitle">فريق العمل وتوزيع المهام</strong>
+          <div class="row">
+            <input type="text" id="memberInput" placeholder="اسم عضو الفريق..." />
+            <button type="button" class="btn btn-light" id="addMemberBtn">+ إضافة عضو</button>
+          </div>
+          <div class="pills" id="membersList"></div>
+        </div>
+
+        <h2 style="font-size:1.05rem; color:var(--navy);" id="lblNewTask">إضافة مهمة جديدة</h2>
+        <form class="row" id="taskForm">
+          <input type="text" id="taskTitle" placeholder="عنوان المهمة..." required style="flex:1; min-width:160px;" />
+          <select id="taskAssignee"></select>
+          <select id="taskPriority">
+            <option value="medium" id="optMed">أولوية متوسطة</option>
+            <option value="high" id="optHigh">أولوية عالية</option>
+            <option value="low" id="optLow">أولوية منخفضة</option>
+          </select>
+          <select id="taskPred"></select>
+          <select id="taskStatus">
+            <option value="todo" id="optTodo">قيد الانتظار</option>
+            <option value="doing" id="optDoing">قيد التنفيذ</option>
+            <option value="done" id="optDone">مكتمل</option>
+          </select>
+          <select id="taskBarColor" aria-label="لون شريط جانت"></select>
+          <input type="number" id="taskActual" min="0" max="100" value="0" title="نسبة التنفيذ الفعلية %" style="width:76px;" />
+          <input type="date" id="taskStart" required />
+          <input type="date" id="taskEnd" required />
+          <button type="submit" class="btn btn-primary" id="btnAddTask">+ إضافة</button>
+        </form>
+
+        <div class="kanban">
+          <div class="col">
+            <div class="col-head"><h3 id="hTodo">قيد الانتظار</h3><span class="cnt" id="cnt-todo">0</span></div>
+            <div id="col-todo"></div>
+          </div>
+          <div class="col">
+            <div class="col-head"><h3 id="hDoing">قيد التنفيذ</h3><span class="cnt" id="cnt-doing">0</span></div>
+            <div id="col-doing"></div>
+          </div>
+          <div class="col">
+            <div class="col-head"><h3 id="hDone">مكتمل</h3><span class="cnt" id="cnt-done">0</span></div>
+            <div id="col-done"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- القسم 2: مخطط جانت -->
+      <section class="panel" id="panel-gantt">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
+          <h2 style="font-size:1.05rem; color:var(--navy);" id="lblGanttHead">مخطط جانت الزمني (Gantt)</h2>
+          <div class="row" style="margin-top:0;">
+            <label for="ganttScale" style="font-size:0.84rem; font-weight:600;" id="lblScale">المقياس:</label>
+            <select id="ganttScale">
+              <option value="weeks" id="optWeeks">بالأسابيع</option>
+              <option value="months" id="optMonths">بالشهور</option>
+            </select>
+          </div>
+        </div>
+        <div class="cp-bar" id="cpSummary"></div>
+        <div class="gantt-wrap">
+          <div class="gantt-grid" id="ganttGrid"></div>
+        </div>
+      </section>
+
+      <!-- القسم 3: البيانات والرسوم البيانية -->
+      <section class="panel" id="panel-analytics">
+        <h2 style="font-size:1.05rem; color:var(--navy);" id="lblAnalyticsHead">لوحة البيانات والرسوم البيانية</h2>
+        <div class="kpis">
+          <div class="kpi"><b id="kpiTotal">0</b><span id="kLblTotal">إجمالي المهام</span></div>
+          <div class="kpi"><b id="kpiTodo">0</b><span id="kLblTodo">قيد الانتظار</span></div>
+          <div class="kpi"><b id="kpiDoing">0</b><span id="kLblDoing">قيد التنفيذ</span></div>
+          <div class="kpi"><b id="kpiRate">0%</b><span id="kLblRate">نسبة الإنجاز</span></div>
+        </div>
+
+        <div class="chart-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
+            <strong style="color:var(--navy);" id="lblChartTitle">الرسم البياني</strong>
+            <div class="row" style="margin-top:0;">
+              <button type="button" class="btn btn-primary" id="btnBar">أعمدة (Bar)</button>
+              <button type="button" class="btn btn-light" id="btnPie">دائرة (Pie)</button>
+              <select id="chartMetric">
+                <option value="status" id="optMStatus">حسب الحالة</option>
+                <option value="priority" id="optMPrio">حسب الأولوية</option>
+              </select>
+            </div>
+          </div>
+          <div class="chart-grid">
+            <canvas id="tasksCanvas" width="720" height="280"></canvas>
+            <div class="legend-box" id="chartLegend"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- القسم 4: طلب خدمات استشارية -->
+      <section class="panel" id="panel-email_request">
+        <div class="mail-request-header">
+          <div class="direct-mail-box">
+            <strong style="color:var(--navy);" id="lblDirectEmail">البريد الإلكتروني المعتمد:</strong>
+            <a href="mailto:buna.pm@gmail.com" id="directMailLink" class="direct-mail-link">buna.pm@gmail.com</a>
+            <button type="button" class="tiny" id="copyEmailBtn">نسخ</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const KEY = 'buna_fast_v20_email_only';
+    const BUNA_EMAIL = 'buna.pm@gmail.com';
+
+    const BAR_PALETTE = [
+      { id: 'pro-blue', hex: '#2563eb', ar: 'أزرق احترافي', en: 'Pro Blue' },
+      { id: 'emerald', hex: '#059669', ar: 'أخضر زمردي', en: 'Emerald' },
+      { id: 'violet', hex: '#7c3aed', ar: 'بنفسجي', en: 'Violet' },
+      { id: 'amber', hex: '#d97706', ar: 'عنبر / برتقالي', en: 'Amber' },
+      { id: 'sky', hex: '#0284c7', ar: 'سماوي', en: 'Sky Blue' },
+      { id: 'crimson', hex: '#dc2626', ar: 'أحمر قرمزي', en: 'Crimson' },
+      { id: 'slate', hex: '#475569', ar: 'رمادي أردوازي', en: 'Slate Gray' }
+    ];
+
+    const dictMap = {
+      ar: {
+        dir: 'rtl',
+        proj: 'المشاريع', newProjPh: 'اسم مشروع جديد...', add: '+ إضافة',
+        sections: 'أقسام المنصة',
+        tabs: {
+          kanban: ['لوحة المهام (Kanban)', 'إدارة الفريق وتوزيع المهام وتعديل وتحديث البطاقات'],
+          gantt: ['مخطط جانت (Gantt)', 'جدول الأنشطة وألوان الأشرطة والنسب والتتبع وتقييم الحالة'],
+          analytics: ['البيانات والرسوم البيانية', 'تحليل المهام بالأعمدة والدوائر البيانية'],
+          email_request: ['طلب خدمات استشارية', '']
+        },
+        membersCount: 'أعضاء الفريق', home: 'الصفحة الرئيسية', export: 'تصدير Excel',
+        teamTitle: 'فريق العمل وتوزيع المهام', memberPh: 'اسم عضو الفريق...', addMember: '+ إضافة عضو',
+        noMembers: 'لا يوجد أعضاء مضافون بعد.', lead: 'مسؤول المشروع',
+        newTask: 'إضافة مهمة جديدة', taskPh: 'عنوان المهمة...', noPred: 'بدون بند سابق',
+        prio: { high: 'أولوية عالية', medium: 'أولوية متوسطة', low: 'أولوية منخفضة' },
+        st: { todo: 'قيد الانتظار', doing: 'قيد التنفيذ', done: 'مكتمل' },
+        emptyCol: 'لا توجد مهام', crit: 'مسار حرج', edit: 'تعديل', saveEdit: 'حفظ التعديل', cancelEdit: 'إلغاء', del: 'حذف',
+        editTitlePh: 'عنوان المهمة...',
+        ganttHead: 'مخطط جانت الزمني (Gantt)', scale: 'المقياس:', weeks: 'بالأسابيع', months: 'بالشهور',
+        cpLbl: 'المسار الحرج:', cpDur: 'المدة الكلية:', days: 'يوم',
+        ganttCols: ['الرمز', 'النشاط', 'المدة', '% مخطط', '% فعلي', 'التتبع', 'تقييم الحالة', 'لون الشريط', 'البداية', 'النهاية', 'الخط الزمني'],
+        evalAhead: 'متقدم',
+        evalOnTrack: 'طبقاً للمخطط',
+        evalDelayed: 'متأخر',
+        ganttEmpty: 'أضف مهاماً لعرض مخطط جانت.',
+        analyticsHead: 'لوحة البيانات والرسوم البيانية',
+        kpi: ['إجمالي المهام', 'قيد الانتظار', 'قيد التنفيذ', 'نسبة الإنجاز'],
+        chartTitle: 'الرسم البياني', bar: 'أعمدة (Bar)', pie: 'دائرة (Pie)',
+        mStatus: 'حسب الحالة', mPrio: 'حسب الأولوية', noChart: 'لا توجد مهام لعرض الرسم البياني.',
+        emailReqHead: 'طلب خدمات استشارية',
+        emailReqSub: 'يتم إرسال طلب الخدمة مباشرة عبر البريد الإلكتروني buna.pm@gmail.com.',
+        directEmail: 'البريد الإلكتروني المعتمد:',
+        copyBtn: 'نسخ',
+        copiedMsg: 'تم نسخ البريد buna.pm@gmail.com',
+        savedMsg: 'تم الحفظ بنجاح.'
+      },
+      en: {
+        dir: 'ltr',
+        proj: 'Projects', newProjPh: 'New project name...', add: '+ Add',
+        sections: 'Workspace Sections',
+        tabs: {
+          kanban: ['Kanban Board', 'Manage team, assign tasks, and edit task details or dates'],
+          gantt: ['Gantt Chart', 'Bar colors, Planned %, Actual %, Variance tracking, and Status evaluation'],
+          analytics: ['Analytics & Charts', 'Bar and Pie chart task breakdown'],
+          email_request: ['Advisory Services Request', '']
+        },
+        membersCount: 'Team Members', home: 'Home Page', export: 'Export Excel',
+        teamTitle: 'Team & Task Assignment', memberPh: 'Member name...', addMember: '+ Add Member',
+        noMembers: 'No members added yet.', lead: 'Project Lead',
+        newTask: 'Add New Task', taskPh: 'Task title...', noPred: 'No Predecessor',
+        prio: { high: 'High Priority', medium: 'Medium Priority', low: 'Low Priority' },
+        st: { todo: 'To Do', doing: 'In Progress', done: 'Done' },
+        emptyCol: 'No tasks', crit: 'Critical', edit: 'Edit', saveEdit: 'Save', cancelEdit: 'Cancel', del: 'Delete',
+        editTitlePh: 'Task title...',
+        ganttHead: 'Gantt Timeline Chart', scale: 'Scale:', weeks: 'Weeks', months: 'Months',
+        cpLbl: 'Critical Path:', cpDur: 'Total Duration:', days: 'days',
+        ganttCols: ['ID', 'Activity', 'Dur.', 'Planned %', 'Actual %', 'Tracking', 'Status Eval', 'Bar Color', 'Start', 'Finish', 'Timeline'],
+        evalAhead: 'Ahead',
+        evalOnTrack: 'On Track',
+        evalDelayed: 'Delayed',
+        ganttEmpty: 'Add tasks to render the Gantt chart.',
+        analyticsHead: 'Analytics & Charts',
+        kpi: ['Total Tasks', 'To Do', 'In Progress', 'Completion Rate'],
+        chartTitle: 'Chart View', bar: 'Bar Chart', pie: 'Pie Chart',
+        mStatus: 'By Status', mPrio: 'By Priority', noChart: 'Add tasks to view charts.',
+        emailReqHead: 'Advisory Services Request',
+        emailReqSub: 'Service requests are sent directly via email to buna.pm@gmail.com.',
+        directEmail: 'Target Email:',
+        copyBtn: 'Copy',
+        copiedMsg: 'Copied buna.pm@gmail.com',
+        savedMsg: 'Saved successfully.'
+      }
+    };
+
+    const VALID_TABS = ['kanban', 'gantt', 'analytics', 'email_request'];
+
+    let state = null;
+    try { state = JSON.parse(localStorage.getItem(KEY)); } catch (_) {}
+    if (!state || !Array.isArray(state.projects)) {
+      state = {
+        lang: 'ar',
+        tab: 'kanban',
+        scale: 'weeks',
+        chartType: 'bar',
+        chartMetric: 'status',
+        activeId: 'p_default',
+        projects: [{ id: 'p_default', name: '', members: [], tasks: [] }]
+      };
+    }
+    if (!VALID_TABS.includes(state.tab)) {
+      state.tab = 'kanban';
+    }
+
+    let editingTaskId = null;
+
+    const $ = (id) => document.getElementById(id);
+    const d = () => dictMap[state.lang] || dictMap.ar;
+    const activeProj = () => {
+      if (!state.projects.length) {
+        state.projects.push({ id: 'p_default', name: '', members: [], tasks: [] });
+        state.activeId = 'p_default';
+      }
+      return state.projects.find((p) => p.id === state.activeId) || state.projects[0];
+    };
+
+    function getBarColorObj(colorId) {
+      return BAR_PALETTE.find((c) => c.id === colorId) || BAR_PALETTE[0];
+    }
+
+    function colorOptionsHtml(selectedId) {
+      const current = getBarColorObj(selectedId).id;
+      return BAR_PALETTE.map((c) => {
+        const label = state.lang === 'en' ? c.en : c.ar;
+        return `<option value="${c.id}" ${c.id === current ? 'selected' : ''}>${label}</option>`;
+      }).join('');
+    }
+
+    function clampPct(val) {
+      const n = Number(val);
+      if (Number.isNaN(n)) return 0;
+      return Math.max(0, Math.min(100, Math.round(n)));
+    }
+
+    function getActualPct(task) {
+      if (typeof task.actualPct === 'number' && !Number.isNaN(task.actualPct)) {
+        return clampPct(task.actualPct);
+      }
+      if (task.status === 'done') return 100;
+      if (task.status === 'doing') return 50;
+      return 0;
+    }
+
+    function getPlannedPct(sMs, eMs) {
+      if (eMs <= sMs) return 100;
+      const nowMs = Date.now();
+      if (nowMs <= sMs) return 0;
+      if (nowMs >= eMs) return 100;
+      return clampPct(((nowMs - sMs) / (eMs - sMs)) * 100);
+    }
+
+    function getEvaluation(actualPct, plannedPct) {
+      const t = d();
+      if (actualPct > plannedPct) return { label: t.evalAhead, cls: 'eval-ahead' };
+      if (actualPct === plannedPct) return { label: t.evalOnTrack, cls: 'eval-ontrack' };
+      return { label: t.evalDelayed, cls: 'eval-delayed' };
+    }
+
+    function persist() {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function toast(msg) {
+      const el = $('toastBox');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toast.t);
+      toast.t = setTimeout(() => el.classList.remove('show'), 4000);
+    }
+
+    function updateTexts() {
+      const t = d();
+      $('htmlRoot').dir = t.dir;
+      $('htmlRoot').lang = state.lang;
+      $('lblProj').textContent = t.proj;
+      $('newProjInput').placeholder = t.newProjPh;
+      $('addProjBtn').textContent = t.add;
+      $('lblSections').textContent = t.sections;
+
+      $('optSecKanban').textContent = t.tabs.kanban[0];
+      $('optSecGantt').textContent = t.tabs.gantt[0];
+      $('optSecAnalytics').textContent = t.tabs.analytics[0];
+      $('optSecEmail').textContent = t.tabs.email_request[0];
+      $('sectionSelect').value = state.tab || 'kanban';
+
+      $('lblMembersCount').textContent = t.membersCount;
+      $('lblHome').textContent = t.home;
+      $('exportBtn').textContent = t.export;
+
+      const meta = t.tabs[state.tab] || t.tabs.kanban;
+      $('pageTitle').textContent = meta[0];
+      $('pageSub').textContent = meta[1];
+      $('pageSub').style.display = meta[1] ? '' : 'none';
+
+      $('lblTeamTitle').textContent = t.teamTitle;
+      $('memberInput').placeholder = t.memberPh;
+      $('addMemberBtn').textContent = t.addMember;
+      $('lblNewTask').textContent = t.newTask;
+      $('taskTitle').placeholder = t.taskPh;
+      $('optHigh').textContent = t.prio.high;
+      $('optMed').textContent = t.prio.medium;
+      $('optLow').textContent = t.prio.low;
+      $('optTodo').textContent = t.st.todo;
+      $('optDoing').textContent = t.st.doing;
+      $('optDone').textContent = t.st.done;
+      const prevBarColor = $('taskBarColor').value || 'pro-blue';
+      $('taskBarColor').innerHTML = colorOptionsHtml(prevBarColor);
+      $('btnAddTask').textContent = t.add;
+      $('hTodo').textContent = t.st.todo;
+      $('hDoing').textContent = t.st.doing;
+      $('hDone').textContent = t.st.done;
+
+      $('lblGanttHead').textContent = t.ganttHead;
+      $('lblScale').textContent = t.scale;
+      $('optWeeks').textContent = t.weeks;
+      $('optMonths').textContent = t.months;
+
+      $('lblAnalyticsHead').textContent = t.analyticsHead;
+      $('kLblTotal').textContent = t.kpi[0];
+      $('kLblTodo').textContent = t.kpi[1];
+      $('kLblDoing').textContent = t.kpi[2];
+      $('kLblRate').textContent = t.kpi[3];
+      $('lblChartTitle').textContent = t.chartTitle;
+      $('btnBar').textContent = t.bar;
+      $('btnPie').textContent = t.pie;
+      $('optMStatus').textContent = t.mStatus;
+      $('optMPrio').textContent = t.mPrio;
+
+      $('lblDirectEmail').textContent = t.directEmail;
+      $('directMailLink').textContent = BUNA_EMAIL;
+      $('directMailLink').href = `mailto:${BUNA_EMAIL}`;
+      $('copyEmailBtn').textContent = t.copyBtn;
+    }
+
+    function getCriticalData(tasks) {
+      const day = 86400000;
+      const nodes = tasks.map((task, idx) => {
+        const s = Date.parse(task.start) || Date.now();
+        const eRaw = Date.parse(task.end);
+        const e = !eRaw || eRaw < s ? s + day * 2 : eRaw;
+        const dur = Math.max(1, Math.round((e - s) / day) + 1);
+        const actualPct = getActualPct(task);
+        const plannedPct = getPlannedPct(s, e);
+        const variance = actualPct - plannedPct;
+        const barColorObj = getBarColorObj(task.barColor);
+        return {
+          task,
+          code: task.code || `A-${1010 + idx * 10}`,
+          s, e, dur,
+          actualPct,
+          plannedPct,
+          variance,
+          barColorObj,
+          chain: dur,
+          ids: [task.id]
+        };
+      });
+
+      const byId = Object.fromEntries(nodes.map((n) => [n.task.id, n]));
+      for (let pass = 0; pass < nodes.length; pass++) {
+        let moved = false;
+        for (const n of nodes) {
+          const p = byId[n.task.predecessorId];
+          if (p && p !== n && p.chain + n.dur > n.chain) {
+            n.chain = p.chain + n.dur;
+            n.ids = [...p.ids, n.task.id];
+            moved = true;
+          }
+        }
+        if (!moved) break;
+      }
+
+      let maxChain = 0;
+      let critSet = new Set();
+      for (const n of nodes) {
+        if (n.chain > maxChain) {
+          maxChain = n.chain;
+          critSet = new Set(n.ids);
+        } else if (n.chain === maxChain && maxChain > 0) {
+          n.ids.forEach((id) => critSet.add(id));
+        }
+      }
+      return { nodes, critSet, maxChain };
+    }
+
+    function renderSidebar() {
+      const proj = activeProj();
+      const namedProjects = state.projects.filter((p) => p.name && p.name.trim());
+      $('projectSelect').innerHTML = namedProjects.length
+        ? namedProjects.map((p) => `<option value="${p.id}" ${p.id === state.activeId ? 'selected' : ''}>${p.name}</option>`).join('')
+        : `<option value="${proj.id}">—</option>`;
+
+      $('sideTeamCount').textContent = proj.members.length;
+    }
+
+    function renderKanban() {
+      const t = d();
+      const proj = activeProj();
+      const { critSet } = getCriticalData(proj.tasks);
+
+      $('membersList').innerHTML = proj.members.length
+        ? proj.members.map((m) => `<span class="pill">${m}</span>`).join('')
+        : `<span style="font-size:0.82rem; color:var(--muted);">${t.noMembers}</span>`;
+
+      const assignees = [t.lead, ...proj.members];
+      $('taskAssignee').innerHTML = assignees.map((a) => `<option value="${a}">${a}</option>`).join('');
+      $('taskPred').innerHTML = `<option value="">${t.noPred}</option>` +
+        proj.tasks.map((tk, i) => `<option value="${tk.id}">${tk.code || `A-${1010 + i * 10}`} - ${tk.title}</option>`).join('');
+
+      ['todo', 'doing', 'done'].forEach((st) => {
+        const list = proj.tasks.filter((tk) => tk.status === st);
+        $(`cnt-${st}`).textContent = list.length;
+        $(`col-${st}`).innerHTML = list.length
+          ? list.map((tk) => {
+              const isC = critSet.has(tk.id);
+              const act = getActualPct(tk);
+              const barColorObj = getBarColorObj(tk.barColor);
+              const opts = assignees.map((a) => `<option value="${a}" ${a === tk.assignee ? 'selected' : ''}>${a}</option>`).join('');
+              const isEditing = editingTaskId === tk.id;
+
+              const editFormHtml = isEditing ? `
+                <div class="edit-box">
+                  <div class="edit-grid">
+                    <input type="text" id="ed-title-${tk.id}" value="${String(tk.title || '').replace(/"/g, '&quot;')}" placeholder="${t.editTitlePh}" />
+                    <select id="ed-assign-${tk.id}">${opts}</select>
+                    <select id="ed-prio-${tk.id}">
+                      <option value="high" ${tk.priority === 'high' ? 'selected' : ''}>${t.prio.high}</option>
+                      <option value="medium" ${tk.priority === 'medium' ? 'selected' : ''}>${t.prio.medium}</option>
+                      <option value="low" ${tk.priority === 'low' ? 'selected' : ''}>${t.prio.low}</option>
+                    </select>
+                    <select id="ed-st-${tk.id}">
+                      <option value="todo" ${tk.status === 'todo' ? 'selected' : ''}>${t.st.todo}</option>
+                      <option value="doing" ${tk.status === 'doing' ? 'selected' : ''}>${t.st.doing}</option>
+                      <option value="done" ${tk.status === 'done' ? 'selected' : ''}>${t.st.done}</option>
+                    </select>
+                    <select id="ed-color-${tk.id}">${colorOptionsHtml(tk.barColor)}</select>
+                    <input type="number" id="ed-act-${tk.id}" min="0" max="100" value="${act}" />
+                    <input type="date" id="ed-start-${tk.id}" value="${tk.start || ''}" />
+                    <input type="date" id="ed-end-${tk.id}" value="${tk.end || ''}" />
+                  </div>
+                  <div class="row" style="margin-top:0.1rem;">
+                    <button type="button" class="tiny" data-save-edit="${tk.id}">${t.saveEdit}</button>
+                    <button type="button" class="tiny" data-cancel-edit="${tk.id}">${t.cancelEdit}</button>
+                  </div>
+                </div>
+              ` : '';
+
+              return `
+                <div class="task ${isC ? 'crit' : ''}">
+                  <div class="tags">
+                    <span class="dot-bar p-${tk.priority}"></span>
+                    <span class="tag-txt">${t.prio[tk.priority] || t.prio.medium}</span>
+                    <span class="tag-txt">${act}%</span>
+                    <span class="tag-txt"><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${barColorObj.hex};vertical-align:middle;margin-inline-end:3px;"></i>${state.lang === 'en' ? barColorObj.en : barColorObj.ar}</span>
+                    ${isC ? `<span class="crit-tag">${t.crit}</span>` : ''}
+                  </div>
+                  <div class="task-title">${tk.title}</div>
+                  <div class="task-meta">
+                    <span>${tk.assignee}</span>
+                    <span>${tk.start || ''} → ${tk.end || ''}</span>
+                  </div>
+                  <select class="tiny" data-assign="${tk.id}">${opts}</select>
+                  <div class="row" style="margin-top:0.2rem;">
+                    ${st !== 'todo' ? `<button type="button" class="tiny" data-move="${tk.id}" data-st="todo">${t.st.todo}</button>` : ''}
+                    ${st !== 'doing' ? `<button type="button" class="tiny" data-move="${tk.id}" data-st="doing">${t.st.doing}</button>` : ''}
+                    ${st !== 'done' ? `<button type="button" class="tiny" data-move="${tk.id}" data-st="done">${t.st.done}</button>` : ''}
+                    <button type="button" class="tiny" data-edit="${tk.id}">${t.edit}</button>
+                    <button type="button" class="tiny" data-del="${tk.id}">${t.del}</button>
+                  </div>
+                  ${editFormHtml}
+                </div>
+              `;
+            }).join('')
+          : `<p style="font-size:0.8rem; color:var(--muted); text-align:center; padding:0.8rem 0;">${t.emptyCol}</p>`;
+      });
+    }
+
+    function renderGantt() {
+      const t = d();
+      const proj = activeProj();
+      const { nodes, critSet, maxChain } = getCriticalData(proj.tasks);
+      $('ganttScale').value = state.scale || 'weeks';
+
+      if (!nodes.length) {
+        $('cpSummary').innerHTML = `<span><strong>${t.cpLbl}</strong> -</span>`;
+        $('ganttGrid').innerHTML = `<div style="padding:1.2rem; text-align:center; color:var(--muted);">${t.ganttEmpty}</div>`;
+        return;
+      }
+
+      const critNames = nodes.filter((n) => critSet.has(n.task.id)).map((n) => `${n.code} (${n.task.title})`).join(' → ');
+      $('cpSummary').innerHTML = `<div><strong>${t.cpLbl}</strong> ${critNames}</div><div><strong>${t.cpDur}</strong> ${maxChain} ${t.days}</div>`;
+
+      const day = 86400000;
+      const minS = Math.min(...nodes.map((n) => n.s));
+      const maxE = Math.max(...nodes.map((n) => n.e)) + day * 7;
+      const span = Math.max(day * 7, maxE - minS);
+
+      const slots = [];
+      const cur = new Date(minS);
+      while (cur.getTime() <= maxE && slots.length < 24) {
+        if (state.scale === 'months') {
+          slots.push(cur.toLocaleDateString(state.lang === 'en' ? 'en-US' : 'ar-SA', { month: 'short', year: '2-digit' }));
+          cur.setMonth(cur.getMonth() + 1);
+        } else {
+          slots.push(`${state.lang === 'en' ? 'W' : 'أ'}${slots.length + 1}`);
+          cur.setDate(cur.getDate() + 7);
+        }
+      }
+
+      const head = `
+        <div class="g-row g-head">
+          ${t.ganttCols.slice(0, 10).map((c) => `<div class="g-cell">${c}</div>`).join('')}
+          <div class="g-slots" style="grid-template-columns:repeat(${slots.length}, 1fr);">
+            ${slots.map((s) => `<div class="g-slot">${s}</div>`).join('')}
+          </div>
+        </div>
+      `;
+
+      const body = nodes.map((n) => {
+        const left = Math.max(0, Math.min(86, ((n.s - minS) / span) * 100));
+        const width = Math.max(8, Math.min(90 - left, ((n.e - n.s + day) / span) * 100));
+        const isC = critSet.has(n.task.id);
+        const ev = getEvaluation(n.actualPct, n.plannedPct);
+        const varSign = n.variance > 0 ? `+${n.variance}%` : `${n.variance}%`;
+
+        return `
+          <div class="g-row">
+            <div class="g-cell" style="text-align:center; font-weight:700;">${n.code}</div>
+            <div class="g-cell">${n.task.title}</div>
+            <div class="g-cell" style="text-align:center;">${n.dur} ${t.days}</div>
+            <div class="g-cell" style="text-align:center; font-weight:700; color:var(--navy);">${n.plannedPct}%</div>
+            <div class="g-cell" style="text-align:center;">
+              <input type="number" min="0" max="100" class="actual-inline-input" data-gantt-actual="${n.task.id}" value="${n.actualPct}" />%
+            </div>
+            <div class="g-cell" style="text-align:center; font-weight:700;">${varSign}</div>
+            <div class="g-cell" style="text-align:center;"><span class="eval-badge ${ev.cls}">${ev.label}</span></div>
+            <div class="g-cell" style="text-align:center;">
+              <select class="bar-color-select" data-gantt-color="${n.task.id}" style="border-inline-start:4px solid ${n.barColorObj.hex};">
+                ${colorOptionsHtml(n.barColorObj.id)}
+              </select>
+            </div>
+            <div class="g-cell" style="text-align:center;">${n.task.start || '-'}</div>
+            <div class="g-cell" style="text-align:center;">${n.task.end || '-'}</div>
+            <div class="g-track">
+              <div class="g-bar ${isC ? 'crit' : ''}" style="margin-inline-start:${left}%; width:${width}%;">
+                <div class="g-fill" style="width:${n.actualPct}%; background:${n.barColorObj.hex};"></div>
+                <span class="g-lbl">${n.actualPct}%</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      $('ganttGrid').innerHTML = head + body;
+    }
+
+    function renderAnalytics() {
+      const t = d();
+      const proj = activeProj();
+      const total = proj.tasks.length;
+      const todo = proj.tasks.filter((x) => x.status === 'todo').length;
+      const doing = proj.tasks.filter((x) => x.status === 'doing').length;
+      const avgPct = total
+        ? Math.round(proj.tasks.reduce((acc, x) => acc + getActualPct(x), 0) / total)
+        : 0;
+
+      $('kpiTotal').textContent = total;
+      $('kpiTodo').textContent = todo;
+      $('kpiDoing').textContent = doing;
+      $('kpiRate').textContent = `${avgPct}%`;
+
+      $('btnBar').className = state.chartType === 'bar' ? 'btn btn-primary' : 'btn btn-light';
+      $('btnPie').className = state.chartType === 'pie' ? 'btn btn-primary' : 'btn btn-light';
+      $('chartMetric').value = state.chartMetric || 'status';
+
+      const done = proj.tasks.filter((x) => x.status === 'done').length;
+      const series = state.chartMetric === 'priority'
+        ? [
+            { label: t.prio.high, val: proj.tasks.filter((x) => x.priority === 'high').length, color: '#dc2626' },
+            { label: t.prio.medium, val: proj.tasks.filter((x) => x.priority === 'medium').length, color: '#7c3aed' },
+            { label: t.prio.low, val: proj.tasks.filter((x) => x.priority === 'low').length, color: '#0284c7' }
+          ]
+        : [
+            { label: t.st.todo, val: todo, color: '#64748b' },
+            { label: t.st.doing, val: doing, color: '#7c3aed' },
+            { label: t.st.done, val: done, color: '#112054' }
+          ];
+
+      const sum = series.reduce((a, b) => a + b.val, 0);
+      $('chartLegend').innerHTML = series.map((s) => `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span><i style="display:inline-block; width:10px; height:10px; background:${s.color}; margin-inline-end:6px;"></i>${s.label}</span>
+          <strong>${s.val} (${sum ? Math.round((s.val / sum) * 100) : 0}%)</strong>
+        </div>
+      `).join('');
+
+      const canvas = $('tasksCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (!sum) {
+        ctx.fillStyle = '#5d5a7c';
+        ctx.font = '14px "IBM Plex Sans Arabic", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(t.noChart, canvas.width / 2, canvas.height / 2);
+        return;
+      }
+
+      if (state.chartType === 'pie') {
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const r = Math.min(cx, cy) - 28;
+        let ang = -Math.PI / 2;
+        series.forEach((s) => {
+          if (!s.val) return;
+          const slice = (s.val / sum) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, r, ang, ang + slice);
+          ctx.closePath();
+          ctx.fillStyle = s.color;
+          ctx.fill();
+          ang += slice;
+        });
+      } else {
+        const maxV = Math.max(1, ...series.map((s) => s.val));
+        const barW = 105;
+        const gap = (canvas.width - series.length * barW) / (series.length + 1);
+        series.forEach((s, i) => {
+          const x = gap + i * (barW + gap);
+          const h = Math.max(4, (s.val / maxV) * 190);
+          const y = 235 - h;
+          ctx.fillStyle = s.color;
+          ctx.fillRect(x, y, barW, h);
+          ctx.fillStyle = '#13183b';
+          ctx.font = 'bold 13px "IBM Plex Sans Arabic", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${s.val}`, x + barW / 2, y - 6);
+          ctx.fillStyle = '#5d5a7c';
+          ctx.fillText(s.label, x + barW / 2, 258);
+        });
+      }
+    }
+
+    function syncTabFromHash() {
+      const h = (window.location.hash || '').replace(/^#/, '').trim();
+      if (VALID_TABS.includes(h)) {
+        state.tab = h;
+        editingTaskId = null;
+      }
+    }
+
+    function renderActiveSection() {
+      if (!VALID_TABS.includes(state.tab)) state.tab = 'kanban';
+      document.querySelector('.topbar').style.display = state.tab === 'email_request' ? 'none' : '';
+      document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === `panel-${state.tab}`));
+      updateTexts();
+      renderSidebar();
+      if (state.tab === 'kanban') renderKanban();
+      else if (state.tab === 'gantt') renderGantt();
+      else if (state.tab === 'analytics') renderAnalytics();
+      if (window.location.hash !== `#${state.tab}`) {
+        try { history.replaceState(null, '', `#${state.tab}`); } catch (_) {}
+      }
+      persist();
+    }
+
+    $('copyEmailBtn').addEventListener('click', () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(BUNA_EMAIL).catch(() => {});
+      }
+      toast(d().copiedMsg);
+    });
+
+    $('sectionSelect').addEventListener('change', (e) => {
+      state.tab = VALID_TABS.includes(e.target.value) ? e.target.value : 'kanban';
+      editingTaskId = null;
+      renderActiveSection();
+    });
+
+    window.addEventListener('hashchange', () => {
+      syncTabFromHash();
+      renderActiveSection();
+    });
+
+    $('addProjBtn').addEventListener('click', () => {
+      const name = $('newProjInput').value.trim();
+      if (!name) return;
+      const id = 'p' + Date.now();
+      state.projects = state.projects.filter((p) => p.name && p.name.trim());
+      state.projects.push({ id, name, members: [], tasks: [] });
+      state.activeId = id;
+      editingTaskId = null;
+      $('newProjInput').value = '';
+      renderActiveSection();
+      toast(d().savedMsg);
+    });
+
+    $('projectSelect').addEventListener('change', (e) => {
+      state.activeId = e.target.value;
+      editingTaskId = null;
+      renderActiveSection();
+    });
+
+    $('addMemberBtn').addEventListener('click', () => {
+      const name = $('memberInput').value.trim();
+      if (!name) return;
+      activeProj().members.push(name);
+      $('memberInput').value = '';
+      renderActiveSection();
+      toast(d().savedMsg);
+    });
+
+    $('taskForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = $('taskTitle').value.trim();
+      if (!title) return;
+      const proj = activeProj();
+      const stVal = $('taskStatus').value;
+      const rawAct = $('taskActual').value;
+      const actualPct = rawAct !== '' ? clampPct(rawAct) : (stVal === 'done' ? 100 : (stVal === 'doing' ? 50 : 0));
+      const barColor = getBarColorObj($('taskBarColor').value).id;
+
+      proj.tasks.push({
+        id: 't' + Date.now(),
+        code: `A-${1010 + proj.tasks.length * 10}`,
+        title,
+        assignee: $('taskAssignee').value,
+        priority: $('taskPriority').value,
+        predecessorId: $('taskPred').value,
+        status: stVal,
+        barColor,
+        actualPct,
+        start: $('taskStart').value,
+        end: $('taskEnd').value
+      });
+      $('taskTitle').value = '';
+      $('taskActual').value = '0';
+      renderActiveSection();
+      toast(d().savedMsg);
+    });
+
+    $('panel-kanban').addEventListener('change', (e) => {
+      const sel = e.target.closest('[data-assign]');
+      if (!sel) return;
+      const tk = activeProj().tasks.find((x) => x.id === sel.dataset.assign);
+      if (tk) { tk.assignee = sel.value; persist(); }
+    });
+
+    $('panel-kanban').addEventListener('click', (e) => {
+      const editBtn = e.target.closest('[data-edit]');
+      if (editBtn) {
+        editingTaskId = editBtn.dataset.edit;
+        renderKanban();
+        return;
+      }
+
+      const cancelBtn = e.target.closest('[data-cancel-edit]');
+      if (cancelBtn) {
+        editingTaskId = null;
+        renderKanban();
+        return;
+      }
+
+      const saveEditBtn = e.target.closest('[data-save-edit]');
+      if (saveEditBtn) {
+        const id = saveEditBtn.dataset.saveEdit;
+        const tk = activeProj().tasks.find((x) => x.id === id);
+        if (tk) {
+          const newTitle = ($(`ed-title-${id}`)?.value || '').trim();
+          if (newTitle) tk.title = newTitle;
+          tk.assignee = $(`ed-assign-${id}`)?.value || tk.assignee;
+          tk.priority = $(`ed-prio-${id}`)?.value || tk.priority;
+          tk.status = $(`ed-st-${id}`)?.value || tk.status;
+          tk.barColor = getBarColorObj($(`ed-color-${id}`)?.value).id;
+          tk.start = $(`ed-start-${id}`)?.value || tk.start;
+          tk.end = $(`ed-end-${id}`)?.value || tk.end;
+          tk.actualPct = clampPct($(`ed-act-${id}`)?.value);
+          editingTaskId = null;
+          renderActiveSection();
+          toast(d().savedMsg);
+        }
+        return;
+      }
+
+      const mv = e.target.closest('[data-move]');
+      if (mv) {
+        const tk = activeProj().tasks.find((x) => x.id === mv.dataset.move);
+        if (tk) {
+          tk.status = mv.dataset.st;
+          if (tk.status === 'done' && getActualPct(tk) < 100) tk.actualPct = 100;
+          renderActiveSection();
+        }
+        return;
+      }
+      const dl = e.target.closest('[data-del]');
+      if (dl) {
+        const proj = activeProj();
+        if (editingTaskId === dl.dataset.del) editingTaskId = null;
+        proj.tasks = proj.tasks.filter((x) => x.id !== dl.dataset.del);
+        renderActiveSection();
+      }
+    });
+
+    $('panel-gantt').addEventListener('change', (e) => {
+      const actInp = e.target.closest('[data-gantt-actual]');
+      if (actInp) {
+        const tk = activeProj().tasks.find((x) => x.id === actInp.dataset.ganttActual);
+        if (tk) {
+          tk.actualPct = clampPct(actInp.value);
+          if (tk.actualPct === 100) tk.status = 'done';
+          else if (tk.actualPct > 0 && tk.status === 'todo') tk.status = 'doing';
+          renderGantt();
+          persist();
+        }
+        return;
+      }
+
+      const colSel = e.target.closest('[data-gantt-color]');
+      if (colSel) {
+        const tk = activeProj().tasks.find((x) => x.id === colSel.dataset.ganttColor);
+        if (tk) {
+          tk.barColor = getBarColorObj(colSel.value).id;
+          renderGantt();
+          persist();
+        }
+      }
+    });
+
+    $('ganttScale').addEventListener('change', (e) => {
+      state.scale = e.target.value;
+      renderActiveSection();
+    });
+
+    $('btnBar').addEventListener('click', () => { state.chartType = 'bar'; renderActiveSection(); });
+    $('btnPie').addEventListener('click', () => { state.chartType = 'pie'; renderActiveSection(); });
+    $('chartMetric').addEventListener('change', (e) => { state.chartMetric = e.target.value; renderActiveSection(); });
+
+    $('exportBtn').addEventListener('click', () => {
+      const proj = activeProj();
+      const { nodes } = getCriticalData(proj.tasks);
+      const rows = [['Code', 'Task', 'Assignee', 'Priority', 'Status', 'Bar Color', 'Planned %', 'Actual %', 'Tracking', 'Evaluation', 'Start', 'End']];
+      nodes.forEach((n) => {
+        const ev = getEvaluation(n.actualPct, n.plannedPct).label;
+        const colorName = state.lang === 'en' ? n.barColorObj.en : n.barColorObj.ar;
+        rows.push([
+          n.code, n.task.title, n.task.assignee, n.task.priority, n.task.status,
+          colorName, `${n.plannedPct}%`, `${n.actualPct}%`, `${n.variance}%`, ev, n.task.start, n.task.end
+        ]);
+      });
+      const csv = '\uFEFF' + rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const fileBase = (proj.name && proj.name.trim()) ? proj.name.trim() : 'buna-tasks';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = `${fileBase}.csv`;
+      a.click();
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === KEY && e.newValue) {
+        try {
+          const next = JSON.parse(e.newValue);
+          if (next && (next.lang === 'ar' || next.lang === 'en')) {
+            state.lang = next.lang;
+            renderActiveSection();
+          }
+        } catch (_) {}
+      }
+    });
+
+    syncTabFromHash();
+    $('taskStart').value = '2026-12-08';
+    $('taskEnd').value = '2026-12-15';
+    renderActiveSection();
+  </script>
+</body>
+  </html>
