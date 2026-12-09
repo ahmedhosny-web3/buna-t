@@ -182,20 +182,24 @@
 
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <script>
-    Pi.init({ version: "2.0", sandbox: true });
-
     function onIncompletePayment(payment) { console.log(payment); }
 
     async function login() {
       try {
+        if (typeof Pi === "undefined") {
+          alert("Pi SDK not loaded. Open the app from Pi Browser.");
+          return;
+        }
+        Pi.init({ version: "2.0", sandbox: true });
         const auth = await Pi.authenticate(["username", "payments"], onIncompletePayment);
-        await fetch("/api/me", {
+        const r = await fetch("/api/me", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ accessToken: auth.accessToken }),
         });
+        if (!r.ok) alert("Server error: " + r.status);
       } catch (e) {
-        console.log("Pi login error", e);
+        alert("Pi error: " + (e && e.message ? e.message : e));
       }
     }
 
