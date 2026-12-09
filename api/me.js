@@ -6,5 +6,6 @@ export default async function handler(req, res) {
   });
 
   const user = await r.json();
+  console.log("PI_USER", user.uid, user.username);
   res.status(r.status).json(user);
 }
