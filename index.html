@@ -7,8 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-  <!-- Pi Network SDK -->
-  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
       --bg: #f4f3fa;
@@ -36,35 +34,47 @@
     .nav {
       background: var(--navy);
       color: #ffffff;
-      padding: 0.9rem 1.6rem;
+      padding: 0.72rem 1.6rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
     }
 
-    .brand-logo {
-      font-size: 1.7rem;
-      font-weight: 700;
+    /* الشعار في يمين الصفحة */
+    .brand-logo-link {
+      display: inline-flex;
+      align-items: center;
       text-decoration: none;
-      background: linear-gradient(135deg, #7c3aed 0%, #a855f7 48%, #d8b4fe 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: blur(0.45px);
-      text-shadow: 0 0 16px rgba(168, 85, 247, 0.55);
-      letter-spacing: 0.5px;
+      padding: 0.15rem 0.25rem;
+      border-radius: 0.55rem;
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
+    .brand-logo-link:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .brand-logo-svg {
+      height: 44px;
+      width: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    /* زر تغيير اللغة في يسار الصفحة */
     .lang-btn {
       border: 1px solid rgba(255, 255, 255, 0.32);
       background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
       border-radius: 0.5rem;
-      padding: 0.32rem 0.75rem;
+      padding: 0.34rem 0.8rem;
       font-family: inherit;
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .lang-btn:hover {
@@ -109,9 +119,6 @@
     .btn {
       display: inline-block;
       text-decoration: none;
-      border: none;
-      cursor: pointer;
-      font-family: inherit;
       border-radius: 0.65rem;
       padding: 0.65rem 1.2rem;
       font-weight: 600;
@@ -121,63 +128,6 @@
     .btn-primary {
       background: var(--grad);
       color: #ffffff;
-    }
-
-    .btn-soft {
-      background: var(--soft);
-      color: var(--violet);
-      border: 1px solid var(--border);
-    }
-
-    .pi-box {
-      margin-top: 0.6rem;
-      background: var(--soft);
-      border: 1px solid var(--border);
-      border-radius: 0.85rem;
-      padding: 1rem 1.2rem;
-      font-size: 0.9rem;
-    }
-
-    .pi-status {
-      font-weight: 600;
-      color: var(--navy);
-      margin-bottom: 0.4rem;
-    }
-
-    .pi-meta-line {
-      margin-top: 0.35rem;
-    }
-
-    .pi-uid-row {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-      margin-top: 0.45rem;
-    }
-
-    .pi-uid-code {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 0.5rem;
-      padding: 0.45rem 0.75rem;
-      font-family: monospace;
-      font-size: 0.85rem;
-      color: var(--text);
-      word-break: break-all;
-      direction: ltr;
-    }
-
-    .copy-btn {
-      background: var(--violet);
-      color: #ffffff;
-      border: none;
-      border-radius: 0.5rem;
-      padding: 0.45rem 0.85rem;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
     }
 
     .features {
@@ -207,12 +157,67 @@
 
     @media (max-width: 820px) {
       .features { grid-template-columns: 1fr; }
+      .brand-logo-svg { height: 38px; }
     }
   </style>
 </head>
 <body>
   <header class="nav">
-    <a href="index.html" class="brand-logo">buna</a>
+    <a href="index.html" class="brand-logo-link" aria-label="buna — Manage Projects. Build Better.">
+      <svg class="brand-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 420" role="img" aria-label="buna — Manage Projects. Build Better.">
+        <defs>
+          <linearGradient id="buna-text-grad-home" x1="100" y1="60" x2="830" y2="330" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#f3e8ff"/>
+            <stop offset="0.38" stop-color="#c084fc"/>
+            <stop offset="0.72" stop-color="#8b1fb9"/>
+            <stop offset="1" stop-color="#562598"/>
+          </linearGradient>
+          <linearGradient id="buna-frame-grad-home" x1="0" y1="44" x2="0" y2="155" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#a855f7"/>
+            <stop offset="1" stop-color="#562598" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Gantt board above "una" -->
+        <g>
+          <path d="M310 155 V70 A26 26 0 0 1 336 44 H604 A26 26 0 0 1 630 70 V155"
+                fill="none" stroke="url(#buna-frame-grad-home)" stroke-width="8"/>
+          <g stroke="url(#buna-frame-grad-home)" stroke-width="3" opacity="0.55">
+            <path d="M390 52 V150"/><path d="M470 52 V150"/><path d="M550 52 V150"/>
+          </g>
+          <rect x="335" y="66" width="120" height="20" rx="6" fill="#8b1fb9"/>
+          <rect x="410" y="98" width="120" height="20" rx="6" fill="#562598"/>
+          <rect x="485" y="130" width="120" height="20" rx="6" fill="#c084fc"/>
+        </g>
+
+        <!-- Formal "b": straight stem + geometric bowl -->
+        <g fill="url(#buna-text-grad-home)">
+          <rect x="100" y="60" width="34" height="270" rx="4"/>
+          <path fill-rule="evenodd"
+                d="M180 170 A80 80 0 1 1 179.99 170 Z M180 204 A46 46 0 1 0 180.01 204 Z"/>
+        </g>
+        <!-- </> inside the bowl -->
+        <g fill="none" stroke="#f3e8ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M161 238 L149 250 L161 262"/>
+          <path d="M185 234 L175 266"/>
+          <path d="M199 238 L211 250 L199 262"/>
+        </g>
+
+        <!-- "una" -->
+        <g fill="none" stroke="url(#buna-text-grad-home)" stroke-width="34" stroke-linecap="butt">
+          <path d="M307 170 V250 A63 63 0 0 0 433 250 M433 170 V330"/>
+          <path d="M497 170 V330 M497 250 A63 63 0 0 1 623 250 V330"/>
+          <circle cx="750" cy="250" r="63"/>
+          <path d="M813 170 V330"/>
+        </g>
+
+        <!-- Tagline -->
+        <text x="465" y="392" text-anchor="middle"
+              font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+              font-size="25" letter-spacing="5" fill="#d8b4fe">Manage Projects. Build Better.</text>
+      </svg>
+    </a>
+
     <button type="button" class="lang-btn" id="homeLangBtn">EN</button>
   </header>
 
@@ -224,21 +229,6 @@
       </p>
       <div class="actions">
         <a href="dashboard.html" class="btn btn-primary" id="openDashBtn">فتح لوحة العمل</a>
-        <button type="button" class="btn btn-soft" id="piConnectBtn">ربط حساب Pi</button>
-      </div>
-
-      <!-- Pi Authentication & UID Box -->
-      <div class="pi-box" id="piBox">
-        <div class="pi-status" id="piStatus">جاري الاتصال بشبكة Pi...</div>
-        <div id="piUserDetails" style="display: none;">
-          <div class="pi-meta-line"><strong id="piUserLabel">المستخدم:</strong> <span id="piUsername">-</span></div>
-          <div class="pi-meta-line"><strong id="piWalletLabel">المحفظة:</strong> <span class="pi-uid-code" id="piWalletValue">-</span></div>
-          <div class="pi-uid-row">
-            <strong>UID:</strong>
-            <span class="pi-uid-code" id="piUidValue">-</span>
-            <button type="button" class="copy-btn" id="copyUidBtn">نسخ UID</button>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -270,11 +260,6 @@
         heroTitle: 'منصة buna لإدارة المشاريع والخدمات الاستشارية',
         heroDesc: 'مساحة عمل متكاملة لمتابعة المهام، تنظيم الجداول الزمنية ومخطط جانت، قراءة المؤشرات البيانية، واستقبال طلبات الخدمات الاستشارية.',
         openDash: 'فتح لوحة العمل',
-        piConnect: 'ربط حساب Pi',
-        piUserLabel: 'المستخدم:',
-        piWalletLabel: 'المحفظة:',
-        copyUid: 'نسخ UID',
-        copiedUid: 'تم النسخ!',
         f1Title: 'لوحة المهام (Kanban)',
         f1Desc: 'إدارة أعضاء الفريق وتوزيع المهام ومتابعة حالتها بين الانتظار والتنفيذ والإنجاز.',
         f2Title: 'مخطط جانت والمسار الحرج',
@@ -290,11 +275,6 @@
         heroTitle: 'buna Project & Advisory Workspace',
         heroDesc: 'An integrated workspace for task tracking, Gantt schedules, analytics charts, and advisory service requests.',
         openDash: 'Open Workspace',
-        piConnect: 'Connect Pi Account',
-        piUserLabel: 'User:',
-        piWalletLabel: 'Wallet:',
-        copyUid: 'Copy UID',
-        copiedUid: 'Copied!',
         f1Title: 'Kanban Board',
         f1Desc: 'Manage team members, assign tasks, and track progress across To Do, In Progress, and Done.',
         f2Title: 'Gantt & Critical Path',
@@ -345,10 +325,6 @@
       document.getElementById('heroTitle').textContent = t.heroTitle;
       document.getElementById('heroDesc').textContent = t.heroDesc;
       document.getElementById('openDashBtn').textContent = t.openDash;
-      document.getElementById('piConnectBtn').textContent = t.piConnect;
-      document.getElementById('piUserLabel').textContent = t.piUserLabel;
-      document.getElementById('piWalletLabel').textContent = t.piWalletLabel;
-      document.getElementById('copyUidBtn').textContent = t.copyUid;
       document.getElementById('f1Title').textContent = t.f1Title;
       document.getElementById('f1Desc').textContent = t.f1Desc;
       document.getElementById('f2Title').textContent = t.f2Title;
@@ -372,52 +348,6 @@
     });
 
     applyHomeLang(appState.lang);
-
-    // --- Pi Network SDK Integration ---
-    function onIncompletePaymentFound(payment) {
-      console.log('Incomplete Pi payment found:', payment);
-    }
-
-    async function authenticatePiUser() {
-      const statusEl = document.getElementById('piStatus');
-      const detailsEl = document.getElementById('piUserDetails');
-      const isAr = (appState.lang || 'ar') === 'ar';
-
-      if (!window.Pi) {
-        statusEl.textContent = isAr
-          ? 'يرجى فتح التطبيق من داخل متصفح Pi Browser لتفعيل الربط.'
-          : 'Please open this app inside Pi Browser to connect.';
-        return;
-      }
-
-      try {
-        statusEl.textContent = isAr ? 'جاري طلب صلاحية الدخول والمحفظة من Pi...' : 'Requesting Pi authentication & wallet scope...';
-        window.Pi.init({ version: '2.0', sandbox: false });
-        const auth = await window.Pi.authenticate(['username', 'payments', 'wallet_address'], onIncompletePaymentFound);
-
-        statusEl.textContent = isAr ? 'تم ربط حساب Pi والمحفظة بنجاح ✓' : 'Pi account & wallet connected ✓';
-        document.getElementById('piUsername').textContent = auth.user.username || '-';
-        document.getElementById('piWalletValue').textContent = auth.user.wallet_address || (isAr ? 'غير متوفر' : 'Not provided');
-        document.getElementById('piUidValue').textContent = auth.user.uid || '-';
-        detailsEl.style.display = 'block';
-      } catch (err) {
-        statusEl.textContent = (isAr ? 'تعذّر الربط: ' : 'Auth failed: ') + (err && err.message ? err.message : JSON.stringify(err));
-      }
-    }
-
-    document.getElementById('piConnectBtn').addEventListener('click', authenticatePiUser);
-
-    document.getElementById('copyUidBtn').addEventListener('click', () => {
-      const uid = document.getElementById('piUidValue').textContent;
-      if (!uid || uid === '-') return;
-      navigator.clipboard.writeText(uid);
-      const t = homeDict[appState.lang] || homeDict.ar;
-      const btn = document.getElementById('copyUidBtn');
-      btn.textContent = t.copiedUid;
-      setTimeout(() => { btn.textContent = t.copyUid; }, 1800);
-    });
-
-    window.addEventListener('load', authenticatePiUser);
   </script>
 </body>
 </html>
