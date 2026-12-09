@@ -7,6 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Pi Network SDK -->
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
       --bg: #f4f3fa;
@@ -107,6 +109,9 @@
     .btn {
       display: inline-block;
       text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
       border-radius: 0.65rem;
       padding: 0.65rem 1.2rem;
       font-weight: 600;
@@ -116,6 +121,59 @@
     .btn-primary {
       background: var(--grad);
       color: #ffffff;
+    }
+
+    .btn-soft {
+      background: var(--soft);
+      color: var(--violet);
+      border: 1px solid var(--border);
+    }
+
+    .pi-box {
+      margin-top: 0.6rem;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1rem 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    .pi-status {
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+
+    .pi-uid-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-top: 0.45rem;
+    }
+
+    .pi-uid-code {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.75rem;
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: var(--text);
+      word-break: break-all;
+      direction: ltr;
+    }
+
+    .copy-btn {
+      background: var(--violet);
+      color: #ffffff;
+      border: none;
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     .features {
@@ -162,6 +220,20 @@
       </p>
       <div class="actions">
         <a href="dashboard.html" class="btn btn-primary" id="openDashBtn">فتح لوحة العمل</a>
+        <button type="button" class="btn btn-soft" id="piConnectBtn">ربط حساب Pi</button>
+      </div>
+
+      <!-- Pi Authentication & UID Box -->
+      <div class="pi-box" id="piBox">
+        <div class="pi-status" id="piStatus">جاري الاتصال بشبكة Pi...</div>
+        <div id="piUserDetails" style="display: none;">
+          <div><strong id="piUserLabel">المستخدم:</strong> <span id="piUsername">-</span></div>
+          <div class="pi-uid-row">
+            <strong>UID:</strong>
+            <span class="pi-uid-code" id="piUidValue">-</span>
+            <button type="button" class="copy-btn" id="copyUidBtn">نسخ UID</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -193,6 +265,10 @@
         heroTitle: 'منصة buna لإدارة المشاريع والخدمات الاستشارية',
         heroDesc: 'مساحة عمل متكاملة لمتابعة المهام، تنظيم الجداول الزمنية ومخطط جانت، قراءة المؤشرات البيانية، واستقبال طلبات الخدمات الاستشارية.',
         openDash: 'فتح لوحة العمل',
+        piConnect: 'ربط حساب Pi',
+        piUserLabel: 'المستخدم:',
+        copyUid: 'نسخ UID',
+        copiedUid: 'تم النسخ!',
         f1Title: 'لوحة المهام (Kanban)',
         f1Desc: 'إدارة أعضاء الفريق وتوزيع المهام ومتابعة حالتها بين الانتظار والتنفيذ والإنجاز.',
         f2Title: 'مخطط جانت والمسار الحرج',
@@ -208,6 +284,10 @@
         heroTitle: 'buna Project & Advisory Workspace',
         heroDesc: 'An integrated workspace for task tracking, Gantt schedules, analytics charts, and advisory service requests.',
         openDash: 'Open Workspace',
+        piConnect: 'Connect Pi Account',
+        piUserLabel: 'User:',
+        copyUid: 'Copy UID',
+        copiedUid: 'Copied!',
         f1Title: 'Kanban Board',
         f1Desc: 'Manage team members, assign tasks, and track progress across To Do, In Progress, and Done.',
         f2Title: 'Gantt & Critical Path',
@@ -258,6 +338,9 @@
       document.getElementById('heroTitle').textContent = t.heroTitle;
       document.getElementById('heroDesc').textContent = t.heroDesc;
       document.getElementById('openDashBtn').textContent = t.openDash;
+      document.getElementById('piConnectBtn').textContent = t.piConnect;
+      document.getElementById('piUserLabel').textContent = t.piUserLabel;
+      document.getElementById('copyUidBtn').textContent = t.copyUid;
       document.getElementById('f1Title').textContent = t.f1Title;
       document.getElementById('f1Desc').textContent = t.f1Desc;
       document.getElementById('f2Title').textContent = t.f2Title;
@@ -281,6 +364,51 @@
     });
 
     applyHomeLang(appState.lang);
+
+    // --- Pi Network SDK Integration ---
+    function onIncompletePaymentFound(payment) {
+      console.log('Incomplete Pi payment found:', payment);
+    }
+
+    async function authenticatePiUser() {
+      const statusEl = document.getElementById('piStatus');
+      const detailsEl = document.getElementById('piUserDetails');
+      const isAr = (appState.lang || 'ar') === 'ar';
+
+      if (!window.Pi) {
+        statusEl.textContent = isAr
+          ? 'يرجى فتح التطبيق من داخل متصفح Pi Browser لتفعيل الربط.'
+          : 'Please open this app inside Pi Browser to connect.';
+        return;
+      }
+
+      try {
+        statusEl.textContent = isAr ? 'جاري طلب صلاحية الدخول من Pi...' : 'Requesting Pi authentication...';
+        window.Pi.init({ version: '2.0', sandbox: false });
+        const auth = await window.Pi.authenticate(['username', 'payments'], onIncompletePaymentFound);
+
+        statusEl.textContent = isAr ? 'تم ربط حساب Pi بنجاح ✓' : 'Pi account connected ✓';
+        document.getElementById('piUsername').textContent = auth.user.username;
+        document.getElementById('piUidValue').textContent = auth.user.uid;
+        detailsEl.style.display = 'block';
+      } catch (err) {
+        statusEl.textContent = (isAr ? 'تعذّر الربط: ' : 'Auth failed: ') + (err && err.message ? err.message : JSON.stringify(err));
+      }
+    }
+
+    document.getElementById('piConnectBtn').addEventListener('click', authenticatePiUser);
+
+    document.getElementById('copyUidBtn').addEventListener('click', () => {
+      const uid = document.getElementById('piUidValue').textContent;
+      if (!uid || uid === '-') return;
+      navigator.clipboard.writeText(uid);
+      const t = homeDict[appState.lang] || homeDict.ar;
+      const btn = document.getElementById('copyUidBtn');
+      btn.textContent = t.copiedUid;
+      setTimeout(() => { btn.textContent = t.copyUid; }, 1800);
+    });
+
+    window.addEventListener('load', authenticatePiUser);
   </script>
 </body>
 </html>
