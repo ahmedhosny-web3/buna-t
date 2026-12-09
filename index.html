@@ -144,6 +144,10 @@
       margin-bottom: 0.4rem;
     }
 
+    .pi-meta-line {
+      margin-top: 0.35rem;
+    }
+
     .pi-uid-row {
       display: flex;
       align-items: center;
@@ -227,7 +231,8 @@
       <div class="pi-box" id="piBox">
         <div class="pi-status" id="piStatus">جاري الاتصال بشبكة Pi...</div>
         <div id="piUserDetails" style="display: none;">
-          <div><strong id="piUserLabel">المستخدم:</strong> <span id="piUsername">-</span></div>
+          <div class="pi-meta-line"><strong id="piUserLabel">المستخدم:</strong> <span id="piUsername">-</span></div>
+          <div class="pi-meta-line"><strong id="piWalletLabel">المحفظة:</strong> <span class="pi-uid-code" id="piWalletValue">-</span></div>
           <div class="pi-uid-row">
             <strong>UID:</strong>
             <span class="pi-uid-code" id="piUidValue">-</span>
@@ -267,6 +272,7 @@
         openDash: 'فتح لوحة العمل',
         piConnect: 'ربط حساب Pi',
         piUserLabel: 'المستخدم:',
+        piWalletLabel: 'المحفظة:',
         copyUid: 'نسخ UID',
         copiedUid: 'تم النسخ!',
         f1Title: 'لوحة المهام (Kanban)',
@@ -286,6 +292,7 @@
         openDash: 'Open Workspace',
         piConnect: 'Connect Pi Account',
         piUserLabel: 'User:',
+        piWalletLabel: 'Wallet:',
         copyUid: 'Copy UID',
         copiedUid: 'Copied!',
         f1Title: 'Kanban Board',
@@ -340,6 +347,7 @@
       document.getElementById('openDashBtn').textContent = t.openDash;
       document.getElementById('piConnectBtn').textContent = t.piConnect;
       document.getElementById('piUserLabel').textContent = t.piUserLabel;
+      document.getElementById('piWalletLabel').textContent = t.piWalletLabel;
       document.getElementById('copyUidBtn').textContent = t.copyUid;
       document.getElementById('f1Title').textContent = t.f1Title;
       document.getElementById('f1Desc').textContent = t.f1Desc;
@@ -383,13 +391,14 @@
       }
 
       try {
-        statusEl.textContent = isAr ? 'جاري طلب صلاحية الدخول من Pi...' : 'Requesting Pi authentication...';
+        statusEl.textContent = isAr ? 'جاري طلب صلاحية الدخول والمحفظة من Pi...' : 'Requesting Pi authentication & wallet scope...';
         window.Pi.init({ version: '2.0', sandbox: false });
-        const auth = await window.Pi.authenticate(['username', 'payments'], onIncompletePaymentFound);
+        const auth = await window.Pi.authenticate(['username', 'payments', 'wallet_address'], onIncompletePaymentFound);
 
-        statusEl.textContent = isAr ? 'تم ربط حساب Pi بنجاح ✓' : 'Pi account connected ✓';
-        document.getElementById('piUsername').textContent = auth.user.username;
-        document.getElementById('piUidValue').textContent = auth.user.uid;
+        statusEl.textContent = isAr ? 'تم ربط حساب Pi والمحفظة بنجاح ✓' : 'Pi account & wallet connected ✓';
+        document.getElementById('piUsername').textContent = auth.user.username || '-';
+        document.getElementById('piWalletValue').textContent = auth.user.wallet_address || (isAr ? 'غير متوفر' : 'Not provided');
+        document.getElementById('piUidValue').textContent = auth.user.uid || '-';
         detailsEl.style.display = 'block';
       } catch (err) {
         statusEl.textContent = (isAr ? 'تعذّر الربط: ' : 'Auth failed: ') + (err && err.message ? err.message : JSON.stringify(err));
