@@ -32,7 +32,7 @@
 
     .layout {
       display: grid;
-      grid-template-columns: 265px 1fr;
+      grid-template-columns: 285px 1fr;
       min-height: 100vh;
     }
 
@@ -43,21 +43,22 @@
       padding: 1.15rem 0.95rem;
       display: flex;
       flex-direction: column;
-      gap: 1.15rem;
+      gap: 1.1rem;
       position: sticky;
       top: 0;
       height: 100vh;
       overflow-y: auto;
     }
 
-    /* الشعار في اليمين وزر تغيير اللغة مقابله في اليسار أعلى الصفحة */
     .brand-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.45rem;
       padding-bottom: 0.75rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      position: relative;
+      flex-wrap: wrap;
     }
 
     .brand-logo-link {
@@ -68,6 +69,7 @@
       border-radius: 0.55rem;
       transition: transform 0.2s ease, opacity 0.2s ease;
       min-width: 0;
+      cursor: pointer;
     }
 
     .brand-logo-link:hover {
@@ -76,11 +78,18 @@
     }
 
     .brand-logo-svg {
-      height: 40px;
+      height: 36px;
       width: auto;
-      max-width: 155px;
+      max-width: 112px;
       display: block;
       overflow: visible;
+    }
+
+    .top-header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
     }
 
     .side-lang-btn {
@@ -88,9 +97,9 @@
       background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
       border-radius: 0.48rem;
-      padding: 0.28rem 0.62rem;
+      padding: 0.28rem 0.56rem;
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -99,6 +108,232 @@
 
     .side-lang-btn:hover {
       background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* قائمة الحساب والبروفايل بجانب الإشعارات */
+    .profile-menu-wrap {
+      position: relative;
+      display: none;
+      align-items: center;
+    }
+
+    .profile-menu-wrap.visible {
+      display: inline-flex;
+    }
+
+    .profile-trigger-btn {
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-radius: 0.48rem;
+      padding: 0.26rem 0.52rem;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .profile-trigger-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .profile-avatar-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      flex-shrink: 0;
+    }
+
+    .profile-dropdown {
+      position: absolute;
+      top: calc(100% + 0.45rem);
+      inset-inline-end: 0;
+      min-width: 225px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      box-shadow: 0 14px 32px rgba(17, 32, 84, 0.22);
+      padding: 0.55rem;
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .profile-dropdown.open {
+      display: flex;
+    }
+
+    .profile-email-box {
+      padding: 0.4rem 0.55rem;
+      background: #faf8ff;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      font-size: 0.74rem;
+      color: var(--muted);
+      word-break: break-all;
+      text-align: start;
+      direction: ltr;
+    }
+
+    .profile-logout-btn {
+      width: 100%;
+      border: 1px solid #fecaca;
+      background: #fff5f5;
+      color: #b91c1c;
+      border-radius: 0.5rem;
+      padding: 0.42rem 0.65rem;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .profile-logout-btn:hover {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+
+    .notif-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+    }
+
+    .notif-btn {
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-radius: 0.48rem;
+      padding: 0.26rem 0.5rem;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      white-space: nowrap;
+    }
+
+    .notif-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .notif-badge {
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.02rem 0.38rem;
+      border-radius: 999px;
+      min-width: 16px;
+      text-align: center;
+    }
+
+    .notif-badge.zero {
+      background: rgba(255, 255, 255, 0.28);
+      color: #f3e8ff;
+    }
+
+    .notif-dropdown {
+      position: absolute;
+      top: calc(100% + 0.45rem);
+      inset-inline-start: 0;
+      width: 315px;
+      max-width: calc(100vw - 2rem);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      box-shadow: 0 14px 32px rgba(17, 32, 84, 0.22);
+      padding: 0.7rem;
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      gap: 0.45rem;
+      max-height: 380px;
+      overflow-y: auto;
+    }
+
+    .notif-dropdown.open {
+      display: flex;
+    }
+
+    .notif-email-row {
+      display: flex;
+      gap: 0.3rem;
+      align-items: center;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .notif-email-input {
+      width: 100%;
+      padding: 0.34rem 0.55rem;
+      font-size: 0.75rem;
+      border-radius: 0.48rem;
+      border: 1px solid var(--border);
+      background: #faf8ff;
+      color: var(--text);
+    }
+
+    .notif-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .notif-item {
+      border: 1px solid var(--border);
+      background: #faf8ff;
+      border-radius: 0.58rem;
+      padding: 0.5rem 0.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      cursor: pointer;
+      text-align: start;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .notif-item.unread {
+      background: #f3e8ff;
+      border-color: #c4b5fd;
+    }
+
+    .notif-item-title {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .notif-item-meta {
+      font-size: 0.68rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.4rem;
     }
 
     .side-label {
@@ -128,7 +363,7 @@
     .side-select option { color: var(--text); background: #fff; }
     .side-input::placeholder { color: rgba(255, 255, 255, 0.65); }
 
-    .side-row { display: flex; gap: 0.35rem; margin-top: 0.45rem; }
+    .side-row { display: flex; gap: 0.35rem; margin-top: 0.45rem; flex-wrap: wrap; }
 
     .side-add-btn {
       border: none;
@@ -143,15 +378,30 @@
       white-space: nowrap;
     }
 
+    .side-mini-btn {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #f3e8ff;
+      border-radius: 0.45rem;
+      padding: 0.32rem 0.52rem;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .side-mini-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .side-mini-btn.danger { border-color: rgba(248, 113, 113, 0.45); color: #fecaca; }
+
     .side-foot {
       margin-top: auto;
-      padding-top: 0.8rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
       font-size: 0.78rem;
-      color: #cbd5e1;
       display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .side-foot a { color: #e9d5ff; text-decoration: none; font-weight: 600; }
@@ -164,6 +414,42 @@
       gap: 1rem;
       max-width: 1520px;
       width: 100%;
+    }
+
+    /* شريط النسخة التجريبية Demo */
+    .demo-banner {
+      background: #fef9c3;
+      border: 1px solid #facc15;
+      color: #713f12;
+      border-radius: 0.85rem;
+      padding: 0.65rem 1rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .demo-banner.active {
+      display: flex;
+    }
+
+    .demo-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .demo-pill-badge {
+      background: #ca8a04;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 0.12rem 0.6rem;
+      font-size: 0.74rem;
+      font-weight: 700;
     }
 
     .topbar {
@@ -199,15 +485,16 @@
     .btn {
       border: none;
       border-radius: 0.55rem;
-      padding: 0.5rem 0.9rem;
+      padding: 0.52rem 0.95rem;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 0.35rem;
     }
 
     .btn-primary { background: var(--grad); color: #fff; }
@@ -222,8 +509,29 @@
       font-size: 0.84rem;
       font-weight: 600;
       display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
     }
-    .toast.show { display: block; }
+    .toast.show { display: flex; }
+
+    .toast-undo-btn {
+      border: 1px solid var(--violet);
+      background: #ffffff;
+      color: var(--violet);
+      border-radius: 0.45rem;
+      padding: 0.22rem 0.6rem;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .toast-undo-btn:hover {
+      background: var(--violet);
+      color: #ffffff;
+    }
 
     .panel {
       background: var(--surface);
@@ -237,35 +545,210 @@
     .team-box {
       background: #faf8ff;
       border: 1px solid var(--border);
-      border-radius: 0.8rem;
-      padding: 0.85rem 0.95rem;
+      border-radius: 0.85rem;
+      padding: 0.9rem 1rem;
       margin-bottom: 1rem;
     }
 
-    .row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-top: 0.6rem; }
+    .team-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .team-count-badge {
+      background: var(--soft);
+      color: var(--violet);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.14rem 0.6rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .team-inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr auto;
+      gap: 0.5rem;
+      margin-top: 0.55rem;
+      align-items: center;
+    }
+
+    .task-composer {
+      background: #faf8ff;
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 1rem;
+      margin-top: 0.55rem;
+    }
+
+    .task-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem 0.85rem;
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+      min-width: 0;
+    }
+
+    .field-group.span-2 {
+      grid-column: span 2;
+    }
+
+    .field-label {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .pct-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .pct-wrap input {
+      width: 100%;
+      padding-inline-end: 1.85rem;
+    }
+
+    .pct-unit {
+      position: absolute;
+      inset-inline-end: 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .task-submit-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .filter-bar {
+      background: #faf8ff;
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 0.75rem 0.9rem;
+      margin-top: 0.9rem;
+      display: grid;
+      grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr)) auto;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .filter-bar input, .filter-bar select {
+      padding: 0.44rem 0.65rem;
+      font-size: 0.82rem;
+      width: 100%;
+    }
+
+    .row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-top: 0.55rem; }
 
     input, select, textarea {
       font-family: inherit;
       font-size: 0.86rem;
       border: 1px solid var(--border);
       border-radius: 0.55rem;
-      padding: 0.48rem 0.68rem;
-      background: #faf9fe;
+      padding: 0.5rem 0.68rem;
+      background: #ffffff;
       color: var(--text);
       outline: none;
+      width: 100%;
     }
 
-    input:focus, select:focus, textarea:focus { border-color: var(--violet); }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--violet);
+      box-shadow: 0 0 0 2px rgba(86, 37, 152, 0.12);
+    }
+
+    .color-swatches {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 0.55rem;
+      padding: 0.44rem 0.6rem;
+      min-height: 39px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatches.compact {
+      padding: 0.22rem 0.35rem;
+      gap: 0.22rem;
+      border-radius: 0.45rem;
+      min-height: auto;
+      justify-content: center;
+    }
+
+    .swatch-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .color-swatches.compact .swatch-btn {
+      width: 14px;
+      height: 14px;
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.15);
+    }
+
+    .swatch-btn.active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px var(--navy);
+      transform: scale(1.12);
+    }
 
     .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.65rem; }
     .pill {
       background: var(--soft);
       color: var(--navy);
       border: 1px solid var(--border);
-      padding: 0.2rem 0.6rem;
+      padding: 0.22rem 0.62rem;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .pill-email {
+      color: var(--violet);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .pill-del {
+      border: none;
+      background: transparent;
+      color: #b91c1c;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.78rem;
+      line-height: 1;
     }
 
     /* كانبان */
@@ -282,6 +765,12 @@
       border: 1px solid var(--border);
       border-radius: 0.85rem;
       padding: 0.8rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .col.drag-over {
+      background: #e2daf8;
+      border-color: var(--violet);
     }
 
     .col-head {
@@ -310,9 +799,13 @@
       display: flex;
       flex-direction: column;
       gap: 0.42rem;
+      cursor: grab;
     }
 
-    .task.crit { border-color: #dc2626; }
+    .task:active { cursor: grabbing; }
+    .task.dragging { opacity: 0.55; }
+    .task.crit { border-color: #dc2626; box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.18); }
+    .task.highlighted { outline: 2px solid var(--violet); }
 
     .tags { display: flex; gap: 0.35rem; align-items: center; flex-wrap: wrap; }
     .dot-bar { height: 6px; width: 34px; border-radius: 999px; }
@@ -320,10 +813,139 @@
     .p-medium { background: #7c3aed; }
     .p-low { background: #0284c7; }
     .tag-txt { font-size: 0.73rem; font-weight: 700; color: var(--muted); }
-    .crit-tag { background: #fee2e2; color: #991b1b; font-size: 0.68rem; font-weight: 700; padding: 0.08rem 0.42rem; border-radius: 999px; }
+    .crit-tag { background: #fee2e2; color: #991b1b; font-size: 0.68rem; font-weight: 700; padding: 0.08rem 0.45rem; border-radius: 999px; }
+
+    .task-color-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(19, 24, 59, 0.18);
+      flex-shrink: 0;
+    }
 
     .task-title { font-size: 0.92rem; font-weight: 700; }
     .task-meta { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); gap: 0.4rem; flex-wrap: wrap; }
+
+    .subtasks-box {
+      background: #faf8ff;
+      border: 1px dashed var(--border);
+      border-radius: 0.55rem;
+      padding: 0.45rem 0.55rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .subtask-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-size: 0.76rem;
+    }
+
+    .subtask-item label {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .subtask-item input[type="checkbox"] {
+      padding: 0;
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    .subtask-done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .task-thread-box {
+      background: #f8f6ff;
+      border: 1px solid var(--border);
+      border-radius: 0.65rem;
+      padding: 0.6rem;
+      margin-top: 0.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .thread-section-title {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+
+    .comment-bubble {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.42rem 0.55rem;
+      font-size: 0.75rem;
+    }
+
+    .comment-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-size: 0.69rem;
+      color: var(--violet);
+      font-weight: 700;
+      margin-bottom: 0.15rem;
+    }
+
+    .comment-body {
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .comment-form-row {
+      display: flex;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .comment-form-row input {
+      flex: 1;
+      min-width: 120px;
+      width: auto;
+      padding: 0.28rem 0.5rem;
+      font-size: 0.74rem;
+    }
+
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      max-height: 120px;
+      overflow-y: auto;
+      border-top: 1px dashed var(--border);
+      padding-top: 0.45rem;
+    }
+
+    .activity-item {
+      font-size: 0.71rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
 
     .tiny {
       border: 1px solid var(--border);
@@ -332,12 +954,13 @@
       font-family: inherit;
       font-size: 0.73rem;
       font-weight: 600;
-      padding: 0.2rem 0.48rem;
+      padding: 0.24rem 0.52rem;
       border-radius: 0.42rem;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      white-space: nowrap;
     }
 
     .edit-box {
@@ -354,11 +977,11 @@
     .edit-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.4rem;
+      gap: 0.45rem;
     }
 
     .edit-grid input, .edit-grid select {
-      padding: 0.36rem 0.5rem;
+      padding: 0.38rem 0.52rem;
       font-size: 0.78rem;
       width: 100%;
     }
@@ -386,13 +1009,17 @@
       background: #fff;
     }
 
-    .gantt-grid { min-width: 1390px; }
+    .gantt-grid { min-width: 1420px; }
 
     .g-row {
       display: grid;
-      grid-template-columns: 68px 180px 70px 80px 82px 84px 114px 104px 86px 86px 1fr;
+      grid-template-columns: 68px 180px 70px 80px 82px 84px 114px 132px 86px 86px 1fr;
       border-bottom: 1px solid #e2e8f0;
       align-items: center;
+    }
+
+    .g-row.crit-row {
+      background: #fffafa;
     }
 
     .g-head { background: #1e293b; color: #fff; font-weight: 700; font-size: 0.74rem; }
@@ -413,17 +1040,6 @@
       border-radius: 0.38rem;
       border: 1px solid #cbd5e1;
       background: #fff;
-    }
-
-    .bar-color-select {
-      width: 92px;
-      padding: 0.2rem 0.3rem;
-      font-size: 0.72rem;
-      border-radius: 0.4rem;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: var(--text);
-      cursor: pointer;
     }
 
     .eval-badge {
@@ -459,7 +1075,10 @@
       align-items: center;
       overflow: visible;
     }
-    .g-bar.crit { border: 2px solid #dc2626; }
+    .g-bar.crit {
+      border: 2px solid #dc2626;
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+    }
     .g-fill { height: 100%; border-radius: 3px; transition: width 0.2s ease; }
     .g-lbl {
       position: absolute;
@@ -467,6 +1086,18 @@
       font-size: 0.7rem;
       font-weight: 700;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .g-crit-pin {
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 0.04rem 0.35rem;
+      border-radius: 999px;
     }
 
     /* البيانات والرسوم */
@@ -545,7 +1176,7 @@
     @media print {
       @page { size: landscape; margin: 10mm; }
       body { background: #fff; }
-      .sidebar, .topbar, .toast, .section-export-actions, .team-box, #taskForm, .tiny, .actual-inline-input, .bar-color-select {
+      .sidebar, .topbar, .demo-banner, .toast, .section-export-actions, .team-box, .filter-bar, .task-composer, .tiny, .actual-inline-input, .color-swatches, .task-thread-box {
         display: none !important;
       }
       .layout { display: block; }
@@ -555,10 +1186,23 @@
       .gantt-grid { min-width: 100%; }
     }
 
+    @media (max-width: 1100px) {
+      .task-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     @media (max-width: 920px) {
       .layout { grid-template-columns: 1fr; }
-      .sidebar { position: relative; height: auto; }
-      .kanban, .kpis, .chart-grid, .edit-grid { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; overflow: visible; gap: 0.8rem; padding: 0.9rem; }
+      .side-foot { display: none; }
+      .kanban, .kpis, .chart-grid, .edit-grid, .team-inputs-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .task-grid { grid-template-columns: 1fr; }
+      .field-group.span-2 { grid-column: span 1; }
+      .filter-bar { grid-template-columns: 1fr; }
+      .task-submit-bar .btn { width: 100%; }
     }
   </style>
 </head>
@@ -567,7 +1211,7 @@
     <!-- القائمة الجانبية -->
     <aside class="sidebar">
       <div class="brand-bar">
-        <a href="index.html" class="brand-logo-link" aria-label="buna — Manage Projects. Build Better.">
+        <a href="index.html" id="brandLogoLink" class="brand-logo-link" aria-label="buna — Manage Projects. Build Better." title="العودة إلى الصفحة الرئيسية">
           <svg class="brand-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 420" role="img" aria-label="buna — Manage Projects. Build Better.">
             <defs>
               <linearGradient id="buna-text-grad-dash" x1="100" y1="60" x2="830" y2="330" gradientUnits="userSpaceOnUse">
@@ -582,7 +1226,6 @@
               </linearGradient>
             </defs>
 
-            <!-- Gantt board above "una" -->
             <g>
               <path d="M310 155 V70 A26 26 0 0 1 336 44 H604 A26 26 0 0 1 630 70 V155"
                     fill="none" stroke="url(#buna-frame-grad-dash)" stroke-width="8"/>
@@ -594,20 +1237,17 @@
               <rect x="485" y="130" width="120" height="20" rx="6" fill="#c084fc"/>
             </g>
 
-            <!-- Formal "b": straight stem + geometric bowl -->
             <g fill="url(#buna-text-grad-dash)">
               <rect x="100" y="60" width="34" height="270" rx="4"/>
               <path fill-rule="evenodd"
                     d="M180 170 A80 80 0 1 1 179.99 170 Z M180 204 A46 46 0 1 0 180.01 204 Z"/>
             </g>
-            <!-- </> inside the bowl -->
             <g fill="none" stroke="#f3e8ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
               <path d="M161 238 L149 250 L161 262"/>
               <path d="M185 234 L175 266"/>
               <path d="M199 238 L211 250 L199 262"/>
             </g>
 
-            <!-- "una" -->
             <g fill="none" stroke="url(#buna-text-grad-dash)" stroke-width="34" stroke-linecap="butt">
               <path d="M307 170 V250 A63 63 0 0 0 433 250 M433 170 V330"/>
               <path d="M497 170 V330 M497 250 A63 63 0 0 1 623 250 V330"/>
@@ -615,13 +1255,47 @@
               <path d="M813 170 V330"/>
             </g>
 
-            <!-- Tagline -->
             <text x="465" y="392" text-anchor="middle"
                   font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
                   font-size="25" letter-spacing="5" fill="#d8b4fe">Manage Projects. Build Better.</text>
           </svg>
         </a>
-        <button type="button" class="side-lang-btn" id="dashLangBtn">EN</button>
+
+        <div class="top-header-actions">
+          <div class="notif-wrap">
+            <button type="button" class="notif-btn" id="notifBtn">
+              <span>🔔</span>
+              <span id="lblNotifBtn">الإشعارات</span>
+              <span class="notif-badge zero" id="notifBadge">0</span>
+            </button>
+
+            <div class="notif-dropdown" id="notifDropdown">
+              <div class="notif-email-row">
+                <input type="email" class="notif-email-input" id="viewerEmailInput" placeholder="بريدك لإشعاراتك..." dir="ltr" aria-label="بريد إشعارات المستخدم" />
+              </div>
+              <div class="notif-head">
+                <span id="lblNotifHead">إشعاراتك الخاصة</span>
+                <button type="button" class="tiny" id="markAllReadBtn">تحديد الكل كمقروء</button>
+              </div>
+              <div id="notifList"></div>
+            </div>
+          </div>
+
+          <div class="profile-menu-wrap" id="profileMenuWrap">
+            <button type="button" class="profile-trigger-btn" id="profileMenuBtn" aria-expanded="false" aria-haspopup="true">
+              <span class="profile-avatar-dot"></span>
+              <span id="lblProfileBtn">الحساب</span>
+              <span style="font-size:0.65rem;">▾</span>
+            </button>
+
+            <div class="profile-dropdown" id="profileDropdown" role="menu">
+              <div class="profile-email-box" id="profileEmailText"></div>
+              <button type="button" class="profile-logout-btn" id="dashLogoutBtn" role="menuitem">تسجيل الخروج</button>
+            </div>
+          </div>
+
+          <button type="button" class="side-lang-btn" id="dashLangBtn">EN</button>
+        </div>
       </div>
 
       <div>
@@ -643,16 +1317,32 @@
           <input type="text" class="side-input" id="newProjInput" placeholder="اسم مشروع جديد..." />
           <button type="button" class="side-add-btn" id="addProjBtn">+ إضافة</button>
         </div>
+        <div class="side-row">
+          <button type="button" class="side-mini-btn" id="renameProjBtn">تعديل الاسم</button>
+          <button type="button" class="side-mini-btn" id="templateProjBtn">قالب جاهز</button>
+          <button type="button" class="side-mini-btn danger" id="delProjBtn">حذف</button>
+        </div>
       </div>
 
       <div class="side-foot">
-        <div><span id="lblMembersCount">أعضاء الفريق</span>: <strong id="sideTeamCount">0</strong></div>
         <a href="index.html" id="lblHome">الصفحة الرئيسية</a>
       </div>
     </aside>
 
     <!-- المحتوى الرئيسي -->
     <main class="main">
+      <!-- شريط تنبيه النسخة التجريبية Demo -->
+      <div class="demo-banner" id="demoBanner">
+        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <span class="demo-pill-badge" id="lblDemoBadge">Demo</span>
+          <span id="lblDemoText">أنت تستعرض النسخة التجريبية التفاعلية؛ التعديلات هنا محلية ولا تُحفظ على حسابك السحابي.</span>
+        </div>
+        <div class="demo-banner-actions">
+          <button type="button" class="tiny" id="resetDemoBtn">إعادة ضبط الديمو</button>
+          <a href="index.html#authBox" class="tiny" id="demoSignInLink">تسجيل الدخول / حساب جديد</a>
+        </div>
+      </div>
+
       <header class="topbar">
         <div>
           <h1 id="pageTitle">لوحة المهام (Kanban)</h1>
@@ -660,7 +1350,10 @@
         </div>
       </header>
 
-      <div class="toast" id="toastBox"></div>
+      <div class="toast" id="toastBox">
+        <span id="toastText"></span>
+        <button type="button" class="toast-undo-btn" id="toastUndoBtn" style="display:none;"></button>
+      </div>
 
       <!-- القسم 1: لوحة المهام -->
       <section class="panel active" id="panel-kanban">
@@ -673,46 +1366,104 @@
         </div>
 
         <div class="team-box">
-          <strong style="color:var(--navy); font-size:0.95rem;" id="lblTeamTitle">فريق العمل وتوزيع المهام</strong>
-          <div class="row">
+          <div class="team-header">
+            <strong style="color:var(--navy); font-size:0.95rem;" id="lblTeamTitle">فريق العمل وتوزيع المهام</strong>
+            <span class="team-count-badge"><span id="lblMembersCount">أعضاء الفريق</span>: <strong id="sideTeamCount">0</strong></span>
+          </div>
+          <div class="team-inputs-grid">
             <input type="text" id="memberInput" placeholder="اسم عضو الفريق..." />
-            <button type="button" class="btn btn-light" id="addMemberBtn">+ إضافة عضو</button>
+            <input type="email" id="memberEmailInput" placeholder="البريد الإلكتروني للعضو (مثال: member@example.com)" dir="ltr" />
+            <button type="button" class="btn btn-light" id="addMemberBtn" style="width:auto;">+ إضافة عضو</button>
           </div>
           <div class="pills" id="membersList"></div>
         </div>
 
         <h2 style="font-size:1.05rem; color:var(--navy);" id="lblNewTask">إضافة مهمة جديدة</h2>
-        <form class="row" id="taskForm">
-          <input type="text" id="taskTitle" placeholder="عنوان المهمة..." required style="flex:1; min-width:160px;" />
-          <select id="taskAssignee"></select>
-          <select id="taskPriority">
-            <option value="medium" id="optMed">أولوية متوسطة</option>
-            <option value="high" id="optHigh">أولوية عالية</option>
-            <option value="low" id="optLow">أولوية منخفضة</option>
-          </select>
-          <select id="taskPred"></select>
-          <select id="taskStatus">
-            <option value="todo" id="optTodo">قيد الانتظار</option>
-            <option value="doing" id="optDoing">قيد التنفيذ</option>
-            <option value="done" id="optDone">مكتمل</option>
-          </select>
-          <select id="taskBarColor" aria-label="لون شريط جانت"></select>
-          <input type="number" id="taskActual" min="0" max="100" value="0" title="نسبة التنفيذ الفعلية %" style="width:76px;" />
-          <input type="date" id="taskStart" aria-label="تاريخ البداية" title="اختر تاريخ البداية" required />
-          <input type="date" id="taskEnd" aria-label="تاريخ النهاية" title="اختر تاريخ النهاية" required />
-          <button type="submit" class="btn btn-primary" id="btnAddTask">+ إضافة</button>
-        </form>
+        <div class="task-composer">
+          <form id="taskForm">
+            <div class="task-grid">
+              <div class="field-group span-2">
+                <label class="field-label" for="taskTitle" id="lblFTitle">عنوان المهمة</label>
+                <input type="text" id="taskTitle" placeholder="مثال: إعداد الجدول الزمني للمشروع" required />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="taskAssignee" id="lblFAssignee">المسؤول</label>
+                <select id="taskAssignee"></select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="taskPriority" id="lblFPriority">الأولوية</label>
+                <select id="taskPriority">
+                  <option value="medium" id="optMed">أولوية متوسطة</option>
+                  <option value="high" id="optHigh">أولوية عالية</option>
+                  <option value="low" id="optLow">أولوية منخفضة</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="taskStatus" id="lblFStatus">الحالة</label>
+                <select id="taskStatus">
+                  <option value="todo" id="optTodo">قيد الانتظار</option>
+                  <option value="doing" id="optDoing">قيد التنفيذ</option>
+                  <option value="done" id="optDone">مكتمل</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="taskPred" id="lblFPred">بند سابق (اعتمادية)</label>
+                <select id="taskPred"></select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="taskActual" id="lblFActual">نسبة الإنجاز</label>
+                <div class="pct-wrap">
+                  <input type="number" id="taskActual" min="0" max="100" value="0" />
+                  <span class="pct-unit">%</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label" id="lblFColor">لون الشريط</span>
+                <div class="color-swatches" id="newTaskColorSwatches" role="radiogroup" aria-label="لون شريط جانت"></div>
+                <input type="hidden" id="taskBarColor" value="pro-blue" />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="taskStart" id="lblFStart">تاريخ البداية</label>
+                <input type="date" id="taskStart" required />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="taskEnd" id="lblFEnd">تاريخ النهاية</label>
+                <input type="date" id="taskEnd" required />
+              </div>
+            </div>
+
+            <div class="task-submit-bar">
+              <button type="submit" class="btn btn-primary" id="btnAddTask">+ إضافة مهمة</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" id="filterSearch" placeholder="بحث في المهام..." />
+          <select id="filterAssignee"></select>
+          <select id="filterPriority"></select>
+          <select id="filterCrit"></select>
+          <button type="button" class="tiny" id="resetFiltersBtn">إعادة ضبط</button>
+        </div>
 
         <div class="kanban">
-          <div class="col">
+          <div class="col" data-col-drop="todo">
             <div class="col-head"><h3 id="hTodo">قيد الانتظار</h3><span class="cnt" id="cnt-todo">0</span></div>
             <div id="col-todo"></div>
           </div>
-          <div class="col">
+          <div class="col" data-col-drop="doing">
             <div class="col-head"><h3 id="hDoing">قيد التنفيذ</h3><span class="cnt" id="cnt-doing">0</span></div>
             <div id="col-doing"></div>
           </div>
-          <div class="col">
+          <div class="col" data-col-drop="done">
             <div class="col-head"><h3 id="hDone">مكتمل</h3><span class="cnt" id="cnt-done">0</span></div>
             <div id="col-done"></div>
           </div>
@@ -725,7 +1476,7 @@
           <h2 style="font-size:1.05rem; color:var(--navy);" id="lblGanttHead">مخطط جانت الزمني (Gantt)</h2>
           <div class="section-export-actions">
             <label for="ganttScale" style="font-size:0.84rem; font-weight:600;" id="lblScale">المقياس:</label>
-            <select id="ganttScale">
+            <select id="ganttScale" style="width:auto;">
               <option value="weeks" id="optWeeks">بالأسابيع</option>
               <option value="months" id="optMonths">بالشهور</option>
             </select>
@@ -759,9 +1510,9 @@
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
             <strong style="color:var(--navy);" id="lblChartTitle">الرسم البياني</strong>
             <div class="row" style="margin-top:0;">
-              <button type="button" class="btn btn-primary" id="btnBar">أعمدة (Bar)</button>
-              <button type="button" class="btn btn-light" id="btnPie">دائرة (Pie)</button>
-              <select id="chartMetric">
+              <button type="button" class="btn btn-primary" id="btnBar" style="width:auto;">أعمدة (Bar)</button>
+              <button type="button" class="btn btn-light" id="btnPie" style="width:auto;">دائرة (Pie)</button>
+              <select id="chartMetric" style="width:auto;">
                 <option value="status" id="optMStatus">حسب الحالة</option>
                 <option value="priority" id="optMPrio">حسب الأولوية</option>
               </select>
@@ -787,24 +1538,43 @@
     </main>
   </div>
 
-  <script>
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'https://scyajviehbvsvnnzzlku.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_TJAKNBK9mRhBGy5WqVWYAA_LrhNrpFy';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
     const KEY = 'buna_fast_v19';
+    const DEMO_KEY = 'buna_demo_workspace_v1';
+    const DEMO_BUILD_TAG = 'demo_empty_proj_v2';
+    const AUTH_KEY = 'buna_email_auth_v1';
     const BUNA_EMAIL = 'buna.pm@gmail.com';
 
     const BAR_PALETTE = [
-      { id: 'pro-blue', hex: '#2563eb', ar: 'أزرق احترافي', en: 'Pro Blue' },
-      { id: 'emerald', hex: '#059669', ar: 'أخضر زمردي', en: 'Emerald' },
-      { id: 'violet', hex: '#7c3aed', ar: 'بنفسجي', en: 'Violet' },
-      { id: 'amber', hex: '#d97706', ar: 'عنبر / برتقالي', en: 'Amber' },
-      { id: 'sky', hex: '#0284c7', ar: 'سماوي', en: 'Sky Blue' },
-      { id: 'crimson', hex: '#dc2626', ar: 'أحمر قرمزي', en: 'Crimson' },
-      { id: 'slate', hex: '#475569', ar: 'رمادي أردوازي', en: 'Slate Gray' }
+      { id: 'pro-blue', hex: '#2563eb' },
+      { id: 'emerald', hex: '#059669' },
+      { id: 'violet', hex: '#7c3aed' },
+      { id: 'amber', hex: '#d97706' },
+      { id: 'sky', hex: '#0284c7' },
+      { id: 'crimson', hex: '#dc2626' },
+      { id: 'slate', hex: '#475569' }
     ];
 
     const dictMap = {
       ar: {
         dir: 'rtl', switchBtn: 'EN',
+        demoBadge: 'Demo',
+        demoText: 'أنت تستعرض النسخة التجريبية التفاعلية؛ التعديلات هنا محلية ولا تُحفظ على حسابك السحابي.',
+        resetDemo: 'إعادة ضبط الديمو',
+        demoSignIn: 'تسجيل الدخول / حساب جديد',
+        demoResetMsg: 'تمت إعادة ضبط بيانات النسخة التجريبية.',
         proj: 'المشاريع', newProjPh: 'اسم مشروع جديد...', add: '+ إضافة',
+        addTaskBtn: '+ إضافة مهمة',
+        renameProj: 'تعديل الاسم', templateProj: 'قالب جاهز', delProj: 'حذف',
+        renamePrompt: 'أدخل الاسم الجديد للمشروع:',
+        delProjConfirm: 'هل تريد حذف المشروع الحالي؟',
+        templateApplied: 'تم إضافة مهام القالب النموذجي للمشروع.',
         sections: 'أقسام المنصة',
         tabs: {
           kanban: ['لوحة المهام (Kanban)', 'إدارة الفريق وتوزيع المهام وتعديل وتحديث البطاقات'],
@@ -812,10 +1582,42 @@
           analytics: ['البيانات والرسوم البيانية', 'تحليل المهام بالأعمدة والدوائر البيانية'],
           email_request: ['طلب خدمات استشارية', '']
         },
+        profileBtn: 'الحساب', logout: 'تسجيل الخروج',
         membersCount: 'أعضاء الفريق', home: 'الصفحة الرئيسية', export: 'تصدير Excel', exportPdf: 'تصدير PDF',
-        teamTitle: 'فريق العمل وتوزيع المهام', memberPh: 'اسم عضو الفريق...', addMember: '+ إضافة عضو',
+        teamTitle: 'فريق العمل وتوزيع المهام',
+        memberPh: 'اسم عضو الفريق...',
+        memberEmailPh: 'بريد العضو (مثال: member@example.com)',
+        addMember: '+ إضافة عضو',
         noMembers: 'لا يوجد أعضاء مضافون بعد.', lead: 'مسؤول المشروع',
-        newTask: 'إضافة مهمة جديدة', taskPh: 'عنوان المهمة...', noPred: 'بدون بند سابق',
+        viewerEmailPh: 'بريدك لإشعاراتك...',
+        notifBtn: 'الإشعارات', notifHead: 'إشعاراتك الخاصة', markAllRead: 'تحديد الكل كمقروء',
+        noNotifsForEmail: 'لا توجد إشعارات مرتبطة بهذا البريد حالياً.',
+        enterEmailForNotifs: 'أدخل بريدك الإلكتروني لعرض إشعاراتك الخاصة.',
+        notifAssigned: (actor, target, title) => `قام ${actor} بتعيين مهمة "${title}" إلى ${target}`,
+        notifComment: (actor, title) => `علّق ${actor} على المهمة "${title}"`,
+        notifStatus: (actor, title, stLabel) => `غيّر ${actor} حالة "${title}" إلى ${stLabel}`,
+        actCreated: (actor) => `أنشأ المهمة بواسطة ${actor}`,
+        actAssigned: (actor, target) => `تعيين المسؤول إلى ${target} بواسطة ${actor}`,
+        actStatus: (actor, stLabel) => `تغيير الحالة إلى ${stLabel} بواسطة ${actor}`,
+        actProgress: (actor, pct) => `تحديث نسبة الإنجاز إلى ${pct}% بواسطة ${actor}`,
+        actComment: (actor) => `إضافة تعليق بواسطة ${actor}`,
+        threadOpen: 'المحادثة والأنشطة', threadClose: 'إخفاء المحادثة',
+        discussionLbl: 'مربع المحادثة والتوضيحات',
+        activityLbl: 'سجل الأنشطة',
+        noComments: 'لا توجد تعليقات بعد. ابدأ بكتابة أي توضيح مطلوب.',
+        noActivity: 'لا توجد أنشطة مسجلة بعد.',
+        commentPh: 'اكتب تعليقاً أو استفساراً...',
+        sendComment: 'إرسال',
+        newTask: 'إضافة مهمة جديدة',
+        fTitle: 'عنوان المهمة', taskPh: 'مثال: إعداد الجدول الزمني للمشروع',
+        fAssignee: 'المسؤول', fPriority: 'الأولوية', fStatus: 'الحالة',
+        fPred: 'بند سابق (اعتمادية)', noPred: 'بدون بند سابق',
+        fActual: 'نسبة الإنجاز', fColor: 'لون الشريط',
+        fStart: 'تاريخ البداية', fEnd: 'تاريخ النهاية',
+        dateOrderError: 'تاريخ النهاية يجب أن يكون مساوياً أو بعد تاريخ البداية.',
+        searchPh: 'بحث في المهام...', allAssignees: 'كل المسؤولين', allPriorities: 'كل الأولويات',
+        allTasks: 'كل المهام', critOnly: 'المسار الحرج فقط', resetFilters: 'إعادة ضبط',
+        subtasksLbl: 'مهام فرعية', newSubtaskPh: 'بند فرعي جديد...', addSubtask: '+ بند',
         prio: { high: 'أولوية عالية', medium: 'أولوية متوسطة', low: 'أولوية منخفضة' },
         st: { todo: 'قيد الانتظار', doing: 'قيد التنفيذ', done: 'مكتمل' },
         emptyCol: 'لا توجد مهام', crit: 'مسار حرج', edit: 'تعديل', saveEdit: 'حفظ التعديل', cancelEdit: 'إلغاء', del: 'حذف',
@@ -837,11 +1639,25 @@
         copyBtn: 'نسخ',
         copiedMsg: 'تم نسخ البريد buna.pm@gmail.com',
         savedMsg: 'تم الحفظ بنجاح.',
+        deletedTaskMsg: 'تم حذف المهمة.',
+        deletedMemberMsg: 'تم حذف عضو الفريق.',
+        undoBtn: 'تراجع',
+        restoredMsg: 'تمت الاستعادة بنجاح.',
         pdfHintMsg: 'اختر "حفظ بتنسيق PDF / Save as PDF" من نافذة الطباعة.'
       },
       en: {
         dir: 'ltr', switchBtn: 'عربي',
+        demoBadge: 'Demo',
+        demoText: 'You are viewing the interactive Demo; changes stay local and are not saved to your cloud account.',
+        resetDemo: 'Reset Demo',
+        demoSignIn: 'Sign In / Create Account',
+        demoResetMsg: 'Demo workspace has been reset.',
         proj: 'Projects', newProjPh: 'New project name...', add: '+ Add',
+        addTaskBtn: '+ Add Task',
+        renameProj: 'Rename', templateProj: 'Template', delProj: 'Delete',
+        renamePrompt: 'Enter new project name:',
+        delProjConfirm: 'Delete the current project?',
+        templateApplied: 'Sample project template tasks added.',
         sections: 'Workspace Sections',
         tabs: {
           kanban: ['Kanban Board', 'Manage team, assign tasks, and edit task details or dates'],
@@ -849,10 +1665,42 @@
           analytics: ['Analytics & Charts', 'Bar and Pie chart task breakdown'],
           email_request: ['Advisory Services Request', '']
         },
+        profileBtn: 'Account', logout: 'Sign Out',
         membersCount: 'Team Members', home: 'Home Page', export: 'Export Excel', exportPdf: 'Export PDF',
-        teamTitle: 'Team & Task Assignment', memberPh: 'Member name...', addMember: '+ Add Member',
+        teamTitle: 'Team & Task Assignment',
+        memberPh: 'Member name...',
+        memberEmailPh: 'Member email (e.g., member@example.com)',
+        addMember: '+ Add Member',
         noMembers: 'No members added yet.', lead: 'Project Lead',
-        newTask: 'Add New Task', taskPh: 'Task title...', noPred: 'No Predecessor',
+        viewerEmailPh: 'Your email for notifications...',
+        notifBtn: 'Notifications', notifHead: 'Your Notifications', markAllRead: 'Mark all read',
+        noNotifsForEmail: 'No notifications for this email yet.',
+        enterEmailForNotifs: 'Enter your email to view your notifications.',
+        notifAssigned: (actor, target, title) => `${actor} assigned "${title}" to ${target}`,
+        notifComment: (actor, title) => `${actor} commented on "${title}"`,
+        notifStatus: (actor, title, stLabel) => `${actor} moved "${title}" to ${stLabel}`,
+        actCreated: (actor) => `Created by ${actor}`,
+        actAssigned: (actor, target) => `Assigned to ${target} by ${actor}`,
+        actStatus: (actor, stLabel) => `Status set to ${stLabel} by ${actor}`,
+        actProgress: (actor, pct) => `Progress updated to ${pct}% by ${actor}`,
+        actComment: (actor) => `Commented by ${actor}`,
+        threadOpen: 'Chat & Activity', threadClose: 'Hide Chat',
+        discussionLbl: 'Task Discussion',
+        activityLbl: 'Activity Log',
+        noComments: 'No comments yet. Add any clarification needed.',
+        noActivity: 'No activities recorded yet.',
+        commentPh: 'Write a comment or clarification...',
+        sendComment: 'Send',
+        newTask: 'Add New Task',
+        fTitle: 'Task Title', taskPh: 'e.g., Prepare project schedule',
+        fAssignee: 'Assignee', fPriority: 'Priority', fStatus: 'Status',
+        fPred: 'Predecessor', noPred: 'No Predecessor',
+        fActual: 'Progress', fColor: 'Bar Color',
+        fStart: 'Start Date', fEnd: 'End Date',
+        dateOrderError: 'End date must be on or after the start date.',
+        searchPh: 'Search tasks...', allAssignees: 'All Assignees', allPriorities: 'All Priorities',
+        allTasks: 'All Tasks', critOnly: 'Critical Path Only', resetFilters: 'Reset',
+        subtasksLbl: 'Subtasks', newSubtaskPh: 'New subtask...', addSubtask: '+ Item',
         prio: { high: 'High Priority', medium: 'Medium Priority', low: 'Low Priority' },
         st: { todo: 'To Do', doing: 'In Progress', done: 'Done' },
         emptyCol: 'No tasks', crit: 'Critical', edit: 'Edit', saveEdit: 'Save', cancelEdit: 'Cancel', del: 'Delete',
@@ -874,11 +1722,134 @@
         copyBtn: 'Copy',
         copiedMsg: 'Copied buna.pm@gmail.com',
         savedMsg: 'Saved successfully.',
+        deletedTaskMsg: 'Task deleted.',
+        deletedMemberMsg: 'Team member removed.',
+        undoBtn: 'Undo',
+        restoredMsg: 'Restored successfully.',
         pdfHintMsg: 'Choose "Save as PDF" in the print dialog.'
       }
     };
 
     const VALID_TABS = ['kanban', 'gantt', 'analytics', 'email_request'];
+
+    function buildDemoState(lang = 'ar') {
+      const isEn = lang === 'en';
+      const now = new Date();
+      const fmt = (offsetDays) => {
+        const dt = new Date(now.getTime() + offsetDays * 86400000);
+        return dt.toISOString().slice(0, 10);
+      };
+      const leadLabel = isEn ? 'Project Lead' : 'مسؤول المشروع';
+
+      const t1 = 'demo_t1';
+      const t2 = 'demo_t2';
+      const t3 = 'demo_t3';
+      const t4 = 'demo_t4';
+
+      return {
+        demoTag: DEMO_BUILD_TAG,
+        lang,
+        tab: 'kanban',
+        scale: 'weeks',
+        chartType: 'bar',
+        chartMetric: 'status',
+        activeId: 'p_demo_1',
+        viewerEmail: '',
+        projects: [
+          {
+            id: 'p_demo_1',
+            name: '',
+            members: [],
+            tasks: [
+              {
+                id: t1,
+                code: 'A-1010',
+                title: isEn ? 'Site Survey & Scope Baseline' : 'حصر الموقع واعتماد نطاق العمل',
+                assignee: leadLabel,
+                priority: 'high',
+                predecessorId: '',
+                status: 'done',
+                barColor: 'emerald',
+                actualPct: 100,
+                start: fmt(-7),
+                end: fmt(-1),
+                subtasks: [
+                  { title: isEn ? 'Inspect site measurements' : 'مطابقة القياسات الميدانية', done: true },
+                  { title: isEn ? 'Approve baseline WBS' : 'اعتماد هيكل تجزئة العمل', done: true }
+                ],
+                comments: [
+                  { author: leadLabel, text: isEn ? 'Baseline signed off.' : 'تم اعتماد النطاق الأساسي.', time: '09:15' }
+                ],
+                activities: [{ id: 'da1', text: isEn ? 'Created in Demo' : 'أُنشئت في النسخة التجريبية', time: '09:00' }]
+              },
+              {
+                id: t2,
+                code: 'A-1020',
+                title: isEn ? 'MEP & Schedule Coordination' : 'تنسيق الأعمال الكهروميكانيكية والجدول',
+                assignee: leadLabel,
+                priority: 'high',
+                predecessorId: t1,
+                status: 'doing',
+                barColor: 'pro-blue',
+                actualPct: 60,
+                start: fmt(0),
+                end: fmt(8),
+                subtasks: [
+                  { title: isEn ? 'Clash review' : 'مراجعة التعارضات', done: true },
+                  { title: isEn ? 'Vendor submittal check' : 'تدقيق اعتمادات الموردين', done: false }
+                ],
+                comments: [],
+                activities: [{ id: 'da2', text: isEn ? 'In progress' : 'قيد التنفيذ', time: '10:20' }]
+              },
+              {
+                id: t3,
+                code: 'A-1030',
+                title: isEn ? 'Cost & Risk Advisory Review' : 'مراجعة التكاليف والمخاطر الاستشارية',
+                assignee: leadLabel,
+                priority: 'medium',
+                predecessorId: t1,
+                status: 'doing',
+                barColor: 'violet',
+                actualPct: 40,
+                start: fmt(1),
+                end: fmt(7),
+                subtasks: [],
+                comments: [],
+                activities: [{ id: 'da3', text: isEn ? 'Assigned in Demo' : 'مجدولة في النسخة التجريبية', time: '11:05' }]
+              },
+              {
+                id: t4,
+                code: 'A-1040',
+                title: isEn ? 'Final Handover & Report' : 'التسليم النهائي والتقرير الختامي',
+                assignee: leadLabel,
+                priority: 'low',
+                predecessorId: t2,
+                status: 'todo',
+                barColor: 'amber',
+                actualPct: 0,
+                start: fmt(9),
+                end: fmt(14),
+                subtasks: [],
+                comments: [],
+                activities: [{ id: 'da4', text: isEn ? 'Scheduled' : 'مجدولة ضمن الخطة', time: '11:30' }]
+              }
+            ],
+            notifications: []
+          }
+        ]
+      };
+    }
+
+    function isDemoQueryRequested() {
+      try {
+        const params = new URLSearchParams(window.location.search || '');
+        return params.get('demo') === '1' || params.get('demo') === 'true';
+      } catch (_) {
+        return false;
+      }
+    }
+
+    let isDemoMode = false;
 
     let state = null;
     try { state = JSON.parse(localStorage.getItem(KEY)); } catch (_) {}
@@ -890,7 +1861,8 @@
         chartType: 'bar',
         chartMetric: 'status',
         activeId: 'p_default',
-        projects: [{ id: 'p_default', name: '', members: [], tasks: [] }]
+        viewerEmail: '',
+        projects: [{ id: 'p_default', name: '', members: [], tasks: [], notifications: [] }]
       };
     }
     if (!VALID_TABS.includes(state.tab)) {
@@ -898,26 +1870,135 @@
     }
 
     let editingTaskId = null;
+    const openThreads = new Set();
+    let highlightedTaskId = null;
+    let notifDropdownOpen = false;
+    let profileDropdownOpen = false;
+    let currentUser = null;
+    let cloudTimer = null;
+    let draggedTaskId = null;
+    let pendingUndo = null;
+    const filters = { search: '', assignee: '', priority: '', critOnly: false };
 
     const $ = (id) => document.getElementById(id);
     const d = () => dictMap[state.lang] || dictMap.ar;
+
+    function normalizeEmail(val) {
+      return String(val || '').trim().toLowerCase();
+    }
+
+    function normalizeMembers(rawMembers) {
+      if (!Array.isArray(rawMembers)) return [];
+      return rawMembers
+        .map((m) => {
+          if (typeof m === 'string') return { name: m, email: '' };
+          return { name: String(m?.name || '').trim(), email: normalizeEmail(m?.email) };
+        })
+        .filter((m) => m.name);
+    }
+
     const activeProj = () => {
       if (!state.projects.length) {
-        state.projects.push({ id: 'p_default', name: '', members: [], tasks: [] });
+        state.projects.push({ id: 'p_default', name: '', members: [], tasks: [], notifications: [] });
         state.activeId = 'p_default';
       }
-      return state.projects.find((p) => p.id === state.activeId) || state.projects[0];
+      const p = state.projects.find((item) => item.id === state.activeId) || state.projects[0];
+      p.members = normalizeMembers(p.members);
+      if (!Array.isArray(p.notifications)) p.notifications = [];
+      p.tasks.forEach((tk) => {
+        if (!Array.isArray(tk.comments)) tk.comments = [];
+        if (!Array.isArray(tk.activities)) tk.activities = [];
+      });
+      return p;
     };
+
+    function getViewerEmail() {
+      const fromInput = normalizeEmail($('viewerEmailInput')?.value);
+      if (fromInput) {
+        state.viewerEmail = fromInput;
+        return fromInput;
+      }
+      if (state.viewerEmail) return normalizeEmail(state.viewerEmail);
+      const authMirror = readAuthMirror();
+      const sessionEmail = normalizeEmail(currentUser?.email || authMirror?.email);
+      if (sessionEmail) {
+        state.viewerEmail = sessionEmail;
+        return sessionEmail;
+      }
+      return '';
+    }
+
+    function getActorLabel() {
+      const viewer = getViewerEmail();
+      if (viewer) return viewer;
+      const authMirror = readAuthMirror();
+      return currentUser?.email || authMirror?.email || d().lead;
+    }
+
+    function resolveRecipientEmail(proj, assigneeName) {
+      const cleanName = String(assigneeName || '').trim();
+      const members = normalizeMembers(proj.members);
+      const found = members.find((m) => m.name === cleanName);
+      if (found && found.email) return found.email;
+
+      if (cleanName === d().lead || cleanName === dictMap.ar.lead || cleanName === dictMap.en.lead) {
+        const authMirror = readAuthMirror();
+        const ownerEmail = normalizeEmail(currentUser?.email || authMirror?.email || state.viewerEmail);
+        if (ownerEmail) return ownerEmail;
+      }
+
+      if (cleanName.includes('@')) return normalizeEmail(cleanName);
+      return '';
+    }
+
+    function nowStamp() {
+      return new Date().toLocaleTimeString(state.lang === 'en' ? 'en-US' : 'ar-SA', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function recordActivity(task, text) {
+      if (!task) return;
+      if (!Array.isArray(task.activities)) task.activities = [];
+      task.activities.unshift({
+        id: 'act_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        text,
+        time: nowStamp()
+      });
+      if (task.activities.length > 30) task.activities.length = 30;
+    }
+
+    function pushNotification(proj, { recipientEmail, recipientName, message, taskId }) {
+      const cleanEmail = normalizeEmail(recipientEmail);
+      if (!proj || !cleanEmail) return;
+      if (!Array.isArray(proj.notifications)) proj.notifications = [];
+      proj.notifications.unshift({
+        id: 'ntf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        recipientEmail: cleanEmail,
+        recipientName: recipientName || cleanEmail,
+        message,
+        taskId: taskId || '',
+        time: nowStamp(),
+        readBy: []
+      });
+      if (proj.notifications.length > 60) proj.notifications.length = 60;
+    }
+
+    function isReadByViewer(ntf, viewerEmail) {
+      if (!viewerEmail) return true;
+      return Array.isArray(ntf.readBy) && ntf.readBy.includes(viewerEmail);
+    }
 
     function getBarColorObj(colorId) {
       return BAR_PALETTE.find((c) => c.id === colorId) || BAR_PALETTE[0];
     }
 
-    function colorOptionsHtml(selectedId) {
+    function renderColorSwatchesHtml(selectedId, extraDataAttr = '') {
       const current = getBarColorObj(selectedId).id;
       return BAR_PALETTE.map((c) => {
-        const label = state.lang === 'en' ? c.en : c.ar;
-        return `<option value="${c.id}" ${c.id === current ? 'selected' : ''}>${label}</option>`;
+        const activeCls = c.id === current ? 'active' : '';
+        return `<button type="button" class="swatch-btn ${activeCls}" style="background:${c.hex};" data-swatch-id="${c.id}" ${extraDataAttr} aria-label="${c.hex}"></button>`;
       }).join('');
     }
 
@@ -928,6 +2009,10 @@
     }
 
     function getActualPct(task) {
+      if (Array.isArray(task.subtasks) && task.subtasks.length > 0) {
+        const doneCount = task.subtasks.filter((s) => s.done).length;
+        return clampPct((doneCount / task.subtasks.length) * 100);
+      }
       if (typeof task.actualPct === 'number' && !Number.isNaN(task.actualPct)) {
         return clampPct(task.actualPct);
       }
@@ -951,17 +2036,160 @@
       return { label: t.evalDelayed, cls: 'eval-delayed' };
     }
 
-    function persist() {
-      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
+    async function saveProjectCloud(proj) {
+      if (isDemoMode || !currentUser || !proj || !proj.name || !proj.name.trim()) return;
+      const payload = {
+        user_id: currentUser.id,
+        name: proj.name.trim(),
+        data: {
+          local_id: proj.id,
+          members: normalizeMembers(proj.members),
+          tasks: Array.isArray(proj.tasks) ? proj.tasks : [],
+          notifications: Array.isArray(proj.notifications) ? proj.notifications : []
+        },
+        updated_at: new Date().toISOString()
+      };
+
+      if (proj.cloudId) {
+        const { error } = await supabase
+          .from('projects')
+          .update({ name: payload.name, data: payload.data, updated_at: payload.updated_at })
+          .eq('id', proj.cloudId)
+          .eq('user_id', currentUser.id);
+        if (!error) return;
+      }
+
+      const { data, error } = await supabase
+        .from('projects')
+        .insert(payload)
+        .select('id')
+        .single();
+
+      if (!error && data && data.id) {
+        proj.cloudId = data.id;
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
+      }
     }
 
-    function toast(msg) {
+    async function deleteProjectCloud(proj) {
+      if (isDemoMode || !currentUser || !proj || !proj.cloudId) return;
+      await supabase
+        .from('projects')
+        .delete()
+        .eq('id', proj.cloudId)
+        .eq('user_id', currentUser.id);
+    }
+
+    function queueCloudSave(proj = activeProj()) {
+      if (isDemoMode || !currentUser || !proj) return;
+      if (cloudTimer) clearTimeout(cloudTimer);
+      cloudTimer = setTimeout(() => {
+        saveProjectCloud(proj).catch(() => {});
+      }, 250);
+    }
+
+    async function loadProjectsCloud() {
+      if (!currentUser || isDemoMode) return;
+      const { data, error } = await supabase
+        .from('projects')
+        .select('id, name, data, updated_at')
+        .eq('user_id', currentUser.id)
+        .order('updated_at', { ascending: false });
+
+      if (error || !Array.isArray(data)) return;
+
+      if (data.length > 0) {
+        const cloudList = data.map((row) => {
+          const obj = row.data && typeof row.data === 'object' ? row.data : {};
+          return {
+            id: obj.local_id || row.id,
+            cloudId: row.id,
+            name: row.name || '',
+            members: normalizeMembers(obj.members),
+            tasks: Array.isArray(obj.tasks) ? obj.tasks : [],
+            notifications: Array.isArray(obj.notifications) ? obj.notifications : []
+          };
+        });
+
+        const localOnly = state.projects.filter(
+          (lp) => lp.name && lp.name.trim() && !lp.cloudId && !cloudList.some((cp) => cp.id === lp.id)
+        );
+
+        state.projects = [...cloudList, ...localOnly];
+        if (!state.projects.some((p) => p.id === state.activeId)) {
+          state.activeId = state.projects[0].id;
+        }
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
+
+        for (const lp of localOnly) {
+          await saveProjectCloud(lp);
+        }
+      } else {
+        const namedLocal = state.projects.filter((p) => p.name && p.name.trim());
+        for (const p of namedLocal) {
+          await saveProjectCloud(p);
+        }
+      }
+    }
+
+    function persist(proj = activeProj()) {
+      try {
+        localStorage.setItem(isDemoMode ? DEMO_KEY : KEY, JSON.stringify(state));
+      } catch (_) {}
+      if (!isDemoMode) queueCloudSave(proj);
+    }
+
+    function enterDemoMode(forceReset = false) {
+      isDemoMode = true;
+      let savedDemo = null;
+      if (!forceReset) {
+        try { savedDemo = JSON.parse(localStorage.getItem(DEMO_KEY)); } catch (_) {}
+      }
+      const isCurrentBuild = savedDemo && savedDemo.demoTag === DEMO_BUILD_TAG && Array.isArray(savedDemo.projects);
+      state = isCurrentBuild
+        ? {
+            ...savedDemo,
+            demoTag: DEMO_BUILD_TAG,
+            lang: state?.lang || savedDemo.lang || 'ar',
+            tab: VALID_TABS.includes(state?.tab) ? state.tab : (savedDemo.tab || 'kanban')
+          }
+        : buildDemoState(state?.lang || 'ar');
+      try { localStorage.setItem(DEMO_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function toast(msg, undoHandler = null) {
       const el = $('toastBox');
-      el.textContent = msg;
+      const txt = $('toastText');
+      const undoBtn = $('toastUndoBtn');
+      txt.textContent = msg;
+
+      if (typeof undoHandler === 'function') {
+        pendingUndo = undoHandler;
+        undoBtn.textContent = d().undoBtn;
+        undoBtn.style.display = 'inline-flex';
+      } else {
+        pendingUndo = null;
+        undoBtn.style.display = 'none';
+      }
+
       el.classList.add('show');
       clearTimeout(toast.t);
-      toast.t = setTimeout(() => el.classList.remove('show'), 4000);
+      toast.t = setTimeout(() => {
+        el.classList.remove('show');
+        pendingUndo = null;
+        undoBtn.style.display = 'none';
+      }, typeof undoHandler === 'function' ? 6000 : 4000);
     }
+
+    $('toastUndoBtn').addEventListener('click', () => {
+      if (typeof pendingUndo === 'function') {
+        const fn = pendingUndo;
+        pendingUndo = null;
+        $('toastUndoBtn').style.display = 'none';
+        $('toastBox').classList.remove('show');
+        fn();
+      }
+    });
 
     function clearTaskDateInputs() {
       const startInp = $('taskStart');
@@ -970,15 +2198,131 @@
       if (endInp) endInp.value = '';
     }
 
+    function readAuthMirror() {
+      try {
+        const raw = localStorage.getItem(AUTH_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function renderProfileMenu() {
+      const t = d();
+      const mirror = readAuthMirror();
+      const email = normalizeEmail(currentUser?.email || mirror?.email);
+
+      $('lblProfileBtn').textContent = t.profileBtn;
+      $('dashLogoutBtn').textContent = t.logout;
+      $('profileEmailText').textContent = email;
+
+      if (email && !isDemoMode) {
+        $('profileMenuWrap').classList.add('visible');
+      } else {
+        profileDropdownOpen = false;
+        $('profileMenuWrap').classList.remove('visible');
+      }
+
+      $('profileDropdown').classList.toggle('open', profileDropdownOpen);
+      $('profileMenuBtn').setAttribute('aria-expanded', String(profileDropdownOpen));
+    }
+
+    async function syncAccountStatus() {
+      const { data } = await supabase.auth.getSession();
+      currentUser = data?.session?.user || null;
+      const mirror = readAuthMirror();
+      const email = normalizeEmail(currentUser?.email || mirror?.email);
+
+      if (currentUser && isDemoMode && !isDemoQueryRequested()) {
+        isDemoMode = false;
+        let realState = null;
+        try { realState = JSON.parse(localStorage.getItem(KEY)); } catch (_) {}
+        if (realState && Array.isArray(realState.projects)) {
+          state = realState;
+        }
+      } else if (!email && !isDemoMode) {
+        enterDemoMode(false);
+      }
+
+      $('demoBanner').classList.toggle('active', isDemoMode);
+
+      if (email && !state.viewerEmail) {
+        state.viewerEmail = email;
+      }
+      if ($('viewerEmailInput') && state.viewerEmail && !$('viewerEmailInput').value) {
+        $('viewerEmailInput').value = state.viewerEmail;
+      }
+
+      renderProfileMenu();
+    }
+
+    function renderNotifications() {
+      const t = d();
+      const proj = activeProj();
+      const viewerEmail = getViewerEmail();
+
+      if ($('viewerEmailInput') && state.viewerEmail && $('viewerEmailInput').value !== state.viewerEmail) {
+        $('viewerEmailInput').value = state.viewerEmail;
+      }
+
+      const allNotifs = Array.isArray(proj.notifications) ? proj.notifications : [];
+      const myNotifs = viewerEmail
+        ? allNotifs.filter((n) => normalizeEmail(n.recipientEmail) === viewerEmail)
+        : [];
+
+      const unreadCount = myNotifs.filter((n) => !isReadByViewer(n, viewerEmail)).length;
+      const badge = $('notifBadge');
+      badge.textContent = unreadCount;
+      badge.classList.toggle('zero', unreadCount === 0);
+
+      $('notifDropdown').classList.toggle('open', notifDropdownOpen);
+
+      if (!viewerEmail) {
+        $('notifList').innerHTML = `<div style="font-size:0.76rem; color:var(--muted); text-align:center; padding:0.65rem 0;">${t.enterEmailForNotifs}</div>`;
+        return;
+      }
+
+      if (!myNotifs.length) {
+        $('notifList').innerHTML = `<div style="font-size:0.76rem; color:var(--muted); text-align:center; padding:0.65rem 0;">${t.noNotifsForEmail}</div>`;
+        return;
+      }
+
+      $('notifList').innerHTML = myNotifs.map((n) => {
+        const isUnread = !isReadByViewer(n, viewerEmail);
+        return `
+          <button type="button" class="notif-item ${isUnread ? 'unread' : ''}" data-notif-id="${n.id}" data-notif-task="${n.taskId || ''}">
+            <div class="notif-item-title">${n.message}</div>
+            <div class="notif-item-meta">
+              <span>${n.recipientEmail || ''}</span>
+              <span>${n.time || ''}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
     function updateTexts() {
       const t = d();
       $('htmlRoot').dir = t.dir;
       $('htmlRoot').lang = state.lang;
       $('dashLangBtn').textContent = t.switchBtn;
+      $('lblDemoBadge').textContent = t.demoBadge;
+      $('lblDemoText').textContent = t.demoText;
+      $('resetDemoBtn').textContent = t.resetDemo;
+      $('demoSignInLink').textContent = t.demoSignIn;
+      renderProfileMenu();
       $('lblProj').textContent = t.proj;
       $('newProjInput').placeholder = t.newProjPh;
       $('addProjBtn').textContent = t.add;
+      $('renameProjBtn').textContent = t.renameProj;
+      $('templateProjBtn').textContent = t.templateProj;
+      $('delProjBtn').textContent = t.delProj;
       $('lblSections').textContent = t.sections;
+
+      $('viewerEmailInput').placeholder = t.viewerEmailPh;
+      $('lblNotifBtn').textContent = t.notifBtn;
+      $('lblNotifHead').textContent = t.notifHead;
+      $('markAllReadBtn').textContent = t.markAllRead;
 
       $('optSecKanban').textContent = t.tabs.kanban[0];
       $('optSecGantt').textContent = t.tabs.gantt[0];
@@ -1000,18 +2344,43 @@
       $('lblKanbanSecHead').textContent = t.tabs.kanban[0];
       $('lblTeamTitle').textContent = t.teamTitle;
       $('memberInput').placeholder = t.memberPh;
+      $('memberEmailInput').placeholder = t.memberEmailPh;
       $('addMemberBtn').textContent = t.addMember;
       $('lblNewTask').textContent = t.newTask;
+      $('lblFTitle').textContent = t.fTitle;
       $('taskTitle').placeholder = t.taskPh;
+      $('lblFAssignee').textContent = t.fAssignee;
+      $('lblFPriority').textContent = t.fPriority;
+      $('lblFStatus').textContent = t.fStatus;
+      $('lblFPred').textContent = t.fPred;
+      $('lblFActual').textContent = t.fActual;
+      $('lblFColor').textContent = t.fColor;
+      $('lblFStart').textContent = t.fStart;
+      $('lblFEnd').textContent = t.fEnd;
       $('optHigh').textContent = t.prio.high;
       $('optMed').textContent = t.prio.medium;
       $('optLow').textContent = t.prio.low;
       $('optTodo').textContent = t.st.todo;
       $('optDoing').textContent = t.st.doing;
       $('optDone').textContent = t.st.done;
+
       const prevBarColor = $('taskBarColor').value || 'pro-blue';
-      $('taskBarColor').innerHTML = colorOptionsHtml(prevBarColor);
-      $('btnAddTask').textContent = t.add;
+      $('newTaskColorSwatches').innerHTML = renderColorSwatchesHtml(prevBarColor, 'data-new-swatch="1"');
+      $('btnAddTask').textContent = t.addTaskBtn;
+
+      $('filterSearch').placeholder = t.searchPh;
+      $('filterPriority').innerHTML = `
+        <option value="">${t.allPriorities}</option>
+        <option value="high" ${filters.priority === 'high' ? 'selected' : ''}>${t.prio.high}</option>
+        <option value="medium" ${filters.priority === 'medium' ? 'selected' : ''}>${t.prio.medium}</option>
+        <option value="low" ${filters.priority === 'low' ? 'selected' : ''}>${t.prio.low}</option>
+      `;
+      $('filterCrit').innerHTML = `
+        <option value="all" ${!filters.critOnly ? 'selected' : ''}>${t.allTasks}</option>
+        <option value="crit" ${filters.critOnly ? 'selected' : ''}>${t.critOnly}</option>
+      `;
+      $('resetFiltersBtn').textContent = t.resetFilters;
+
       $('hTodo').textContent = t.st.todo;
       $('hDoing').textContent = t.st.doing;
       $('hDone').textContent = t.st.done;
@@ -1097,6 +2466,19 @@
         : `<option value="${proj.id}">—</option>`;
 
       $('sideTeamCount').textContent = proj.members.length;
+      renderNotifications();
+    }
+
+    function matchesFilters(tk, isCrit) {
+      if (filters.search) {
+        const q = filters.search.toLowerCase();
+        const hay = `${tk.title || ''} ${tk.assignee || ''} ${tk.code || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      if (filters.assignee && tk.assignee !== filters.assignee) return false;
+      if (filters.priority && tk.priority !== filters.priority) return false;
+      if (filters.critOnly && !isCrit) return false;
+      return true;
     }
 
     function renderKanban() {
@@ -1104,17 +2486,27 @@
       const proj = activeProj();
       const { critSet } = getCriticalData(proj.tasks);
 
+      $('sideTeamCount').textContent = proj.members.length;
       $('membersList').innerHTML = proj.members.length
-        ? proj.members.map((m) => `<span class="pill">${m}</span>`).join('')
+        ? proj.members.map((m, idx) => `
+            <span class="pill">
+              <span>${m.name}</span>
+              ${m.email ? `<span class="pill-email">(${m.email})</span>` : ''}
+              <button type="button" class="pill-del" data-del-member="${idx}" title="${t.del}">×</button>
+            </span>
+          `).join('')
         : `<span style="font-size:0.82rem; color:var(--muted);">${t.noMembers}</span>`;
 
-      const assignees = [t.lead, ...proj.members];
+      const assignees = [t.lead, ...proj.members.map((m) => m.name)];
       $('taskAssignee').innerHTML = assignees.map((a) => `<option value="${a}">${a}</option>`).join('');
+      $('filterAssignee').innerHTML = `<option value="">${t.allAssignees}</option>` +
+        assignees.map((a) => `<option value="${a}" ${filters.assignee === a ? 'selected' : ''}>${a}</option>`).join('');
+
       $('taskPred').innerHTML = `<option value="">${t.noPred}</option>` +
         proj.tasks.map((tk, i) => `<option value="${tk.id}">${tk.code || `A-${1010 + i * 10}`} - ${tk.title}</option>`).join('');
 
       ['todo', 'doing', 'done'].forEach((st) => {
-        const list = proj.tasks.filter((tk) => tk.status === st);
+        const list = proj.tasks.filter((tk) => tk.status === st && matchesFilters(tk, critSet.has(tk.id)));
         $(`cnt-${st}`).textContent = list.length;
         $(`col-${st}`).innerHTML = list.length
           ? list.map((tk) => {
@@ -1123,6 +2515,69 @@
               const barColorObj = getBarColorObj(tk.barColor);
               const opts = assignees.map((a) => `<option value="${a}" ${a === tk.assignee ? 'selected' : ''}>${a}</option>`).join('');
               const isEditing = editingTaskId === tk.id;
+              const isThreadOpen = openThreads.has(tk.id);
+              const isHighlighted = highlightedTaskId === tk.id;
+              const subs = Array.isArray(tk.subtasks) ? tk.subtasks : [];
+              const comments = Array.isArray(tk.comments) ? tk.comments : [];
+              const activities = Array.isArray(tk.activities) ? tk.activities : [];
+
+              const subsHtml = `
+                <div class="subtasks-box">
+                  <div style="font-size:0.72rem; font-weight:700; color:var(--navy);">${t.subtasksLbl} (${subs.filter((s) => s.done).length}/${subs.length})</div>
+                  ${subs.map((s, idx) => `
+                    <div class="subtask-item">
+                      <label>
+                        <input type="checkbox" data-sub-toggle="${tk.id}" data-sub-idx="${idx}" ${s.done ? 'checked' : ''} />
+                        <span class="${s.done ? 'subtask-done' : ''}">${s.title}</span>
+                      </label>
+                      <button type="button" class="pill-del" data-sub-del="${tk.id}" data-sub-idx="${idx}">×</button>
+                    </div>
+                  `).join('')}
+                  <div class="row" style="margin-top:0.2rem; gap:0.25rem;">
+                    <input type="text" id="sub-in-${tk.id}" placeholder="${t.newSubtaskPh}" style="padding:0.25rem 0.45rem; font-size:0.74rem; flex:1; min-width:100px; width:auto;" />
+                    <button type="button" class="tiny" data-sub-add="${tk.id}">${t.addSubtask}</button>
+                  </div>
+                </div>
+              `;
+
+              const threadHtml = isThreadOpen ? `
+                <div class="task-thread-box">
+                  <div>
+                    <div class="thread-section-title">${t.discussionLbl} (${comments.length})</div>
+                    <div class="comments-list">
+                      ${comments.length
+                        ? comments.map((c) => `
+                            <div class="comment-bubble">
+                              <div class="comment-head">
+                                <span>${c.author}</span>
+                                <span>${c.time || ''}</span>
+                              </div>
+                              <div class="comment-body">${c.text}</div>
+                            </div>
+                          `).join('')
+                        : `<div style="font-size:0.72rem; color:var(--muted);">${t.noComments}</div>`
+                      }
+                    </div>
+                    <div class="comment-form-row" style="margin-top:0.4rem;">
+                      <input type="text" id="cmt-in-${tk.id}" placeholder="${t.commentPh}" />
+                      <button type="button" class="tiny" data-cmt-send="${tk.id}">${t.sendComment}</button>
+                    </div>
+                  </div>
+
+                  <div class="activity-list">
+                    <div class="thread-section-title">${t.activityLbl} (${activities.length})</div>
+                    ${activities.length
+                      ? activities.map((a) => `
+                          <div class="activity-item">
+                            <span>• ${a.text}</span>
+                            <span>${a.time || ''}</span>
+                          </div>
+                        `).join('')
+                      : `<div style="font-size:0.71rem; color:var(--muted);">${t.noActivity}</div>`
+                    }
+                  </div>
+                </div>
+              ` : '';
 
               const editFormHtml = isEditing ? `
                 <div class="edit-box">
@@ -1139,8 +2594,11 @@
                       <option value="doing" ${tk.status === 'doing' ? 'selected' : ''}>${t.st.doing}</option>
                       <option value="done" ${tk.status === 'done' ? 'selected' : ''}>${t.st.done}</option>
                     </select>
-                    <select id="ed-color-${tk.id}">${colorOptionsHtml(tk.barColor)}</select>
-                    <input type="number" id="ed-act-${tk.id}" min="0" max="100" value="${act}" />
+                    <div class="color-swatches compact" id="ed-swatches-${tk.id}">
+                      ${renderColorSwatchesHtml(tk.barColor, `data-edit-swatch="${tk.id}"`)}
+                    </div>
+                    <input type="hidden" id="ed-color-${tk.id}" value="${barColorObj.id}" />
+                    <input type="number" id="ed-act-${tk.id}" min="0" max="100" value="${act}" ${subs.length ? 'disabled' : ''} />
                     <input type="date" id="ed-start-${tk.id}" value="${tk.start || ''}" />
                     <input type="date" id="ed-end-${tk.id}" value="${tk.end || ''}" />
                   </div>
@@ -1152,12 +2610,12 @@
               ` : '';
 
               return `
-                <div class="task ${isC ? 'crit' : ''}">
+                <div class="task ${isC ? 'crit' : ''} ${isHighlighted ? 'highlighted' : ''}" id="card-${tk.id}" draggable="true" data-drag-task="${tk.id}">
                   <div class="tags">
                     <span class="dot-bar p-${tk.priority}"></span>
                     <span class="tag-txt">${t.prio[tk.priority] || t.prio.medium}</span>
                     <span class="tag-txt">${act}%</span>
-                    <span class="tag-txt"><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${barColorObj.hex};vertical-align:middle;margin-inline-end:3px;"></i>${state.lang === 'en' ? barColorObj.en : barColorObj.ar}</span>
+                    <span class="task-color-dot" style="background:${barColorObj.hex};"></span>
                     ${isC ? `<span class="crit-tag">${t.crit}</span>` : ''}
                   </div>
                   <div class="task-title">${tk.title}</div>
@@ -1165,14 +2623,17 @@
                     <span>${tk.assignee}</span>
                     <span>${tk.start || ''} → ${tk.end || ''}</span>
                   </div>
+                  ${subsHtml}
                   <select class="tiny" data-assign="${tk.id}">${opts}</select>
                   <div class="row" style="margin-top:0.2rem;">
                     ${st !== 'todo' ? `<button type="button" class="tiny" data-move="${tk.id}" data-st="todo">${t.st.todo}</button>` : ''}
                     ${st !== 'doing' ? `<button type="button" class="tiny" data-move="${tk.id}" data-st="doing">${t.st.doing}</button>` : ''}
                     ${st !== 'done' ? `<button type="button" class="tiny" data-move="${tk.id}" data-st="done">${t.st.done}</button>` : ''}
+                    <button type="button" class="tiny" data-toggle-thread="${tk.id}">${isThreadOpen ? t.threadClose : t.threadOpen} (${comments.length})</button>
                     <button type="button" class="tiny" data-edit="${tk.id}">${t.edit}</button>
                     <button type="button" class="tiny" data-del="${tk.id}">${t.del}</button>
                   </div>
+                  ${threadHtml}
                   ${editFormHtml}
                 </div>
               `;
@@ -1228,29 +2689,30 @@
         const isC = critSet.has(n.task.id);
         const ev = getEvaluation(n.actualPct, n.plannedPct);
         const varSign = n.variance > 0 ? `+${n.variance}%` : `${n.variance}%`;
+        const hasSubs = Array.isArray(n.task.subtasks) && n.task.subtasks.length > 0;
 
         return `
-          <div class="g-row">
+          <div class="g-row ${isC ? 'crit-row' : ''}">
             <div class="g-cell" style="text-align:center; font-weight:700;">${n.code}</div>
             <div class="g-cell">${n.task.title}</div>
             <div class="g-cell" style="text-align:center;">${n.dur} ${t.days}</div>
             <div class="g-cell" style="text-align:center; font-weight:700; color:var(--navy);">${n.plannedPct}%</div>
             <div class="g-cell" style="text-align:center;">
-              <input type="number" min="0" max="100" class="actual-inline-input" data-gantt-actual="${n.task.id}" value="${n.actualPct}" />%
+              <input type="number" min="0" max="100" class="actual-inline-input" data-gantt-actual="${n.task.id}" value="${n.actualPct}" ${hasSubs ? 'disabled' : ''} />%
             </div>
             <div class="g-cell" style="text-align:center; font-weight:700;">${varSign}</div>
             <div class="g-cell" style="text-align:center;"><span class="eval-badge ${ev.cls}">${ev.label}</span></div>
             <div class="g-cell" style="text-align:center;">
-              <select class="bar-color-select" data-gantt-color="${n.task.id}" style="border-inline-start:4px solid ${n.barColorObj.hex};">
-                ${colorOptionsHtml(n.barColorObj.id)}
-              </select>
+              <div class="color-swatches compact">
+                ${renderColorSwatchesHtml(n.barColorObj.id, `data-gantt-swatch="${n.task.id}"`)}
+              </div>
             </div>
             <div class="g-cell" style="text-align:center;">${n.task.start || '-'}</div>
             <div class="g-cell" style="text-align:center;">${n.task.end || '-'}</div>
             <div class="g-track">
               <div class="g-bar ${isC ? 'crit' : ''}" style="margin-inline-start:${left}%; width:${width}%;">
                 <div class="g-fill" style="width:${n.actualPct}%; background:${n.barColorObj.hex};"></div>
-                <span class="g-lbl">${n.actualPct}%</span>
+                <span class="g-lbl">${n.actualPct}%${isC ? `<span class="g-crit-pin">${t.crit}</span>` : ''}</span>
               </div>
             </div>
           </div>
@@ -1354,10 +2816,9 @@
       const rows = [['Code', 'Task', 'Assignee', 'Priority', 'Status', 'Bar Color', 'Planned %', 'Actual %', 'Tracking', 'Evaluation', 'Start', 'End']];
       nodes.forEach((n) => {
         const ev = getEvaluation(n.actualPct, n.plannedPct).label;
-        const colorName = state.lang === 'en' ? n.barColorObj.en : n.barColorObj.ar;
         rows.push([
           n.code, n.task.title, n.task.assignee, n.task.priority, n.task.status,
-          colorName, `${n.plannedPct}%`, `${n.actualPct}%`, `${n.variance}%`, ev, n.task.start, n.task.end
+          n.barColorObj.hex, `${n.plannedPct}%`, `${n.actualPct}%`, `${n.variance}%`, ev, n.task.start, n.task.end
         ]);
       });
       const csv = '\uFEFF' + rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
@@ -1394,8 +2855,9 @@
       }
     }
 
-    function renderActiveSection() {
+    function renderActiveSection(shouldCloudSync = false) {
       if (!VALID_TABS.includes(state.tab)) state.tab = 'kanban';
+      $('demoBanner').classList.toggle('active', isDemoMode);
       document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === `panel-${state.tab}`));
       const isEmailTab = state.tab === 'email_request';
       $('pageTitle').style.display = isEmailTab ? 'none' : '';
@@ -1408,12 +2870,109 @@
       if (window.location.hash !== `#${state.tab}`) {
         try { history.replaceState(null, '', `#${state.tab}`); } catch (_) {}
       }
-      persist();
+      try {
+        localStorage.setItem(isDemoMode ? DEMO_KEY : KEY, JSON.stringify(state));
+      } catch (_) {}
+      if (shouldCloudSync && !isDemoMode) queueCloudSave(activeProj());
     }
+
+    $('resetDemoBtn').addEventListener('click', () => {
+      enterDemoMode(true);
+      editingTaskId = null;
+      renderActiveSection(false);
+      toast(d().demoResetMsg);
+    });
+
+    $('brandLogoLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      window.location.href = 'index.html';
+    });
 
     $('dashLangBtn').addEventListener('click', () => {
       state.lang = state.lang === 'ar' ? 'en' : 'ar';
-      renderActiveSection();
+      renderActiveSection(false);
+    });
+
+    $('profileMenuBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      notifDropdownOpen = false;
+      profileDropdownOpen = !profileDropdownOpen;
+      renderNotifications();
+      renderProfileMenu();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (profileDropdownOpen && !e.target.closest('#profileMenuWrap')) {
+        profileDropdownOpen = false;
+        renderProfileMenu();
+      }
+      if (notifDropdownOpen && !e.target.closest('.notif-wrap')) {
+        notifDropdownOpen = false;
+        renderNotifications();
+      }
+    });
+
+    $('viewerEmailInput').addEventListener('input', (e) => {
+      state.viewerEmail = normalizeEmail(e.target.value);
+      try { localStorage.setItem(isDemoMode ? DEMO_KEY : KEY, JSON.stringify(state)); } catch (_) {}
+      renderNotifications();
+    });
+
+    $('notifBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      profileDropdownOpen = false;
+      notifDropdownOpen = !notifDropdownOpen;
+      renderProfileMenu();
+      renderNotifications();
+    });
+
+    $('markAllReadBtn').addEventListener('click', () => {
+      const viewerEmail = getViewerEmail();
+      if (!viewerEmail) return;
+      const proj = activeProj();
+      (proj.notifications || []).forEach((n) => {
+        if (normalizeEmail(n.recipientEmail) === viewerEmail) {
+          if (!Array.isArray(n.readBy)) n.readBy = [];
+          if (!n.readBy.includes(viewerEmail)) n.readBy.push(viewerEmail);
+        }
+      });
+      renderNotifications();
+      persist(proj);
+    });
+
+    $('notifList').addEventListener('click', (e) => {
+      const item = e.target.closest('[data-notif-id]');
+      if (!item) return;
+      const viewerEmail = getViewerEmail();
+      const proj = activeProj();
+      const ntf = (proj.notifications || []).find((x) => x.id === item.dataset.notifId);
+      if (ntf && viewerEmail) {
+        if (!Array.isArray(ntf.readBy)) ntf.readBy = [];
+        if (!ntf.readBy.includes(viewerEmail)) ntf.readBy.push(viewerEmail);
+      }
+      const targetTaskId = item.dataset.notifTask;
+      notifDropdownOpen = false;
+      if (targetTaskId) {
+        state.tab = 'kanban';
+        openThreads.add(targetTaskId);
+        highlightedTaskId = targetTaskId;
+      }
+      renderActiveSection(false);
+      persist(proj);
+      if (targetTaskId) {
+        setTimeout(() => {
+          const cardEl = document.getElementById(`card-${targetTaskId}`);
+          if (cardEl) cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 80);
+      }
+    });
+
+    $('dashLogoutBtn').addEventListener('click', async () => {
+      profileDropdownOpen = false;
+      await supabase.auth.signOut();
+      currentUser = null;
+      try { localStorage.removeItem(AUTH_KEY); } catch (_) {}
+      window.location.href = 'index.html';
     });
 
     document.querySelectorAll('[data-export-excel]').forEach((btn) => {
@@ -1436,12 +2995,12 @@
     $('sectionSelect').addEventListener('change', (e) => {
       state.tab = VALID_TABS.includes(e.target.value) ? e.target.value : 'kanban';
       editingTaskId = null;
-      renderActiveSection();
+      renderActiveSection(false);
     });
 
     window.addEventListener('hashchange', () => {
       syncTabFromHash();
-      renderActiveSection();
+      renderActiveSection(false);
     });
 
     $('addProjBtn').addEventListener('click', () => {
@@ -1449,67 +3008,445 @@
       if (!name) return;
       const id = 'p' + Date.now();
       state.projects = state.projects.filter((p) => p.name && p.name.trim());
-      state.projects.push({ id, name, members: [], tasks: [] });
+      const newProj = { id, name, members: [], tasks: [], notifications: [] };
+      state.projects.push(newProj);
       state.activeId = id;
       editingTaskId = null;
       $('newProjInput').value = '';
-      renderActiveSection();
+      renderActiveSection(false);
+      persist(newProj);
+      toast(d().savedMsg);
+    });
+
+    $('renameProjBtn').addEventListener('click', () => {
+      const proj = activeProj();
+      const nextName = window.prompt(d().renamePrompt, proj.name || '');
+      if (nextName === null) return;
+      const clean = nextName.trim();
+      if (!clean) return;
+      proj.name = clean;
+      renderActiveSection(false);
+      persist(proj);
+      toast(d().savedMsg);
+    });
+
+    $('templateProjBtn').addEventListener('click', () => {
+      const proj = activeProj();
+      const actor = getActorLabel();
+      const t = d();
+      if (!proj.name || !proj.name.trim()) {
+        proj.name = state.lang === 'en' ? 'Sample Project' : 'مشروع نموذجي';
+      }
+      const now = new Date();
+      const fmt = (offsetDays) => {
+        const dt = new Date(now.getTime() + offsetDays * 86400000);
+        return dt.toISOString().slice(0, 10);
+      };
+      const t1 = 't_tpl_1_' + Date.now();
+      const t2 = 't_tpl_2_' + Date.now();
+      const t3 = 't_tpl_3_' + Date.now();
+      const isEn = state.lang === 'en';
+      const created = [
+        {
+          id: t1, code: `A-${1010 + proj.tasks.length * 10}`,
+          title: isEn ? 'Scope & Requirements' : 'حصر المتطلبات والنطاق',
+          assignee: t.lead, priority: 'high', predecessorId: '',
+          status: 'done', barColor: 'emerald', actualPct: 100,
+          start: fmt(-5), end: fmt(1),
+          subtasks: [{ title: isEn ? 'Stakeholder sign-off' : 'اعتماد النطاق', done: true }],
+          comments: [], activities: [{ id: 'a1_' + Date.now(), text: t.actCreated(actor), time: nowStamp() }]
+        },
+        {
+          id: t2, code: `A-${1020 + proj.tasks.length * 10}`,
+          title: isEn ? 'Core Execution' : 'التنفيذ الرئيسي',
+          assignee: t.lead, priority: 'high', predecessorId: t1,
+          status: 'doing', barColor: 'pro-blue', actualPct: 50,
+          start: fmt(2), end: fmt(10),
+          subtasks: [
+            { title: isEn ? 'Phase 1 deliverables' : 'مخرجات المرحلة الأولى', done: true },
+            { title: isEn ? 'Quality check' : 'مراجعة الجودة', done: false }
+          ],
+          comments: [], activities: [{ id: 'a2_' + Date.now(), text: t.actCreated(actor), time: nowStamp() }]
+        },
+        {
+          id: t3, code: `A-${1030 + proj.tasks.length * 10}`,
+          title: isEn ? 'Handover & Closure' : 'التسليم والإغلاق',
+          assignee: t.lead, priority: 'medium', predecessorId: t2,
+          status: 'todo', barColor: 'violet', actualPct: 0,
+          start: fmt(11), end: fmt(16), subtasks: [],
+          comments: [], activities: [{ id: 'a3_' + Date.now(), text: t.actCreated(actor), time: nowStamp() }]
+        }
+      ];
+      proj.tasks.push(...created);
+      created.forEach((tk) => {
+        const recEmail = resolveRecipientEmail(proj, tk.assignee);
+        if (recEmail) {
+          pushNotification(proj, {
+            recipientEmail: recEmail,
+            recipientName: tk.assignee,
+            message: t.notifAssigned(actor, tk.assignee, tk.title),
+            taskId: tk.id
+          });
+        }
+      });
+      renderActiveSection(false);
+      persist(proj);
+      toast(d().templateApplied);
+    });
+
+    $('delProjBtn').addEventListener('click', async () => {
+      const proj = activeProj();
+      if (!window.confirm(d().delProjConfirm)) return;
+      await deleteProjectCloud(proj);
+      state.projects = state.projects.filter((p) => p.id !== proj.id);
+      if (!state.projects.length) {
+        state.projects.push({ id: 'p_default', name: '', members: [], tasks: [], notifications: [] });
+        state.activeId = 'p_default';
+      } else {
+        state.activeId = state.projects[0].id;
+      }
+      editingTaskId = null;
+      try { localStorage.setItem(isDemoMode ? DEMO_KEY : KEY, JSON.stringify(state)); } catch (_) {}
+      renderActiveSection(false);
       toast(d().savedMsg);
     });
 
     $('projectSelect').addEventListener('change', (e) => {
       state.activeId = e.target.value;
       editingTaskId = null;
-      renderActiveSection();
+      renderActiveSection(false);
     });
 
     $('addMemberBtn').addEventListener('click', () => {
       const name = $('memberInput').value.trim();
+      const email = normalizeEmail($('memberEmailInput').value);
       if (!name) return;
-      activeProj().members.push(name);
+      const proj = activeProj();
+      proj.members = normalizeMembers(proj.members);
+      const existing = proj.members.find((m) => m.name === name);
+      if (existing) {
+        if (email) existing.email = email;
+      } else {
+        proj.members.push({ name, email });
+      }
+      if (email && !state.viewerEmail) {
+        state.viewerEmail = email;
+        $('viewerEmailInput').value = email;
+      }
       $('memberInput').value = '';
-      renderActiveSection();
+      $('memberEmailInput').value = '';
+      renderActiveSection(false);
+      persist(proj);
       toast(d().savedMsg);
+    });
+
+    $('membersList').addEventListener('click', (e) => {
+      const delBtn = e.target.closest('[data-del-member]');
+      if (!delBtn) return;
+      const idx = Number(delBtn.dataset.delMember);
+      const proj = activeProj();
+      proj.members = normalizeMembers(proj.members);
+      const removed = proj.members[idx];
+      if (!removed) return;
+      proj.members.splice(idx, 1);
+      renderActiveSection(false);
+      persist(proj);
+      toast(d().deletedMemberMsg, () => {
+        proj.members.splice(idx, 0, removed);
+        renderActiveSection(false);
+        persist(proj);
+        toast(d().restoredMsg);
+      });
+    });
+
+    $('filterSearch').addEventListener('input', (e) => {
+      filters.search = e.target.value.trim();
+      renderKanban();
+    });
+
+    $('filterAssignee').addEventListener('change', (e) => {
+      filters.assignee = e.target.value;
+      renderKanban();
+    });
+
+    $('filterPriority').addEventListener('change', (e) => {
+      filters.priority = e.target.value;
+      renderKanban();
+    });
+
+    $('filterCrit').addEventListener('change', (e) => {
+      filters.critOnly = e.target.value === 'crit';
+      renderKanban();
+    });
+
+    $('resetFiltersBtn').addEventListener('click', () => {
+      filters.search = '';
+      filters.assignee = '';
+      filters.priority = '';
+      filters.critOnly = false;
+      $('filterSearch').value = '';
+      updateTexts();
+      renderKanban();
+    });
+
+    $('newTaskColorSwatches').addEventListener('click', (e) => {
+      const sw = e.target.closest('[data-new-swatch]');
+      if (!sw) return;
+      const colorId = sw.dataset.swatchId;
+      $('taskBarColor').value = colorId;
+      $('newTaskColorSwatches').innerHTML = renderColorSwatchesHtml(colorId, 'data-new-swatch="1"');
+    });
+
+    $('taskStart').addEventListener('change', (e) => {
+      const endInp = $('taskEnd');
+      if (e.target.value) {
+        endInp.min = e.target.value;
+        if (endInp.value && endInp.value < e.target.value) {
+          endInp.value = e.target.value;
+        }
+      } else {
+        endInp.removeAttribute('min');
+      }
     });
 
     $('taskForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const title = $('taskTitle').value.trim();
       if (!title) return;
+      const startVal = $('taskStart').value;
+      const endVal = $('taskEnd').value;
+      if (startVal && endVal && endVal < startVal) {
+        toast(d().dateOrderError);
+        return;
+      }
+
+      const t = d();
       const proj = activeProj();
+      const actor = getActorLabel();
       const stVal = $('taskStatus').value;
+      const assigneeVal = $('taskAssignee').value;
       const rawAct = $('taskActual').value;
       const actualPct = rawAct !== '' ? clampPct(rawAct) : (stVal === 'done' ? 100 : (stVal === 'doing' ? 50 : 0));
       const barColor = getBarColorObj($('taskBarColor').value).id;
 
-      proj.tasks.push({
+      const newTask = {
         id: 't' + Date.now(),
         code: `A-${1010 + proj.tasks.length * 10}`,
         title,
-        assignee: $('taskAssignee').value,
+        assignee: assigneeVal,
         priority: $('taskPriority').value,
         predecessorId: $('taskPred').value,
         status: stVal,
         barColor,
         actualPct,
-        start: $('taskStart').value,
-        end: $('taskEnd').value
-      });
+        start: startVal,
+        end: endVal,
+        subtasks: [],
+        comments: [],
+        activities: []
+      };
+
+      recordActivity(newTask, t.actCreated(actor));
+      const recEmail = resolveRecipientEmail(proj, assigneeVal);
+      if (recEmail) {
+        pushNotification(proj, {
+          recipientEmail: recEmail,
+          recipientName: assigneeVal,
+          message: t.notifAssigned(actor, assigneeVal, title),
+          taskId: newTask.id
+        });
+      }
+
+      proj.tasks.push(newTask);
       $('taskTitle').value = '';
       $('taskActual').value = '0';
       clearTaskDateInputs();
-      renderActiveSection();
-      toast(d().savedMsg);
+      renderActiveSection(false);
+      persist(proj);
+      toast(t.savedMsg);
+    });
+
+    $('panel-kanban').addEventListener('dragstart', (e) => {
+      const card = e.target.closest('[data-drag-task]');
+      if (!card) return;
+      draggedTaskId = card.dataset.dragTask;
+      card.classList.add('dragging');
+    });
+
+    $('panel-kanban').addEventListener('dragend', (e) => {
+      const card = e.target.closest('[data-drag-task]');
+      if (card) card.classList.remove('dragging');
+      document.querySelectorAll('[data-col-drop]').forEach((c) => c.classList.remove('drag-over'));
+      draggedTaskId = null;
+    });
+
+    document.querySelectorAll('[data-col-drop]').forEach((col) => {
+      col.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        col.classList.add('drag-over');
+      });
+      col.addEventListener('dragleave', () => {
+        col.classList.remove('drag-over');
+      });
+      col.addEventListener('drop', (e) => {
+        e.preventDefault();
+        col.classList.remove('drag-over');
+        const nextSt = col.dataset.colDrop;
+        if (!draggedTaskId || !nextSt) return;
+        const proj = activeProj();
+        const tk = proj.tasks.find((x) => x.id === draggedTaskId);
+        if (tk && tk.status !== nextSt) {
+          const t = d();
+          const actor = getActorLabel();
+          tk.status = nextSt;
+          if (tk.status === 'done' && (!tk.subtasks || !tk.subtasks.length) && getActualPct(tk) < 100) {
+            tk.actualPct = 100;
+          }
+          recordActivity(tk, t.actStatus(actor, t.st[nextSt] || nextSt));
+          const recEmail = resolveRecipientEmail(proj, tk.assignee);
+          if (recEmail) {
+            pushNotification(proj, {
+              recipientEmail: recEmail,
+              recipientName: tk.assignee,
+              message: t.notifStatus(actor, tk.title, t.st[nextSt] || nextSt),
+              taskId: tk.id
+            });
+          }
+          renderActiveSection(false);
+          persist(proj);
+        }
+      });
     });
 
     $('panel-kanban').addEventListener('change', (e) => {
       const sel = e.target.closest('[data-assign]');
-      if (!sel) return;
-      const tk = activeProj().tasks.find((x) => x.id === sel.dataset.assign);
-      if (tk) { tk.assignee = sel.value; persist(); }
+      if (sel) {
+        const proj = activeProj();
+        const tk = proj.tasks.find((x) => x.id === sel.dataset.assign);
+        if (tk && tk.assignee !== sel.value) {
+          const t = d();
+          const actor = getActorLabel();
+          tk.assignee = sel.value;
+          recordActivity(tk, t.actAssigned(actor, tk.assignee));
+          const recEmail = resolveRecipientEmail(proj, tk.assignee);
+          if (recEmail) {
+            pushNotification(proj, {
+              recipientEmail: recEmail,
+              recipientName: tk.assignee,
+              message: t.notifAssigned(actor, tk.assignee, tk.title),
+              taskId: tk.id
+            });
+          }
+          renderActiveSection(false);
+          persist(proj);
+        }
+        return;
+      }
+
+      const subChk = e.target.closest('[data-sub-toggle]');
+      if (subChk) {
+        const proj = activeProj();
+        const tk = proj.tasks.find((x) => x.id === subChk.dataset.subToggle);
+        const idx = Number(subChk.dataset.subIdx);
+        if (tk && Array.isArray(tk.subtasks) && tk.subtasks[idx]) {
+          tk.subtasks[idx].done = subChk.checked;
+          tk.actualPct = getActualPct(tk);
+          if (tk.actualPct === 100) tk.status = 'done';
+          recordActivity(tk, d().actProgress(getActorLabel(), tk.actualPct));
+          renderActiveSection(false);
+          persist(proj);
+        }
+      }
     });
 
     $('panel-kanban').addEventListener('click', (e) => {
+      const threadBtn = e.target.closest('[data-toggle-thread]');
+      if (threadBtn) {
+        const tid = threadBtn.dataset.toggleThread;
+        if (openThreads.has(tid)) openThreads.delete(tid);
+        else openThreads.add(tid);
+        renderKanban();
+        return;
+      }
+
+      const cmtSend = e.target.closest('[data-cmt-send]');
+      if (cmtSend) {
+        const tid = cmtSend.dataset.cmtSend;
+        const inp = $(`cmt-in-${tid}`);
+        const cmtText = (inp?.value || '').trim();
+        if (!cmtText) return;
+        const t = d();
+        const proj = activeProj();
+        const tk = proj.tasks.find((x) => x.id === tid);
+        if (tk) {
+          const sender = getActorLabel();
+          if (!Array.isArray(tk.comments)) tk.comments = [];
+          tk.comments.push({
+            id: 'cmt_' + Date.now(),
+            author: sender,
+            text: cmtText,
+            time: nowStamp()
+          });
+          recordActivity(tk, t.actComment(sender));
+          const recEmail = resolveRecipientEmail(proj, tk.assignee);
+          if (recEmail && recEmail !== normalizeEmail(sender)) {
+            pushNotification(proj, {
+              recipientEmail: recEmail,
+              recipientName: tk.assignee,
+              message: t.notifComment(sender, tk.title),
+              taskId: tk.id
+            });
+          }
+          renderActiveSection(false);
+          persist(proj);
+        }
+        return;
+      }
+
+      const editSw = e.target.closest('[data-edit-swatch]');
+      if (editSw) {
+        const tid = editSw.dataset.editSwatch;
+        const colorId = editSw.dataset.swatchId;
+        const hiddenInp = $(`ed-color-${tid}`);
+        const wrap = $(`ed-swatches-${tid}`);
+        if (hiddenInp) hiddenInp.value = colorId;
+        if (wrap) wrap.innerHTML = renderColorSwatchesHtml(colorId, `data-edit-swatch="${tid}"`);
+        return;
+      }
+
+      const subAdd = e.target.closest('[data-sub-add]');
+      if (subAdd) {
+        const tid = subAdd.dataset.subAdd;
+        const inp = $(`sub-in-${tid}`);
+        const subTitle = (inp?.value || '').trim();
+        if (!subTitle) return;
+        const proj = activeProj();
+        const tk = proj.tasks.find((x) => x.id === tid);
+        if (tk) {
+          if (!Array.isArray(tk.subtasks)) tk.subtasks = [];
+          tk.subtasks.push({ title: subTitle, done: false });
+          tk.actualPct = getActualPct(tk);
+          renderActiveSection(false);
+          persist(proj);
+        }
+        return;
+      }
+
+      const subDel = e.target.closest('[data-sub-del]');
+      if (subDel) {
+        const tid = subDel.dataset.subDel;
+        const idx = Number(subDel.dataset.subIdx);
+        const proj = activeProj();
+        const tk = proj.tasks.find((x) => x.id === tid);
+        if (tk && Array.isArray(tk.subtasks)) {
+          tk.subtasks.splice(idx, 1);
+          if (tk.subtasks.length) tk.actualPct = getActualPct(tk);
+          renderActiveSection(false);
+          persist(proj);
+        }
+        return;
+      }
+
       const editBtn = e.target.closest('[data-edit]');
       if (editBtn) {
         editingTaskId = editBtn.dataset.edit;
@@ -1527,92 +3464,182 @@
       const saveEditBtn = e.target.closest('[data-save-edit]');
       if (saveEditBtn) {
         const id = saveEditBtn.dataset.saveEdit;
-        const tk = activeProj().tasks.find((x) => x.id === id);
+        const t = d();
+        const proj = activeProj();
+        const actor = getActorLabel();
+        const tk = proj.tasks.find((x) => x.id === id);
         if (tk) {
           const newTitle = ($(`ed-title-${id}`)?.value || '').trim();
+          const newStart = $(`ed-start-${id}`)?.value || tk.start;
+          const newEnd = $(`ed-end-${id}`)?.value || tk.end;
+          if (newStart && newEnd && newEnd < newStart) {
+            toast(t.dateOrderError);
+            return;
+          }
+          const prevAssignee = tk.assignee;
+          const prevStatus = tk.status;
+
           if (newTitle) tk.title = newTitle;
           tk.assignee = $(`ed-assign-${id}`)?.value || tk.assignee;
           tk.priority = $(`ed-prio-${id}`)?.value || tk.priority;
           tk.status = $(`ed-st-${id}`)?.value || tk.status;
           tk.barColor = getBarColorObj($(`ed-color-${id}`)?.value).id;
-          tk.start = $(`ed-start-${id}`)?.value || tk.start;
-          tk.end = $(`ed-end-${id}`)?.value || tk.end;
-          tk.actualPct = clampPct($(`ed-act-${id}`)?.value);
+          tk.start = newStart;
+          tk.end = newEnd;
+          if (!Array.isArray(tk.subtasks) || !tk.subtasks.length) {
+            tk.actualPct = clampPct($(`ed-act-${id}`)?.value);
+          }
+
+          if (tk.assignee !== prevAssignee) {
+            recordActivity(tk, t.actAssigned(actor, tk.assignee));
+            const recEmail = resolveRecipientEmail(proj, tk.assignee);
+            if (recEmail) {
+              pushNotification(proj, {
+                recipientEmail: recEmail,
+                recipientName: tk.assignee,
+                message: t.notifAssigned(actor, tk.assignee, tk.title),
+                taskId: tk.id
+              });
+            }
+          }
+          if (tk.status !== prevStatus) {
+            recordActivity(tk, t.actStatus(actor, t.st[tk.status] || tk.status));
+            const recEmail = resolveRecipientEmail(proj, tk.assignee);
+            if (recEmail) {
+              pushNotification(proj, {
+                recipientEmail: recEmail,
+                recipientName: tk.assignee,
+                message: t.notifStatus(actor, tk.title, t.st[tk.status] || tk.status),
+                taskId: tk.id
+              });
+            }
+          }
+
           editingTaskId = null;
-          renderActiveSection();
-          toast(d().savedMsg);
+          renderActiveSection(false);
+          persist(proj);
+          toast(t.savedMsg);
         }
         return;
       }
 
       const mv = e.target.closest('[data-move]');
       if (mv) {
-        const tk = activeProj().tasks.find((x) => x.id === mv.dataset.move);
+        const proj = activeProj();
+        const tk = proj.tasks.find((x) => x.id === mv.dataset.move);
         if (tk) {
-          tk.status = mv.dataset.st;
-          if (tk.status === 'done' && getActualPct(tk) < 100) tk.actualPct = 100;
-          renderActiveSection();
+          const t = d();
+          const actor = getActorLabel();
+          const nextSt = mv.dataset.st;
+          tk.status = nextSt;
+          if (tk.status === 'done' && (!tk.subtasks || !tk.subtasks.length) && getActualPct(tk) < 100) {
+            tk.actualPct = 100;
+          }
+          recordActivity(tk, t.actStatus(actor, t.st[nextSt] || nextSt));
+          const recEmail = resolveRecipientEmail(proj, tk.assignee);
+          if (recEmail) {
+            pushNotification(proj, {
+              recipientEmail: recEmail,
+              recipientName: tk.assignee,
+              message: t.notifStatus(actor, tk.title, t.st[nextSt] || nextSt),
+              taskId: tk.id
+            });
+          }
+          renderActiveSection(false);
+          persist(proj);
         }
         return;
       }
       const dl = e.target.closest('[data-del]');
       if (dl) {
         const proj = activeProj();
-        if (editingTaskId === dl.dataset.del) editingTaskId = null;
-        proj.tasks = proj.tasks.filter((x) => x.id !== dl.dataset.del);
-        renderActiveSection();
+        const taskId = dl.dataset.del;
+        const idx = proj.tasks.findIndex((x) => x.id === taskId);
+        if (idx === -1) return;
+        const [removedTask] = proj.tasks.splice(idx, 1);
+        if (editingTaskId === taskId) editingTaskId = null;
+        openThreads.delete(taskId);
+        renderActiveSection(false);
+        persist(proj);
+        toast(d().deletedTaskMsg, () => {
+          proj.tasks.splice(idx, 0, removedTask);
+          renderActiveSection(false);
+          persist(proj);
+          toast(d().restoredMsg);
+        });
+      }
+    });
+
+    $('panel-gantt').addEventListener('click', (e) => {
+      const ganttSw = e.target.closest('[data-gantt-swatch]');
+      if (!ganttSw) return;
+      const proj = activeProj();
+      const tk = proj.tasks.find((x) => x.id === ganttSw.dataset.ganttSwatch);
+      if (tk) {
+        tk.barColor = getBarColorObj(ganttSw.dataset.swatchId).id;
+        renderGantt();
+        persist(proj);
       }
     });
 
     $('panel-gantt').addEventListener('change', (e) => {
       const actInp = e.target.closest('[data-gantt-actual]');
       if (actInp) {
-        const tk = activeProj().tasks.find((x) => x.id === actInp.dataset.ganttActual);
+        const proj = activeProj();
+        const tk = proj.tasks.find((x) => x.id === actInp.dataset.ganttActual);
         if (tk) {
           tk.actualPct = clampPct(actInp.value);
           if (tk.actualPct === 100) tk.status = 'done';
           else if (tk.actualPct > 0 && tk.status === 'todo') tk.status = 'doing';
+          recordActivity(tk, d().actProgress(getActorLabel(), tk.actualPct));
           renderGantt();
-          persist();
-        }
-        return;
-      }
-
-      const colSel = e.target.closest('[data-gantt-color]');
-      if (colSel) {
-        const tk = activeProj().tasks.find((x) => x.id === colSel.dataset.ganttColor);
-        if (tk) {
-          tk.barColor = getBarColorObj(colSel.value).id;
-          renderGantt();
-          persist();
+          persist(proj);
         }
       }
     });
 
     $('ganttScale').addEventListener('change', (e) => {
       state.scale = e.target.value;
-      renderActiveSection();
+      renderActiveSection(false);
     });
 
-    $('btnBar').addEventListener('click', () => { state.chartType = 'bar'; renderActiveSection(); });
-    $('btnPie').addEventListener('click', () => { state.chartType = 'pie'; renderActiveSection(); });
-    $('chartMetric').addEventListener('change', (e) => { state.chartMetric = e.target.value; renderActiveSection(); });
+    $('btnBar').addEventListener('click', () => { state.chartType = 'bar'; renderActiveSection(false); });
+    $('btnPie').addEventListener('click', () => { state.chartType = 'pie'; renderActiveSection(false); });
+    $('chartMetric').addEventListener('change', (e) => { state.chartMetric = e.target.value; renderActiveSection(false); });
+
+    supabase.auth.onAuthStateChange(async (_event, session) => {
+      currentUser = session?.user || null;
+      await syncAccountStatus();
+      if (currentUser && !isDemoMode) {
+        await loadProjectsCloud();
+        renderActiveSection(false);
+      }
+    });
 
     window.addEventListener('storage', (e) => {
-      if (e.key === KEY && e.newValue) {
+      if (e.key === KEY && e.newValue && !isDemoMode) {
         try {
           const next = JSON.parse(e.newValue);
           if (next && (next.lang === 'ar' || next.lang === 'en')) {
             state.lang = next.lang;
-            renderActiveSection();
+            renderActiveSection(false);
           }
         } catch (_) {}
       }
     });
 
+    if (isDemoQueryRequested()) {
+      enterDemoMode(false);
+    }
+
     syncTabFromHash();
     clearTaskDateInputs();
-    renderActiveSection();
+    renderActiveSection(false);
+    await syncAccountStatus();
+    if (currentUser && !isDemoMode) {
+      await loadProjectsCloud();
+      renderActiveSection(false);
+    }
   </script>
 </body>
 </html>
