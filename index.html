@@ -506,13 +506,26 @@
         <p id="f3Desc">استقبال طلبات الاستشارات ومتابعة المناقشات والردود لكل مشروع بوضوح.</p>
       </article>
     </section>
+
+    <section class="card" style="margin-top:1.5rem;">
+      <h2>الدخول والاشتراك عبر Pi</h2>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="piLoginBtn">تسجيل الدخول بحساب Pi</button>
+        <button type="button" class="btn btn-soft" data-plan="standard" data-amount="1" disabled>Standard — 1 Test-Pi</button>
+        <button type="button" class="btn btn-soft" data-plan="pro" data-amount="3" disabled>Pro — 3 Test-Pi</button>
+      </div>
+      <div class="auth-msg" id="piMsg"></div>
+    </section>
   </main>
+
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <script src="pi-auth.js"></script>
 
   <script type="module">
     import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-    const SUPABASE_URL = 'https://scyajviehbvsvnnzzlku.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_TJAKNBK9mRhBGy5WqVWYAA_LrhNrpFy';
+    const SUPABASE_URL = 'https://syxaabzqocmfbrxqmwoy.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_CXmTVA1UtawdEgdhv-30zQ_-aicQkqR';
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const SHARED_KEY = 'buna_fast_v19';
