@@ -29,6 +29,7 @@
     try {
       const auth = await Pi.authenticate(['username', 'payments'], finishOld);
       const user = await post('/api/me', { accessToken: auth.accessToken });
+      try { localStorage.setItem('buna_session', user.session); } catch (_) {}
       say(`أهلاً ${user.username}`);
       payBtns.forEach((b) => { b.disabled = false; });
       // Trial or paid: go straight to the workspace.
