@@ -54,3 +54,7 @@ drop policy if exists own_lead on registered_users;
 create policy own_lead on registered_users for all to authenticated
   using (email = lower(auth.jwt() ->> 'email'))
   with check (email = lower(auth.jwt() ->> 'email'));
+
+-- New Supabase projects need explicit grants for the Data API.
+grant select, insert, update, delete on pi_users, payments, user_profiles to service_role;
+grant select, insert, update, delete on projects, registered_users to authenticated, service_role;
