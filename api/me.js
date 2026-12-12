@@ -23,8 +23,8 @@ export default async function handler(req, res) {
       headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
       body: JSON.stringify({ ...user, last_login: new Date().toISOString() }),
     });
-    startSession(res, user);
-    return res.status(200).json({ ...user, access: await getAccess(user) });
+    const session = startSession(res, user);
+    return res.status(200).json({ ...user, session, access: await getAccess(user) });
   } catch (err) {
     console.error('me:', err.message);
     return res.status(500).json({ error: 'Server error' });

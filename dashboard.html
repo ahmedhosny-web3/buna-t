@@ -1859,12 +1859,12 @@
     }
 
     async function api(url, method = 'GET', body) {
-      const r = await fetch(url, {
-        method,
-        headers: body ? { 'Content-Type': 'application/json' } : undefined,
-        body: body ? JSON.stringify(body) : undefined
-      });
-      if (!r.ok) throw new Error(`${url} ${r.status}`);
+      const headers = body ? { 'Content-Type': 'application/json' } : {};
+      let session = null;
+      try { session = localStorage.getItem('buna_session'); } catch (_) {}
+      if (session) headers.Authorization = `Bearer ${session}`;
+      const r = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined });
+      if (!r.ok) throw Object.assign(new Error(`${url} ${r.status}`), { status: r.status });
       return r.json();
     }
 
@@ -1895,7 +1895,7 @@
       if (!currentUser || !proj) return;
       if (cloudTimer) clearTimeout(cloudTimer);
       cloudTimer = setTimeout(() => {
-        saveProjectCloud(proj).catch(() => {});
+        saveProjectCloud(proj).catch((e) => toast(`تعذر الحفظ على السيرفر (${e.status || 'شبكة'})`));
       }, 250);
     }
 
@@ -2006,7 +2006,13 @@
     }
 
     async function syncAccountStatus() {
-      const me = await api('/api/me').catch(() => null);
+      let me = null;
+      try {
+        me = await api('/api/me');
+      } catch (e) {
+        // Only a real "not signed in" sends the user back; other errors are shown.
+        if (e.status !== 401) return toast(`تعذر الاتصال بالسيرفر (${e.status || 'شبكة'})`);
+      }
       currentUser = me ? { id: me.uid, email: normalizeEmail(me.username) } : null;
       const email = currentUser?.email || '';
 
@@ -2740,6 +2746,7 @@
     $('dashLogoutBtn').addEventListener('click', async () => {
       profileDropdownOpen = false;
       await api('/api/me', 'DELETE').catch(() => {});
+      try { localStorage.removeItem('buna_session'); } catch (_) {}
       currentUser = null;
       window.location.href = 'index.html';
     });
