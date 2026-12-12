@@ -31,6 +31,9 @@
       const user = await post('/api/me', { accessToken: auth.accessToken });
       say(`أهلاً ${user.username}`);
       payBtns.forEach((b) => { b.disabled = false; });
+      // Trial or paid: go straight to the workspace.
+      if (user.access.active) return window.location.assign('dashboard.html');
+      say(`انتهت الفترة المجانية. اشترك للمتابعة يا ${user.username}`);
     } catch (e) {
       console.error(e);
       say('فشل تسجيل الدخول، حاول تاني');
@@ -47,7 +50,7 @@
           post('/api/pi/approve', { paymentId }).catch(() => say('تعذر اعتماد الدفعة')),
         onReadyForServerCompletion: (paymentId, txid) =>
           post('/api/pi/complete', { paymentId, txid })
-            .then(() => say('تم الدفع وتفعيل الاشتراك'))
+            .then(() => window.location.assign('dashboard.html'))
             .catch(() => say('الدفع تم لكن التسجيل فشل، سجل الدخول تاني')),
         onCancel: () => say('تم إلغاء الدفع'),
         onError: (e) => { console.error(e); say('حصل خطأ في الدفع'); },

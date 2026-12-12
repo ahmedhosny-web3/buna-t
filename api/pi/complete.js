@@ -12,7 +12,12 @@ async function record(payment, txid) {
   const seen = await db(`payments?payment_id=eq.${payment.identifier}&select=payment_id`);
   if (seen.length) return; // already recorded, do not extend twice
 
-  const expiry = new Date(Date.now() + plan.days * 86400000).toISOString();
+  // Renewing early keeps the days already paid for.
+  const [profile] = await db(
+    `user_profiles?username=eq.${encodeURIComponent(user.username)}&select=subscription_expiry`
+  );
+  const from = Math.max(Date.now(), Date.parse(profile?.subscription_expiry) || 0);
+  const expiry = new Date(from + plan.days * 86400000).toISOString();
   await db('user_profiles?on_conflict=username', {
     method: 'POST',
     headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },

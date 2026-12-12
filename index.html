@@ -158,16 +158,6 @@
       border: 1px solid var(--border);
     }
 
-    .btn-demo {
-      background: #fef9c3;
-      color: #713f12;
-      border: 1px solid #fde047;
-    }
-
-    .btn-demo:hover {
-      background: #fef08a;
-    }
-
     .auth-box {
       margin-top: 0.5rem;
       background: var(--soft);
@@ -423,7 +413,6 @@
       </svg>
     </a>
     <div class="nav-actions">
-      <a href="dashboard.html?demo=1" class="lang-btn" id="navDemoBtn">معاينة Demo</a>
       <button type="button" class="lang-btn" id="navLoginBtn">تسجيل الدخول</button>
       <button type="button" class="lang-btn" id="homeLangBtn">EN</button>
     </div>
@@ -437,17 +426,16 @@
       </p>
       <div class="actions">
         <a href="dashboard.html" class="btn btn-primary" id="openDashBtn">فتح لوحة العمل</a>
-        <a href="dashboard.html?demo=1" class="btn btn-demo" id="openDemoBtn">جرّب النسخة التجريبية (Demo)</a>
       </div>
 
       <div class="auth-box" id="piBox">
         <div class="auth-title">الدخول والاشتراك عبر Pi</div>
         <div class="actions">
           <button type="button" class="btn btn-primary" id="piLoginBtn">تسجيل الدخول بحساب Pi</button>
-          <button type="button" class="btn btn-soft" data-plan="standard" data-amount="1" disabled>Standard — 1 Test-Pi</button>
-          <button type="button" class="btn btn-soft" data-plan="pro" data-amount="3" disabled>Pro — 3 Test-Pi</button>
+          <button type="button" class="btn btn-soft" data-plan="monthly" data-amount="10" disabled>اشتراك شهر — 10 Test-Pi</button>
         </div>
         <div class="auth-msg" id="piMsg"></div>
+        <p style="font-size:0.85rem; color:var(--muted);">مجاني أول 24 ساعة، وبعدها 10 Pi لكل 30 يوم.</p>
       </div>
     </section>
 
@@ -479,12 +467,10 @@
         lang: 'ar',
         title: 'buna — الرئيسية',
         switchBtn: 'EN',
-        navDemo: 'معاينة Demo',
         navLogin: 'تسجيل الدخول',
         heroTitle: 'منصة buna لإدارة المشاريع والخدمات الاستشارية',
         heroDesc: 'مساحة عمل متكاملة لمتابعة المهام، تنظيم الجداول الزمنية ومخطط جانت، قراءة المؤشرات البيانية، واستقبال طلبات الخدمات الاستشارية.',
         openDash: 'فتح لوحة العمل',
-        openDemo: 'جرّب النسخة التجريبية (Demo)',
         f1Title: 'لوحة المهام (Kanban)',
         f1Desc: 'إدارة أعضاء الفريق وتوزيع المهام ومتابعة حالتها بين الانتظار والتنفيذ والإنجاز.',
         f2Title: 'مخطط جانت والمسار الحرج',
@@ -497,12 +483,10 @@
         lang: 'en',
         title: 'buna — Home',
         switchBtn: 'عربي',
-        navDemo: 'Try Demo',
         navLogin: 'Sign In',
         heroTitle: 'buna Project & Advisory Workspace',
         heroDesc: 'An integrated workspace for task tracking, Gantt schedules, analytics charts, and advisory service requests.',
         openDash: 'Open Workspace',
-        openDemo: 'Try Interactive Demo',
         f1Title: 'Kanban Board',
         f1Desc: 'Manage team members, assign tasks, and track progress across To Do, In Progress, and Done.',
         f2Title: 'Gantt & Critical Path',
@@ -523,7 +507,7 @@
       document.documentElement.dir = t.dir;
       document.documentElement.lang = t.lang;
       document.title = t.title;
-      const ids = { homeLangBtn: 'switchBtn', navDemoBtn: 'navDemo', navLoginBtn: 'navLogin', heroTitle: 'heroTitle', heroDesc: 'heroDesc', openDashBtn: 'openDash', openDemoBtn: 'openDemo', f1Title: 'f1Title', f1Desc: 'f1Desc', f2Title: 'f2Title', f2Desc: 'f2Desc', f3Title: 'f3Title', f3Desc: 'f3Desc' };
+      const ids = { homeLangBtn: 'switchBtn', navLoginBtn: 'navLogin', heroTitle: 'heroTitle', heroDesc: 'heroDesc', openDashBtn: 'openDash', f1Title: 'f1Title', f1Desc: 'f1Desc', f2Title: 'f2Title', f2Desc: 'f2Desc', f3Title: 'f3Title', f3Desc: 'f3Desc' };
       Object.entries(ids).forEach(([id, key]) => { document.getElementById(id).textContent = t[key]; });
     }
 

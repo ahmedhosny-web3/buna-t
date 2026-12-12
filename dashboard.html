@@ -416,41 +416,9 @@
       width: 100%;
     }
 
-    /* شريط النسخة التجريبية Demo */
-    .demo-banner {
-      background: #fef9c3;
-      border: 1px solid #facc15;
-      color: #713f12;
-      border-radius: 0.85rem;
-      padding: 0.65rem 1rem;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
 
-    .demo-banner.active {
-      display: flex;
-    }
 
-    .demo-banner-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-    }
 
-    .demo-pill-badge {
-      background: #ca8a04;
-      color: #ffffff;
-      border-radius: 999px;
-      padding: 0.12rem 0.6rem;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
 
     .topbar {
       background: var(--surface);
@@ -1176,7 +1144,7 @@
     @media print {
       @page { size: landscape; margin: 10mm; }
       body { background: #fff; }
-      .sidebar, .topbar, .demo-banner, .toast, .section-export-actions, .team-box, .filter-bar, .task-composer, .tiny, .actual-inline-input, .color-swatches, .task-thread-box {
+      .sidebar, .topbar, .toast, .section-export-actions, .team-box, .filter-bar, .task-composer, .tiny, .actual-inline-input, .color-swatches, .task-thread-box {
         display: none !important;
       }
       .layout { display: block; }
@@ -1207,6 +1175,11 @@
   </style>
 </head>
 <body>
+  <div id="paywall" style="display:none; position:fixed; inset:0; z-index:9999; background:#f4f3fa; padding:2rem; flex-direction:column; align-items:center; justify-content:center; gap:1rem; text-align:center;">
+    <h2>انتهت الفترة المجانية / Free trial ended</h2>
+    <p>اشترك بـ 10 Pi لمدة 30 يوم. مشاريعك محفوظة.<br>Subscribe for 10 Pi / 30 days. Your projects are saved.</p>
+    <a href="index.html#piBox" style="background:#562598; color:#fff; padding:0.7rem 1.4rem; border-radius:0.6rem; text-decoration:none; font-weight:700;">اشترك الآن / Subscribe</a>
+  </div>
   <div class="layout">
     <!-- القائمة الجانبية -->
     <aside class="sidebar">
@@ -1331,18 +1304,6 @@
 
     <!-- المحتوى الرئيسي -->
     <main class="main">
-      <!-- شريط تنبيه النسخة التجريبية Demo -->
-      <div class="demo-banner" id="demoBanner">
-        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-          <span class="demo-pill-badge" id="lblDemoBadge">Demo</span>
-          <span id="lblDemoText">أنت تستعرض النسخة التجريبية التفاعلية؛ التعديلات هنا محلية ولا تُحفظ على حسابك السحابي.</span>
-        </div>
-        <div class="demo-banner-actions">
-          <button type="button" class="tiny" id="resetDemoBtn">إعادة ضبط الديمو</button>
-          <a href="index.html#piBox" class="tiny" id="demoSignInLink">تسجيل الدخول بحساب Pi</a>
-        </div>
-      </div>
-
       <header class="topbar">
         <div>
           <h1 id="pageTitle">لوحة المهام (Kanban)</h1>
@@ -1540,8 +1501,6 @@
 
   <script type="module">
     const KEY = 'buna_fast_v19';
-    const DEMO_KEY = 'buna_demo_workspace_v1';
-    const DEMO_BUILD_TAG = 'demo_empty_proj_v2';
     const OWNER_KEY = 'buna_owner_uid_v1';
     const BUNA_EMAIL = 'buna.pm@gmail.com';
 
@@ -1558,11 +1517,6 @@
     const dictMap = {
       ar: {
         dir: 'rtl', switchBtn: 'EN',
-        demoBadge: 'Demo',
-        demoText: 'أنت تستعرض النسخة التجريبية التفاعلية؛ التعديلات هنا محلية ولا تُحفظ على حسابك السحابي.',
-        resetDemo: 'إعادة ضبط الديمو',
-        demoSignIn: 'تسجيل الدخول بحساب Pi',
-        demoResetMsg: 'تمت إعادة ضبط بيانات النسخة التجريبية.',
         proj: 'المشاريع', newProjPh: 'اسم مشروع جديد...', add: '+ إضافة',
         addTaskBtn: '+ إضافة مهمة',
         renameProj: 'تعديل الاسم', templateProj: 'قالب جاهز', delProj: 'حذف',
@@ -1641,11 +1595,6 @@
       },
       en: {
         dir: 'ltr', switchBtn: 'عربي',
-        demoBadge: 'Demo',
-        demoText: 'You are viewing the interactive Demo; changes stay local and are not saved to your cloud account.',
-        resetDemo: 'Reset Demo',
-        demoSignIn: 'Sign in with Pi',
-        demoResetMsg: 'Demo workspace has been reset.',
         proj: 'Projects', newProjPh: 'New project name...', add: '+ Add',
         addTaskBtn: '+ Add Task',
         renameProj: 'Rename', templateProj: 'Template', delProj: 'Delete',
@@ -1726,124 +1675,6 @@
 
     const VALID_TABS = ['kanban', 'gantt', 'analytics', 'email_request'];
 
-    function buildDemoState(lang = 'ar') {
-      const isEn = lang === 'en';
-      const now = new Date();
-      const fmt = (offsetDays) => {
-        const dt = new Date(now.getTime() + offsetDays * 86400000);
-        return dt.toISOString().slice(0, 10);
-      };
-      const leadLabel = isEn ? 'Project Lead' : 'مسؤول المشروع';
-
-      const t1 = 'demo_t1';
-      const t2 = 'demo_t2';
-      const t3 = 'demo_t3';
-      const t4 = 'demo_t4';
-
-      return {
-        demoTag: DEMO_BUILD_TAG,
-        lang,
-        tab: 'kanban',
-        scale: 'weeks',
-        chartType: 'bar',
-        chartMetric: 'status',
-        activeId: 'p_demo_1',
-        viewerEmail: '',
-        projects: [
-          {
-            id: 'p_demo_1',
-            name: '',
-            members: [],
-            tasks: [
-              {
-                id: t1,
-                code: 'A-1010',
-                title: isEn ? 'Site Survey & Scope Baseline' : 'حصر الموقع واعتماد نطاق العمل',
-                assignee: leadLabel,
-                priority: 'high',
-                predecessorId: '',
-                status: 'done',
-                barColor: 'emerald',
-                actualPct: 100,
-                start: fmt(-7),
-                end: fmt(-1),
-                subtasks: [
-                  { title: isEn ? 'Inspect site measurements' : 'مطابقة القياسات الميدانية', done: true },
-                  { title: isEn ? 'Approve baseline WBS' : 'اعتماد هيكل تجزئة العمل', done: true }
-                ],
-                comments: [
-                  { author: leadLabel, text: isEn ? 'Baseline signed off.' : 'تم اعتماد النطاق الأساسي.', time: '09:15' }
-                ],
-                activities: [{ id: 'da1', text: isEn ? 'Created in Demo' : 'أُنشئت في النسخة التجريبية', time: '09:00' }]
-              },
-              {
-                id: t2,
-                code: 'A-1020',
-                title: isEn ? 'MEP & Schedule Coordination' : 'تنسيق الأعمال الكهروميكانيكية والجدول',
-                assignee: leadLabel,
-                priority: 'high',
-                predecessorId: t1,
-                status: 'doing',
-                barColor: 'pro-blue',
-                actualPct: 60,
-                start: fmt(0),
-                end: fmt(8),
-                subtasks: [
-                  { title: isEn ? 'Clash review' : 'مراجعة التعارضات', done: true },
-                  { title: isEn ? 'Vendor submittal check' : 'تدقيق اعتمادات الموردين', done: false }
-                ],
-                comments: [],
-                activities: [{ id: 'da2', text: isEn ? 'In progress' : 'قيد التنفيذ', time: '10:20' }]
-              },
-              {
-                id: t3,
-                code: 'A-1030',
-                title: isEn ? 'Cost & Risk Advisory Review' : 'مراجعة التكاليف والمخاطر الاستشارية',
-                assignee: leadLabel,
-                priority: 'medium',
-                predecessorId: t1,
-                status: 'doing',
-                barColor: 'violet',
-                actualPct: 40,
-                start: fmt(1),
-                end: fmt(7),
-                subtasks: [],
-                comments: [],
-                activities: [{ id: 'da3', text: isEn ? 'Assigned in Demo' : 'مجدولة في النسخة التجريبية', time: '11:05' }]
-              },
-              {
-                id: t4,
-                code: 'A-1040',
-                title: isEn ? 'Final Handover & Report' : 'التسليم النهائي والتقرير الختامي',
-                assignee: leadLabel,
-                priority: 'low',
-                predecessorId: t2,
-                status: 'todo',
-                barColor: 'amber',
-                actualPct: 0,
-                start: fmt(9),
-                end: fmt(14),
-                subtasks: [],
-                comments: [],
-                activities: [{ id: 'da4', text: isEn ? 'Scheduled' : 'مجدولة ضمن الخطة', time: '11:30' }]
-              }
-            ],
-            notifications: []
-          }
-        ]
-      };
-    }
-
-    function isDemoQueryRequested() {
-      try {
-        const params = new URLSearchParams(window.location.search || '');
-        return params.get('demo') === '1' || params.get('demo') === 'true';
-      } catch (_) {
-        return false;
-      }
-    }
-
-    let isDemoMode = false;
 
     let state = null;
     try { state = JSON.parse(localStorage.getItem(KEY)); } catch (_) {}
@@ -2038,7 +1869,7 @@
     }
 
     async function saveProjectCloud(proj) {
-      if (isDemoMode || !currentUser || !proj || !proj.name || !proj.name.trim()) return;
+      if (!currentUser || !proj || !proj.name || !proj.name.trim()) return;
       const { id } = await api('/api/projects', 'POST', {
         id: proj.cloudId,
         name: proj.name.trim(),
@@ -2056,12 +1887,12 @@
     }
 
     async function deleteProjectCloud(proj) {
-      if (isDemoMode || !currentUser || !proj || !proj.cloudId) return;
+      if (!currentUser || !proj || !proj.cloudId) return;
       await api('/api/projects', 'DELETE', { id: proj.cloudId });
     }
 
     function queueCloudSave(proj = activeProj()) {
-      if (isDemoMode || !currentUser || !proj) return;
+      if (!currentUser || !proj) return;
       if (cloudTimer) clearTimeout(cloudTimer);
       cloudTimer = setTimeout(() => {
         saveProjectCloud(proj).catch(() => {});
@@ -2069,7 +1900,7 @@
     }
 
     async function loadProjectsCloud() {
-      if (!currentUser || isDemoMode) return;
+      if (!currentUser) return;
       const data = await api('/api/projects').catch(() => null);
       if (!Array.isArray(data)) return;
 
@@ -2109,27 +1940,9 @@
 
     function persist(proj = activeProj()) {
       try {
-        localStorage.setItem(isDemoMode ? DEMO_KEY : KEY, JSON.stringify(state));
+        localStorage.setItem(KEY, JSON.stringify(state));
       } catch (_) {}
-      if (!isDemoMode) queueCloudSave(proj);
-    }
-
-    function enterDemoMode(forceReset = false) {
-      isDemoMode = true;
-      let savedDemo = null;
-      if (!forceReset) {
-        try { savedDemo = JSON.parse(localStorage.getItem(DEMO_KEY)); } catch (_) {}
-      }
-      const isCurrentBuild = savedDemo && savedDemo.demoTag === DEMO_BUILD_TAG && Array.isArray(savedDemo.projects);
-      state = isCurrentBuild
-        ? {
-            ...savedDemo,
-            demoTag: DEMO_BUILD_TAG,
-            lang: state?.lang || savedDemo.lang || 'ar',
-            tab: VALID_TABS.includes(state?.tab) ? state.tab : (savedDemo.tab || 'kanban')
-          }
-        : buildDemoState(state?.lang || 'ar');
-      try { localStorage.setItem(DEMO_KEY, JSON.stringify(state)); } catch (_) {}
+      queueCloudSave(proj);
     }
 
     function toast(msg, undoHandler = null) {
@@ -2181,7 +1994,7 @@
       $('dashLogoutBtn').textContent = t.logout;
       $('profileEmailText').textContent = email;
 
-      if (email && !isDemoMode) {
+      if (email) {
         $('profileMenuWrap').classList.add('visible');
       } else {
         profileDropdownOpen = false;
@@ -2197,6 +2010,12 @@
       currentUser = me ? { id: me.uid, email: normalizeEmail(me.username) } : null;
       const email = currentUser?.email || '';
 
+      if (!me) {
+        window.location.replace('index.html#piBox');
+        return;
+      }
+      $('paywall').style.display = me.access.active ? 'none' : 'flex';
+
       if (me) {
         // Another Pi account on this device must not inherit the old local data.
         let owner = null;
@@ -2208,19 +2027,6 @@
         }
         try { localStorage.setItem(OWNER_KEY, me.uid); } catch (_) {}
       }
-
-      if (currentUser && isDemoMode && !isDemoQueryRequested()) {
-        isDemoMode = false;
-        let realState = null;
-        try { realState = JSON.parse(localStorage.getItem(KEY)); } catch (_) {}
-        if (realState && Array.isArray(realState.projects)) {
-          state = realState;
-        }
-      } else if (!email && !isDemoMode) {
-        enterDemoMode(false);
-      }
-
-      $('demoBanner').classList.toggle('active', isDemoMode);
 
       if (email && !state.viewerEmail) {
         state.viewerEmail = email;
@@ -2282,10 +2088,6 @@
       $('htmlRoot').dir = t.dir;
       $('htmlRoot').lang = state.lang;
       $('dashLangBtn').textContent = t.switchBtn;
-      $('lblDemoBadge').textContent = t.demoBadge;
-      $('lblDemoText').textContent = t.demoText;
-      $('resetDemoBtn').textContent = t.resetDemo;
-      $('demoSignInLink').textContent = t.demoSignIn;
       renderProfileMenu();
       $('lblProj').textContent = t.proj;
       $('newProjInput').placeholder = t.newProjPh;
@@ -2833,7 +2635,6 @@
 
     function renderActiveSection(shouldCloudSync = false) {
       if (!VALID_TABS.includes(state.tab)) state.tab = 'kanban';
-      $('demoBanner').classList.toggle('active', isDemoMode);
       document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === `panel-${state.tab}`));
       const isEmailTab = state.tab === 'email_request';
       $('pageTitle').style.display = isEmailTab ? 'none' : '';
@@ -2847,17 +2648,10 @@
         try { history.replaceState(null, '', `#${state.tab}`); } catch (_) {}
       }
       try {
-        localStorage.setItem(isDemoMode ? DEMO_KEY : KEY, JSON.stringify(state));
+        localStorage.setItem(KEY, JSON.stringify(state));
       } catch (_) {}
-      if (shouldCloudSync && !isDemoMode) queueCloudSave(activeProj());
+      if (shouldCloudSync) queueCloudSave(activeProj());
     }
-
-    $('resetDemoBtn').addEventListener('click', () => {
-      enterDemoMode(true);
-      editingTaskId = null;
-      renderActiveSection(false);
-      toast(d().demoResetMsg);
-    });
 
     $('brandLogoLink').addEventListener('click', (e) => {
       e.preventDefault();
@@ -2890,7 +2684,7 @@
 
     $('viewerEmailInput').addEventListener('input', (e) => {
       state.viewerEmail = normalizeEmail(e.target.value);
-      try { localStorage.setItem(isDemoMode ? DEMO_KEY : KEY, JSON.stringify(state)); } catch (_) {}
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
       renderNotifications();
     });
 
@@ -3081,7 +2875,7 @@
         state.activeId = state.projects[0].id;
       }
       editingTaskId = null;
-      try { localStorage.setItem(isDemoMode ? DEMO_KEY : KEY, JSON.stringify(state)); } catch (_) {}
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
       renderActiveSection(false);
       toast(d().savedMsg);
     });
@@ -3583,7 +3377,7 @@
     $('chartMetric').addEventListener('change', (e) => { state.chartMetric = e.target.value; renderActiveSection(false); });
 
     window.addEventListener('storage', (e) => {
-      if (e.key === KEY && e.newValue && !isDemoMode) {
+      if (e.key === KEY && e.newValue) {
         try {
           const next = JSON.parse(e.newValue);
           if (next && (next.lang === 'ar' || next.lang === 'en')) {
@@ -3594,15 +3388,11 @@
       }
     });
 
-    if (isDemoQueryRequested()) {
-      enterDemoMode(false);
-    }
-
     syncTabFromHash();
     clearTaskDateInputs();
     renderActiveSection(false);
     await syncAccountStatus();
-    if (currentUser && !isDemoMode) {
+    if (currentUser) {
       await loadProjectsCloud();
       renderActiveSection(false);
     }
