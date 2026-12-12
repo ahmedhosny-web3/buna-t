@@ -6,7 +6,13 @@
   const say = (t) => { msg.textContent = t; };
 
   if (!window.Pi) return say('افتح التطبيق من Pi Browser');
-  Pi.init({ version: '2.0', sandbox: false });
+  // Sandbox only when opened through sandbox.minepi.com; Pi Browser stays normal.
+  let sandbox = document.referrer.startsWith('https://sandbox.minepi.com');
+  try {
+    if (sandbox) sessionStorage.setItem('pi_sandbox', '1');
+    sandbox = sessionStorage.getItem('pi_sandbox') === '1';
+  } catch (_) {}
+  Pi.init({ version: '2.0', sandbox });
 
   async function post(url, body) {
     const r = await fetch(url, {
