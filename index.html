@@ -438,57 +438,16 @@
       <div class="actions">
         <a href="dashboard.html" class="btn btn-primary" id="openDashBtn">فتح لوحة العمل</a>
         <a href="dashboard.html?demo=1" class="btn btn-demo" id="openDemoBtn">جرّب النسخة التجريبية (Demo)</a>
-        <button type="button" class="btn btn-soft" id="focusAuthBtn">تسجيل الدخول / تأكيد الإيميل</button>
       </div>
 
-      <div class="auth-box" id="authBox">
-        <div class="auth-header">
-          <span class="auth-title" id="authBoxTitle">تسجيل الدخول وتأكيد البريد الإلكتروني</span>
-          <span class="status-pill status-pending" id="emailBadge">غير مؤكد</span>
+      <div class="auth-box" id="piBox">
+        <div class="auth-title">الدخول والاشتراك عبر Pi</div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="piLoginBtn">تسجيل الدخول بحساب Pi</button>
+          <button type="button" class="btn btn-soft" data-plan="standard" data-amount="1" disabled>Standard — 1 Test-Pi</button>
+          <button type="button" class="btn btn-soft" data-plan="pro" data-amount="3" disabled>Pro — 3 Test-Pi</button>
         </div>
-
-        <div class="mode-switch" role="tablist">
-          <button type="button" class="mode-btn active" id="tabLoginBtn" role="tab" aria-selected="true">تسجيل الدخول</button>
-          <button type="button" class="mode-btn" id="tabSignupBtn" role="tab" aria-selected="false">حساب جديد</button>
-        </div>
-
-        <form id="emailLoginForm" autocomplete="on">
-          <div class="auth-grid">
-            <div class="field">
-              <label for="emailInput" id="emailLabel">البريد الإلكتروني</label>
-              <input type="email" id="emailInput" name="email" autocomplete="email" placeholder="name@example.com" required dir="ltr" />
-            </div>
-            <div class="field">
-              <label for="passInput" id="passLabel">كلمة المرور</label>
-              <input type="password" id="passInput" name="password" autocomplete="current-password" placeholder="••••••••" minlength="6" required />
-            </div>
-          </div>
-
-          <div class="auth-options">
-            <label class="remember-check" for="rememberMeCheck">
-              <input type="checkbox" id="rememberMeCheck" checked />
-              <span id="rememberMeLabel">تذكر بياناتي على هذا الجهاز</span>
-            </label>
-          </div>
-
-          <div class="auth-row-actions">
-            <button type="submit" class="btn btn-primary" id="submitAuthBtn">تسجيل الدخول</button>
-            <button type="button" class="btn btn-soft" id="biometricBtn">الدخول بالبصمة</button>
-            <button type="button" class="btn btn-soft" id="logoutEmailBtn" style="display:none;">تسجيل الخروج</button>
-          </div>
-        </form>
-
-        <div class="verify-panel" id="verifyPanel">
-          <div id="verifyHint" style="font-size:0.88rem; color:var(--muted);">
-            تم إرسال رابط تأكيد إلى بريدك الإلكتروني؛ اضغط على الرابط في الرسالة لتأكيد الحساب ثم سجّل الدخول:
-          </div>
-          <div class="resend-row">
-            <button type="button" class="btn btn-soft" id="resendLinkBtn" disabled>إعادة إرسال رابط التأكيد</button>
-            <span class="timer-badge" id="resendTimer">01:00</span>
-          </div>
-        </div>
-
-        <div class="auth-msg" id="authMsg"></div>
+        <div class="auth-msg" id="piMsg"></div>
       </div>
     </section>
 
@@ -506,32 +465,13 @@
         <p id="f3Desc">استقبال طلبات الاستشارات ومتابعة المناقشات والردود لكل مشروع بوضوح.</p>
       </article>
     </section>
-
-    <section class="card" style="margin-top:1.5rem;">
-      <h2>الدخول والاشتراك عبر Pi</h2>
-      <div class="actions">
-        <button type="button" class="btn btn-primary" id="piLoginBtn">تسجيل الدخول بحساب Pi</button>
-        <button type="button" class="btn btn-soft" data-plan="standard" data-amount="1" disabled>Standard — 1 Test-Pi</button>
-        <button type="button" class="btn btn-soft" data-plan="pro" data-amount="3" disabled>Pro — 3 Test-Pi</button>
-      </div>
-      <div class="auth-msg" id="piMsg"></div>
-    </section>
   </main>
 
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <script src="pi-auth.js"></script>
 
-  <script type="module">
-    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-
-    const SUPABASE_URL = 'https://syxaabzqocmfbrxqmwoy.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_CXmTVA1UtawdEgdhv-30zQ_-aicQkqR';
-    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
+  <script>
     const SHARED_KEY = 'buna_fast_v19';
-    const AUTH_KEY = 'buna_email_auth_v1';
-    const REMEMBER_EMAIL_KEY = 'buna_remembered_email_v1';
-    const PASSKEY_USERS_KEY = 'buna_passkey_users_v1';
 
     const homeDict = {
       ar: {
@@ -541,28 +481,10 @@
         switchBtn: 'EN',
         navDemo: 'معاينة Demo',
         navLogin: 'تسجيل الدخول',
-        navAccount: 'متابعة',
         heroTitle: 'منصة buna لإدارة المشاريع والخدمات الاستشارية',
         heroDesc: 'مساحة عمل متكاملة لمتابعة المهام، تنظيم الجداول الزمنية ومخطط جانت، قراءة المؤشرات البيانية، واستقبال طلبات الخدمات الاستشارية.',
         openDash: 'فتح لوحة العمل',
         openDemo: 'جرّب النسخة التجريبية (Demo)',
-        continueDash: 'متابعة إلى لوحة العمل',
-        focusAuth: 'تسجيل الدخول / تأكيد الإيميل',
-        authBoxTitle: 'تسجيل الدخول وتأكيد البريد الإلكتروني',
-        tabLogin: 'تسجيل الدخول',
-        tabSignup: 'حساب جديد',
-        emailLabel: 'البريد الإلكتروني',
-        passLabel: 'كلمة المرور',
-        rememberMe: 'تذكر بياناتي على هذا الجهاز',
-        biometricBtn: 'الدخول بالبصمة',
-        submitLogin: 'تسجيل الدخول',
-        submitSignup: 'إنشاء حساب وإرسال رابط التأكيد',
-        logoutEmail: 'تسجيل الخروج',
-        verifyHint: 'تم إرسال رابط تأكيد إلى بريدك الإلكتروني؛ اضغط على الرابط في الرسالة لتأكيد الحساب:',
-        resendLink: 'إعادة إرسال رابط التأكيد',
-        badgeVerified: 'بريد مؤكد ✓',
-        badgePending: 'بانتظار التأكيد',
-        badgeUnverified: 'غير مؤكد',
         f1Title: 'لوحة المهام (Kanban)',
         f1Desc: 'إدارة أعضاء الفريق وتوزيع المهام ومتابعة حالتها بين الانتظار والتنفيذ والإنجاز.',
         f2Title: 'مخطط جانت والمسار الحرج',
@@ -577,28 +499,10 @@
         switchBtn: 'عربي',
         navDemo: 'Try Demo',
         navLogin: 'Sign In',
-        navAccount: 'Continue',
         heroTitle: 'buna Project & Advisory Workspace',
         heroDesc: 'An integrated workspace for task tracking, Gantt schedules, analytics charts, and advisory service requests.',
         openDash: 'Open Workspace',
         openDemo: 'Try Interactive Demo',
-        continueDash: 'Continue to Workspace',
-        focusAuth: 'Sign In / Verify Email',
-        authBoxTitle: 'Email Sign In & Verification',
-        tabLogin: 'Sign In',
-        tabSignup: 'Create Account',
-        emailLabel: 'Email Address',
-        passLabel: 'Password',
-        rememberMe: 'Remember me on this device',
-        biometricBtn: 'Sign in with Biometrics',
-        submitLogin: 'Sign In',
-        submitSignup: 'Create Account & Send Link',
-        logoutEmail: 'Sign Out',
-        verifyHint: 'A confirmation link was sent to your email; click the link in the email to verify your account:',
-        resendLink: 'Resend Confirmation Link',
-        badgeVerified: 'Verified ✓',
-        badgePending: 'Pending Verification',
-        badgeUnverified: 'Unverified',
         f1Title: 'Kanban Board',
         f1Desc: 'Manage team members, assign tasks, and track progress across To Do, In Progress, and Done.',
         f2Title: 'Gantt & Critical Path',
@@ -608,522 +512,34 @@
       }
     };
 
-    function localizeAuthError(rawMsg) {
-      const isAr = (appState.lang || 'ar') === 'ar';
-      if (!isAr || !rawMsg) return rawMsg || '';
-      const lower = String(rawMsg).toLowerCase();
-      if (lower.includes('invalid login credentials')) return 'بيانات الدخول غير صحيحة. تأكد من البريد الإلكتروني وكلمة المرور.';
-      if (lower.includes('user already registered')) return 'هذا البريد الإلكتروني مسجل بالفعل. يمكنك تسجيل الدخول مباشرة.';
-      if (lower.includes('password should be at least')) return 'كلمة المرور يجب أن تكون 6 أحرف على الأقل.';
-      if (lower.includes('email rate limit exceeded')) return 'تم تجاوز حد إرسال الرسائل مؤقتاً. انتظر قليلاً ثم أعد المحاولة.';
-      if (lower.includes('unable to validate email address')) return 'صيغة البريد الإلكتروني غير صحيحة.';
-      return rawMsg;
+    function readState() {
+      try { return JSON.parse(localStorage.getItem(SHARED_KEY)) || {}; } catch (_) { return {}; }
     }
 
-    function readSharedState() {
-      try {
-        const raw = localStorage.getItem(SHARED_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && (parsed.lang === 'ar' || parsed.lang === 'en')) return parsed;
-        }
-      } catch (_) {}
-      return {
-        lang: 'ar',
-        tab: 'kanban',
-        scale: 'weeks',
-        chartType: 'bar',
-        chartMetric: 'status',
-        unread: 0,
-        alert: '',
-        activeId: 'p_default',
-        projects: [{ id: 'p_default', name: '', members: [], tasks: [], consults: [] }]
-      };
-    }
+    let lang = readState().lang === 'en' ? 'en' : 'ar';
 
-    function readPasskeyMap() {
-      try {
-        const raw = localStorage.getItem(PASSKEY_USERS_KEY);
-        return raw ? JSON.parse(raw) : {};
-      } catch (_) {
-        return {};
-      }
-    }
-
-    function savePasskeyForEmail(email, credIdBase64) {
-      if (!email || !credIdBase64) return;
-      const map = readPasskeyMap();
-      map[email.toLowerCase()] = credIdBase64;
-      try { localStorage.setItem(PASSKEY_USERS_KEY, JSON.stringify(map)); } catch (_) {}
-    }
-
-    function base64ToBytes(b64) {
-      const bin = atob(b64);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return bytes;
-    }
-
-    function bytesToBase64(buf) {
-      const bytes = new Uint8Array(buf);
-      let bin = '';
-      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-      return btoa(bin);
-    }
-
-    async function recordRegisteredLead(email, eventType = 'signup') {
-      const cleanEmail = String(email || '').trim().toLowerCase();
-      if (!cleanEmail) return;
-      try {
-        await supabase
-          .from('registered_users')
-          .upsert(
-            {
-              email: cleanEmail,
-              lang: appState.lang || 'ar',
-              event_type: eventType,
-              updated_at: new Date().toISOString()
-            },
-            { onConflict: 'email' }
-          );
-      } catch (_) {}
-    }
-
-    let appState = readSharedState();
-    let currentUser = null;
-    let pendingEmail = '';
-    let authMode = 'login';
-    let countdownSec = 0;
-    let countdownInterval = null;
-    let redirectedToDash = false;
-
-    function goDashboardOnce() {
-      if (redirectedToDash) return;
-      redirectedToDash = true;
-      window.location.href = 'dashboard.html';
-    }
-
-    function saveSharedLang(lang) {
-      appState = { ...readSharedState(), lang };
-      try {
-        localStorage.setItem(SHARED_KEY, JSON.stringify(appState));
-      } catch (_) {}
-    }
-
-    function syncAuthMirror(user) {
-      try {
-        if (!user) {
-          localStorage.removeItem(AUTH_KEY);
-          return;
-        }
-        localStorage.setItem(AUTH_KEY, JSON.stringify({
-          id: user.id,
-          email: user.email,
-          verified: Boolean(user.email_confirmed_at),
-          updatedAt: Date.now()
-        }));
-      } catch (_) {}
-    }
-
-    function persistRememberedEmail(email) {
-      const cb = document.getElementById('rememberMeCheck');
-      try {
-        if (cb && cb.checked && email) {
-          localStorage.setItem(REMEMBER_EMAIL_KEY, email.toLowerCase());
-        } else {
-          localStorage.removeItem(REMEMBER_EMAIL_KEY);
-        }
-      } catch (_) {}
-    }
-
-    function loadRememberedEmail() {
-      try {
-        const saved = localStorage.getItem(REMEMBER_EMAIL_KEY);
-        const inp = document.getElementById('emailInput');
-        if (saved && inp && !inp.value) {
-          inp.value = saved;
-        }
-      } catch (_) {}
-    }
-
-    function setMsg(text) {
-      document.getElementById('authMsg').textContent = text || '';
-    }
-
-    function formatTimer(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, '0');
-      const s = String(sec % 60).padStart(2, '0');
-      return `${m}:${s}`;
-    }
-
-    function startResendCountdown(seconds = 60) {
-      if (countdownInterval) clearInterval(countdownInterval);
-      countdownSec = seconds;
-      const resendBtn = document.getElementById('resendLinkBtn');
-      const timerEl = document.getElementById('resendTimer');
-
-      resendBtn.disabled = true;
-      timerEl.style.display = 'inline-block';
-      timerEl.textContent = formatTimer(countdownSec);
-
-      countdownInterval = setInterval(() => {
-        countdownSec -= 1;
-        if (countdownSec <= 0) {
-          clearInterval(countdownInterval);
-          countdownInterval = null;
-          resendBtn.disabled = false;
-          timerEl.style.display = 'none';
-        } else {
-          timerEl.textContent = formatTimer(countdownSec);
-        }
-      }, 1000);
-    }
-
-    function updateAuthModeUI() {
-      const t = homeDict[appState.lang] || homeDict.ar;
-      const isSignup = authMode === 'signup';
-      const tabLoginBtn = document.getElementById('tabLoginBtn');
-      const tabSignupBtn = document.getElementById('tabSignupBtn');
-      const submitBtn = document.getElementById('submitAuthBtn');
-      const passInp = document.getElementById('passInput');
-
-      tabLoginBtn.classList.toggle('active', !isSignup);
-      tabLoginBtn.setAttribute('aria-selected', String(!isSignup));
-
-      tabSignupBtn.classList.toggle('active', isSignup);
-      tabSignupBtn.setAttribute('aria-selected', String(isSignup));
-
-      if (passInp) {
-        passInp.setAttribute('autocomplete', isSignup ? 'new-password' : 'current-password');
-      }
-
-      submitBtn.textContent = isSignup ? t.submitSignup : t.submitLogin;
-      setMsg('');
-    }
-
-    function renderAuthState() {
-      const t = homeDict[appState.lang] || homeDict.ar;
-      const isAr = (appState.lang || 'ar') === 'ar';
-      const badge = document.getElementById('emailBadge');
-      const verifyPanel = document.getElementById('verifyPanel');
-      const logoutBtn = document.getElementById('logoutEmailBtn');
-      const navLoginBtn = document.getElementById('navLoginBtn');
-      const openDashBtn = document.getElementById('openDashBtn');
-
-      if (!currentUser) {
-        badge.className = 'status-pill status-pending';
-        badge.textContent = pendingEmail ? t.badgePending : t.badgeUnverified;
-        logoutBtn.style.display = 'none';
-        navLoginBtn.textContent = t.navLogin;
-        openDashBtn.textContent = t.openDash;
-        verifyPanel.classList.toggle('open', Boolean(pendingEmail));
-        return;
-      }
-
-      document.getElementById('emailInput').value = currentUser.email || '';
-      logoutBtn.style.display = 'inline-block';
-      navLoginBtn.textContent = `${t.navAccount} (${(currentUser.email || '').split('@')[0]})`;
-      openDashBtn.textContent = currentUser.email_confirmed_at ? t.continueDash : t.openDash;
-
-      if (currentUser.email_confirmed_at) {
-        badge.className = 'status-pill status-verified';
-        badge.textContent = t.badgeVerified;
-        verifyPanel.classList.remove('open');
-        if (countdownInterval) clearInterval(countdownInterval);
-        setMsg(isAr
-          ? `تم تذكر جلستك وتأكيد البريد: ${currentUser.email}`
-          : `Session remembered & email verified: ${currentUser.email}`);
-      } else {
-        badge.className = 'status-pill status-pending';
-        badge.textContent = t.badgePending;
-        verifyPanel.classList.add('open');
-        setMsg(isAr
-          ? `تم إرسال رابط التأكيد إلى ${currentUser.email} — اضغط على الرابط داخل الرسالة لتفعيل الحساب.`
-          : `Confirmation link sent to ${currentUser.email} — click the link in the email to verify.`);
-      }
-    }
-
-    function applyHomeLang(lang) {
-      const t = homeDict[lang] || homeDict.ar;
-      document.getElementById('htmlRoot').dir = t.dir;
-      document.getElementById('htmlRoot').lang = t.lang;
+    function applyHomeLang() {
+      const t = homeDict[lang];
+      document.documentElement.dir = t.dir;
+      document.documentElement.lang = t.lang;
       document.title = t.title;
-      document.getElementById('homeLangBtn').textContent = t.switchBtn;
-      document.getElementById('navDemoBtn').textContent = t.navDemo;
-      document.getElementById('openDemoBtn').textContent = t.openDemo;
-      document.getElementById('heroTitle').textContent = t.heroTitle;
-      document.getElementById('heroDesc').textContent = t.heroDesc;
-      document.getElementById('focusAuthBtn').textContent = t.focusAuth;
-      document.getElementById('authBoxTitle').textContent = t.authBoxTitle;
-      document.getElementById('tabLoginBtn').textContent = t.tabLogin;
-      document.getElementById('tabSignupBtn').textContent = t.tabSignup;
-      document.getElementById('emailLabel').textContent = t.emailLabel;
-      document.getElementById('passLabel').textContent = t.passLabel;
-      document.getElementById('rememberMeLabel').textContent = t.rememberMe;
-      document.getElementById('biometricBtn').textContent = t.biometricBtn;
-      document.getElementById('logoutEmailBtn').textContent = t.logoutEmail;
-      document.getElementById('verifyHint').textContent = t.verifyHint;
-      document.getElementById('resendLinkBtn').textContent = t.resendLink;
-      document.getElementById('f1Title').textContent = t.f1Title;
-      document.getElementById('f1Desc').textContent = t.f1Desc;
-      document.getElementById('f2Title').textContent = t.f2Title;
-      document.getElementById('f2Desc').textContent = t.f2Desc;
-      document.getElementById('f3Title').textContent = t.f3Title;
-      document.getElementById('f3Desc').textContent = t.f3Desc;
-      updateAuthModeUI();
-      renderAuthState();
+      const ids = { homeLangBtn: 'switchBtn', navDemoBtn: 'navDemo', navLoginBtn: 'navLogin', heroTitle: 'heroTitle', heroDesc: 'heroDesc', openDashBtn: 'openDash', openDemoBtn: 'openDemo', f1Title: 'f1Title', f1Desc: 'f1Desc', f2Title: 'f2Title', f2Desc: 'f2Desc', f3Title: 'f3Title', f3Desc: 'f3Desc' };
+      Object.entries(ids).forEach(([id, key]) => { document.getElementById(id).textContent = t[key]; });
     }
 
-    function focusAuthForm() {
-      document.getElementById('authBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      document.getElementById('emailInput').focus();
-    }
-
-    async function enrollPasskeyForEmail(email) {
-      if (!window.PublicKeyCredential || !navigator.credentials) return false;
-      const challenge = crypto.getRandomValues(new Uint8Array(32));
-      const userId = new TextEncoder().encode(email.toLowerCase());
-      const cred = await navigator.credentials.create({
-        publicKey: {
-          challenge,
-          rp: { name: 'buna Workspace' },
-          user: {
-            id: userId,
-            name: email.toLowerCase(),
-            displayName: email.toLowerCase()
-          },
-          pubKeyCredParams: [
-            { type: 'public-key', alg: -7 },
-            { type: 'public-key', alg: -257 }
-          ],
-          authenticatorSelection: {
-            authenticatorAttachment: 'platform',
-            userVerification: 'required'
-          },
-          timeout: 60000
-        }
-      });
-      if (cred && cred.rawId) {
-        savePasskeyForEmail(email, bytesToBase64(cred.rawId));
-        return true;
-      }
-      return false;
-    }
-
-    async function authenticateWithBiometric(emailHint) {
-      const isAr = (appState.lang || 'ar') === 'ar';
-      if (!window.PublicKeyCredential || !navigator.credentials) {
-        setMsg(isAr ? 'المتصفح الحالي لا يدعم الدخول بالبصمة.' : 'Biometric authentication is not supported in this browser.');
-        return;
-      }
-
-      const map = readPasskeyMap();
-      const targetEmail = (emailHint || document.getElementById('emailInput').value || localStorage.getItem(REMEMBER_EMAIL_KEY) || '').trim().toLowerCase();
-      const savedCredB64 = targetEmail ? map[targetEmail] : Object.values(map)[0];
-
-      try {
-        const challenge = crypto.getRandomValues(new Uint8Array(32));
-        const allowCredentials = savedCredB64
-          ? [{ type: 'public-key', id: base64ToBytes(savedCredB64) }]
-          : [];
-
-        const assertion = await navigator.credentials.get({
-          publicKey: {
-            challenge,
-            allowCredentials,
-            userVerification: 'required',
-            timeout: 60000
-          }
-        });
-
-        if (!assertion) return;
-
-        if (targetEmail && !savedCredB64 && assertion.rawId) {
-          savePasskeyForEmail(targetEmail, bytesToBase64(assertion.rawId));
-        }
-
-        const { data: sessionData } = await supabase.auth.getSession();
-        const activeUser = (sessionData && sessionData.session && sessionData.session.user) || currentUser;
-
-        if (activeUser && activeUser.email_confirmed_at) {
-          goDashboardOnce();
-        } else {
-          setMsg(isAr
-            ? 'تم التحقق بالبصمة بنجاح؛ أدخل كلمة المرور مرة واحدة لإكمال ربط الجلسة.'
-            : 'Biometric verified; enter your password once to complete session sign-in.');
-          document.getElementById('passInput').focus();
-        }
-      } catch (_) {
-        setMsg(isAr ? 'تم إلغاء التحقق بالبصمة أو لم يتم التعرف عليها.' : 'Biometric verification was cancelled or failed.');
-      }
-    }
-
-    document.getElementById('focusAuthBtn').addEventListener('click', focusAuthForm);
-    document.getElementById('navLoginBtn').addEventListener('click', async () => {
-      if (currentUser && currentUser.email_confirmed_at) {
-        goDashboardOnce();
-      } else {
-        focusAuthForm();
-      }
-    });
-
-    document.getElementById('openDashBtn').addEventListener('click', async (e) => {
-      e.preventDefault();
-      const isAr = (appState.lang || 'ar') === 'ar';
-      const { data: sessionData } = await supabase.auth.getSession();
-      const sessionUser = (sessionData && sessionData.session && sessionData.session.user) || currentUser;
-
-      if (sessionUser && sessionUser.email_confirmed_at) {
-        goDashboardOnce();
-        return;
-      }
-
-      focusAuthForm();
-      setMsg(isAr
-        ? 'سجّل الدخول وتأكد من تفعيل بريدك عبر الرابط أولاً، أو جرّب النسخة التجريبية (Demo) مباشرة.'
-        : 'Please sign in and verify your email first, or try the interactive Demo right away.');
-    });
-
-    document.getElementById('biometricBtn').addEventListener('click', async () => {
-      const email = document.getElementById('emailInput').value.trim().toLowerCase();
-      await authenticateWithBiometric(email);
-    });
-
-    document.getElementById('tabLoginBtn').addEventListener('click', () => {
-      authMode = 'login';
-      updateAuthModeUI();
-    });
-
-    document.getElementById('tabSignupBtn').addEventListener('click', () => {
-      authMode = 'signup';
-      updateAuthModeUI();
-    });
-
-    document.getElementById('emailLoginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const isAr = (appState.lang || 'ar') === 'ar';
-      const email = document.getElementById('emailInput').value.trim().toLowerCase();
-      const password = document.getElementById('passInput').value;
-
-      if (!email || password.length < 6) {
-        setMsg(isAr ? 'أدخل بريداً صحيحاً وكلمة مرور (6 أحرف فأكثر).' : 'Enter a valid email and password (6+ chars).');
-        return;
-      }
-
-      persistRememberedEmail(email);
-
-      if (authMode === 'signup') {
-        const { data, error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: { emailRedirectTo: window.location.origin + '/index.html' }
-        });
-        if (error) {
-          setMsg(localizeAuthError(error.message));
-          return;
-        }
-        await recordRegisteredLead(email, 'signup');
-        pendingEmail = email;
-        currentUser = data.user || null;
-        syncAuthMirror(currentUser);
-        renderAuthState();
-        if (currentUser && currentUser.email_confirmed_at) {
-          try { await enrollPasskeyForEmail(email); } catch (_) {}
-          goDashboardOnce();
-        } else {
-          startResendCountdown(60);
-          setMsg(isAr
-            ? `تم إنشاء الحساب وإرسال رابط التأكيد إلى ${email}. اضغط الرابط في بريدك لتأكيد الحساب.`
-            : `Account created & confirmation link sent to ${email}. Click the link in your email to verify.`);
-        }
-        return;
-      }
-
-      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) {
-        if ((error.message || '').toLowerCase().includes('email not confirmed')) {
-          pendingEmail = email;
-          renderAuthState();
-          startResendCountdown(60);
-          setMsg(isAr
-            ? 'هذا البريد غير مؤكد بعد. اضغط رابط التأكيد في بريدك أو أعد إرسال الرابط.'
-            : 'Email not confirmed yet. Click the verification link in your email or resend.');
-        } else {
-          setMsg(localizeAuthError(error.message));
-        }
-        return;
-      }
-
-      currentUser = data.user || (data.session && data.session.user) || null;
-      syncAuthMirror(currentUser);
-      renderAuthState();
-
-      if (currentUser && currentUser.email_confirmed_at) {
-        await recordRegisteredLead(email, 'login');
-        try { await enrollPasskeyForEmail(email); } catch (_) {}
-        goDashboardOnce();
-      } else {
-        pendingEmail = email;
-        startResendCountdown(60);
-        setMsg(isAr
-          ? 'يلزم تأكيد البريد الإلكتروني عبر الرابط المرسل قبل دخول لوحة العمل.'
-          : 'Please verify your email via the sent link before entering the dashboard.');
-      }
-    });
-
-    document.getElementById('resendLinkBtn').addEventListener('click', async () => {
-      const isAr = (appState.lang || 'ar') === 'ar';
-      const email = (pendingEmail || (currentUser && currentUser.email) || document.getElementById('emailInput').value || '').trim().toLowerCase();
-      if (!email) return;
-
-      const { error } = await supabase.auth.resend({
-        type: 'signup',
-        email,
-        options: { emailRedirectTo: window.location.origin + '/index.html' }
-      });
-
-      if (error) {
-        setMsg(localizeAuthError(error.message));
-        return;
-      }
-      startResendCountdown(60);
-      setMsg(isAr ? 'تمت إعادة إرسال رابط التأكيد إلى بريدك.' : 'Confirmation link resent to your email.');
-    });
-
-    document.getElementById('logoutEmailBtn').addEventListener('click', async () => {
-      await supabase.auth.signOut();
-      currentUser = null;
-      pendingEmail = '';
-      redirectedToDash = false;
-      if (countdownInterval) clearInterval(countdownInterval);
-      syncAuthMirror(null);
-      document.getElementById('passInput').value = '';
-      renderAuthState();
-      setMsg((appState.lang || 'ar') === 'ar' ? 'تم تسجيل الخروج.' : 'Signed out.');
+    document.getElementById('navLoginBtn').addEventListener('click', () => {
+      document.getElementById('piBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
 
     document.getElementById('homeLangBtn').addEventListener('click', () => {
-      const nextLang = appState.lang === 'ar' ? 'en' : 'ar';
-      appState.lang = nextLang;
-      saveSharedLang(nextLang);
-      applyHomeLang(nextLang);
+      lang = lang === 'ar' ? 'en' : 'ar';
+      // Only merge when a workspace exists, so we never write a partial one.
+      const s = readState();
+      if (s.projects) localStorage.setItem(SHARED_KEY, JSON.stringify({ ...s, lang }));
+      applyHomeLang();
     });
 
-    loadRememberedEmail();
-    const { data } = await supabase.auth.getSession();
-    currentUser = (data && data.session && data.session.user) || null;
-    syncAuthMirror(currentUser);
-
-    supabase.auth.onAuthStateChange((event, session) => {
-      currentUser = (session && session.user) || null;
-      syncAuthMirror(currentUser);
-      renderAuthState();
-      if ((event === 'SIGNED_IN' || event === 'USER_UPDATED') && currentUser && currentUser.email_confirmed_at) {
-        goDashboardOnce();
-      }
-    });
-
-    applyHomeLang(appState.lang);
+    applyHomeLang();
   </script>
 </body>
 </html>

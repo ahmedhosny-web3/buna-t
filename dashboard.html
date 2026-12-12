@@ -1339,7 +1339,7 @@
         </div>
         <div class="demo-banner-actions">
           <button type="button" class="tiny" id="resetDemoBtn">إعادة ضبط الديمو</button>
-          <a href="index.html#authBox" class="tiny" id="demoSignInLink">تسجيل الدخول / حساب جديد</a>
+          <a href="index.html#piBox" class="tiny" id="demoSignInLink">تسجيل الدخول بحساب Pi</a>
         </div>
       </div>
 
@@ -1539,16 +1539,10 @@
   </div>
 
   <script type="module">
-    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-
-    const SUPABASE_URL = 'https://syxaabzqocmfbrxqmwoy.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_CXmTVA1UtawdEgdhv-30zQ_-aicQkqR';
-    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
     const KEY = 'buna_fast_v19';
     const DEMO_KEY = 'buna_demo_workspace_v1';
     const DEMO_BUILD_TAG = 'demo_empty_proj_v2';
-    const AUTH_KEY = 'buna_email_auth_v1';
+    const OWNER_KEY = 'buna_owner_uid_v1';
     const BUNA_EMAIL = 'buna.pm@gmail.com';
 
     const BAR_PALETTE = [
@@ -1567,7 +1561,7 @@
         demoBadge: 'Demo',
         demoText: 'أنت تستعرض النسخة التجريبية التفاعلية؛ التعديلات هنا محلية ولا تُحفظ على حسابك السحابي.',
         resetDemo: 'إعادة ضبط الديمو',
-        demoSignIn: 'تسجيل الدخول / حساب جديد',
+        demoSignIn: 'تسجيل الدخول بحساب Pi',
         demoResetMsg: 'تمت إعادة ضبط بيانات النسخة التجريبية.',
         proj: 'المشاريع', newProjPh: 'اسم مشروع جديد...', add: '+ إضافة',
         addTaskBtn: '+ إضافة مهمة',
@@ -1650,7 +1644,7 @@
         demoBadge: 'Demo',
         demoText: 'You are viewing the interactive Demo; changes stay local and are not saved to your cloud account.',
         resetDemo: 'Reset Demo',
-        demoSignIn: 'Sign In / Create Account',
+        demoSignIn: 'Sign in with Pi',
         demoResetMsg: 'Demo workspace has been reset.',
         proj: 'Projects', newProjPh: 'New project name...', add: '+ Add',
         addTaskBtn: '+ Add Task',
@@ -1919,8 +1913,7 @@
         return fromInput;
       }
       if (state.viewerEmail) return normalizeEmail(state.viewerEmail);
-      const authMirror = readAuthMirror();
-      const sessionEmail = normalizeEmail(currentUser?.email || authMirror?.email);
+      const sessionEmail = normalizeEmail(currentUser?.email);
       if (sessionEmail) {
         state.viewerEmail = sessionEmail;
         return sessionEmail;
@@ -1931,8 +1924,7 @@
     function getActorLabel() {
       const viewer = getViewerEmail();
       if (viewer) return viewer;
-      const authMirror = readAuthMirror();
-      return currentUser?.email || authMirror?.email || d().lead;
+      return currentUser?.email || d().lead;
     }
 
     function resolveRecipientEmail(proj, assigneeName) {
@@ -1942,8 +1934,7 @@
       if (found && found.email) return found.email;
 
       if (cleanName === d().lead || cleanName === dictMap.ar.lead || cleanName === dictMap.en.lead) {
-        const authMirror = readAuthMirror();
-        const ownerEmail = normalizeEmail(currentUser?.email || authMirror?.email || state.viewerEmail);
+        const ownerEmail = normalizeEmail(currentUser?.email || state.viewerEmail);
         if (ownerEmail) return ownerEmail;
       }
 
@@ -2036,48 +2027,37 @@
       return { label: t.evalDelayed, cls: 'eval-delayed' };
     }
 
+    async function api(url, method = 'GET', body) {
+      const r = await fetch(url, {
+        method,
+        headers: body ? { 'Content-Type': 'application/json' } : undefined,
+        body: body ? JSON.stringify(body) : undefined
+      });
+      if (!r.ok) throw new Error(`${url} ${r.status}`);
+      return r.json();
+    }
+
     async function saveProjectCloud(proj) {
       if (isDemoMode || !currentUser || !proj || !proj.name || !proj.name.trim()) return;
-      const payload = {
-        user_id: currentUser.id,
+      const { id } = await api('/api/projects', 'POST', {
+        id: proj.cloudId,
         name: proj.name.trim(),
         data: {
           local_id: proj.id,
           members: normalizeMembers(proj.members),
           tasks: Array.isArray(proj.tasks) ? proj.tasks : [],
           notifications: Array.isArray(proj.notifications) ? proj.notifications : []
-        },
-        updated_at: new Date().toISOString()
-      };
-
-      if (proj.cloudId) {
-        const { error } = await supabase
-          .from('projects')
-          .update({ name: payload.name, data: payload.data, updated_at: payload.updated_at })
-          .eq('id', proj.cloudId)
-          .eq('user_id', currentUser.id);
-        if (!error) return;
-      }
-
-      const { data, error } = await supabase
-        .from('projects')
-        .insert(payload)
-        .select('id')
-        .single();
-
-      if (!error && data && data.id) {
-        proj.cloudId = data.id;
+        }
+      });
+      if (id !== proj.cloudId) {
+        proj.cloudId = id;
         try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
       }
     }
 
     async function deleteProjectCloud(proj) {
       if (isDemoMode || !currentUser || !proj || !proj.cloudId) return;
-      await supabase
-        .from('projects')
-        .delete()
-        .eq('id', proj.cloudId)
-        .eq('user_id', currentUser.id);
+      await api('/api/projects', 'DELETE', { id: proj.cloudId });
     }
 
     function queueCloudSave(proj = activeProj()) {
@@ -2090,13 +2070,8 @@
 
     async function loadProjectsCloud() {
       if (!currentUser || isDemoMode) return;
-      const { data, error } = await supabase
-        .from('projects')
-        .select('id, name, data, updated_at')
-        .eq('user_id', currentUser.id)
-        .order('updated_at', { ascending: false });
-
-      if (error || !Array.isArray(data)) return;
+      const data = await api('/api/projects').catch(() => null);
+      if (!Array.isArray(data)) return;
 
       if (data.length > 0) {
         const cloudList = data.map((row) => {
@@ -2198,19 +2173,9 @@
       if (endInp) endInp.value = '';
     }
 
-    function readAuthMirror() {
-      try {
-        const raw = localStorage.getItem(AUTH_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (_) {
-        return null;
-      }
-    }
-
     function renderProfileMenu() {
       const t = d();
-      const mirror = readAuthMirror();
-      const email = normalizeEmail(currentUser?.email || mirror?.email);
+      const email = currentUser?.email || '';
 
       $('lblProfileBtn').textContent = t.profileBtn;
       $('dashLogoutBtn').textContent = t.logout;
@@ -2228,10 +2193,21 @@
     }
 
     async function syncAccountStatus() {
-      const { data } = await supabase.auth.getSession();
-      currentUser = data?.session?.user || null;
-      const mirror = readAuthMirror();
-      const email = normalizeEmail(currentUser?.email || mirror?.email);
+      const me = await api('/api/me').catch(() => null);
+      currentUser = me ? { id: me.uid, email: normalizeEmail(me.username) } : null;
+      const email = currentUser?.email || '';
+
+      if (me) {
+        // Another Pi account on this device must not inherit the old local data.
+        let owner = null;
+        try { owner = localStorage.getItem(OWNER_KEY); } catch (_) {}
+        if (owner && owner !== me.uid) {
+          try { localStorage.removeItem(KEY); localStorage.setItem(OWNER_KEY, me.uid); } catch (_) {}
+          window.location.reload();
+          return;
+        }
+        try { localStorage.setItem(OWNER_KEY, me.uid); } catch (_) {}
+      }
 
       if (currentUser && isDemoMode && !isDemoQueryRequested()) {
         isDemoMode = false;
@@ -2969,9 +2945,8 @@
 
     $('dashLogoutBtn').addEventListener('click', async () => {
       profileDropdownOpen = false;
-      await supabase.auth.signOut();
+      await api('/api/me', 'DELETE').catch(() => {});
       currentUser = null;
-      try { localStorage.removeItem(AUTH_KEY); } catch (_) {}
       window.location.href = 'index.html';
     });
 
@@ -3606,15 +3581,6 @@
     $('btnBar').addEventListener('click', () => { state.chartType = 'bar'; renderActiveSection(false); });
     $('btnPie').addEventListener('click', () => { state.chartType = 'pie'; renderActiveSection(false); });
     $('chartMetric').addEventListener('change', (e) => { state.chartMetric = e.target.value; renderActiveSection(false); });
-
-    supabase.auth.onAuthStateChange(async (_event, session) => {
-      currentUser = session?.user || null;
-      await syncAccountStatus();
-      if (currentUser && !isDemoMode) {
-        await loadProjectsCloud();
-        renderActiveSection(false);
-      }
-    });
 
     window.addEventListener('storage', (e) => {
       if (e.key === KEY && e.newValue && !isDemoMode) {

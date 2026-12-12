@@ -58,3 +58,7 @@ create policy own_lead on registered_users for all to authenticated
 -- New Supabase projects need explicit grants for the Data API.
 grant select, insert, update, delete on pi_users, payments, user_profiles to service_role;
 grant select, insert, update, delete on projects, registered_users to authenticated, service_role;
+
+-- Projects now belong to Pi users.
+alter table projects add column if not exists owner_uid text;
+alter table projects alter column user_id drop not null;
