@@ -506,7 +506,20 @@
         <p id="f3Desc">استقبال طلبات الاستشارات ومتابعة المناقشات والردود لكل مشروع بوضوح.</p>
       </article>
     </section>
+
+    <section class="card" style="margin-top:1.5rem;">
+      <h2>الدخول والاشتراك عبر Pi</h2>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="piLoginBtn">تسجيل الدخول بحساب Pi</button>
+        <button type="button" class="btn btn-soft" data-plan="standard" data-amount="1" disabled>Standard — 1 Test-Pi</button>
+        <button type="button" class="btn btn-soft" data-plan="pro" data-amount="3" disabled>Pro — 3 Test-Pi</button>
+      </div>
+      <div class="auth-msg" id="piMsg"></div>
+    </section>
   </main>
+
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <script src="pi-auth.js"></script>
 
   <script type="module">
     import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
