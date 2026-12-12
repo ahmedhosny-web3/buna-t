@@ -62,3 +62,6 @@ grant select, insert, update, delete on projects, registered_users to authentica
 -- Projects now belong to Pi users.
 alter table projects add column if not exists owner_uid text;
 alter table projects alter column user_id drop not null;
+
+-- Free trial starts at first sign-in.
+alter table pi_users add column if not exists trial_started_at timestamptz not null default now();

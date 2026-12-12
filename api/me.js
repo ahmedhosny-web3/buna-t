@@ -1,4 +1,5 @@
 // POST: verify Pi token, save user, start session. GET: who am I. DELETE: log out.
+import { getAccess } from '../lib/access.js';
 import { db, piUser, readBody } from '../lib/pi.js';
 import { endSession, readSession, startSession } from '../lib/session.js';
 
@@ -6,7 +7,8 @@ export default async function handler(req, res) {
   try {
     if (req.method === 'GET') {
       const s = readSession(req);
-      return s ? res.status(200).json(s) : res.status(401).json({ error: 'Not signed in' });
+      if (!s) return res.status(401).json({ error: 'Not signed in' });
+      return res.status(200).json({ ...s, access: await getAccess(s) });
     }
     if (req.method === 'DELETE') {
       endSession(res);
@@ -22,7 +24,7 @@ export default async function handler(req, res) {
       body: JSON.stringify({ ...user, last_login: new Date().toISOString() }),
     });
     startSession(res, user);
-    return res.status(200).json(user);
+    return res.status(200).json({ ...user, access: await getAccess(user) });
   } catch (err) {
     console.error('me:', err.message);
     return res.status(500).json({ error: 'Server error' });

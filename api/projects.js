@@ -1,4 +1,5 @@
 // The signed-in Pi user's projects. Every query is scoped to the session uid.
+import { getAccess } from '../lib/access.js';
 import { db, readBody } from '../lib/pi.js';
 import { readSession } from '../lib/session.js';
 
@@ -8,6 +9,9 @@ export default async function handler(req, res) {
   try {
     const session = readSession(req);
     if (!session) return res.status(401).json({ error: 'Not signed in' });
+    if (req.method !== 'GET' && !(await getAccess(session)).active) {
+      return res.status(402).json({ error: 'Subscription required' });
+    }
     const mine = `owner_uid=eq.${encodeURIComponent(session.uid)}`;
 
     if (req.method === 'GET') {
