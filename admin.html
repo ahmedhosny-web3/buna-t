@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>buna admin</title>
+  <style>
+    body { font-family: sans-serif; background:#f4f3fa; color:#13183b; margin:0; padding:1rem; }
+    main { max-width:640px; margin:0 auto; background:#fff; border:1px solid #dfd8f3; border-radius:1rem; padding:1.2rem; }
+    input, button { font-size:1rem; padding:.6rem; border-radius:.5rem; border:1px solid #cfc6ea; }
+    button { background:#562598; color:#fff; border:0; cursor:pointer; }
+    button:disabled { opacity:.5; }
+    li { display:flex; justify-content:space-between; align-items:center; gap:.5rem; padding:.5rem 0; border-bottom:1px solid #eee; }
+    #msg { margin-top:.8rem; min-height:1.4em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h2>إرسال Test-Pi (من التطبيق للمستخدم)</h2>
+    <p>0.1 Test-Pi لكل مستخدم. المطلوب 5 محافظ مختلفة.</p>
+    <input id="token" type="password" placeholder="ADMIN_TOKEN" autocomplete="off" />
+    <button id="load">عرض المستخدمين</button>
+    <ul id="list"></ul>
+    <div id="msg"></div>
+  </main>
+  <script>
+    const msg = document.getElementById('msg');
+    const list = document.getElementById('list');
+    const tokenEl = document.getElementById('token');
+    const call = (url, method, body) => fetch(url, {
+      method,
+      headers: { 'x-admin-token': tokenEl.value, 'Content-Type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined
+    }).then(async (r) => ({ ok: r.ok, data: await r.json().catch(() => ({})) }));
+
+    document.getElementById('load').addEventListener('click', async () => {
+      const { ok, data } = await call('/api/admin/users', 'GET');
+      if (!ok) { msg.textContent = 'الرمز غير صحيح أو خطأ في السيرفر'; return; }
+      msg.textContent = `${data.length} مستخدم`;
+      list.innerHTML = '';
+      data.forEach((u) => {
+        const li = document.createElement('li');
+        const name = document.createElement('span');
+        name.textContent = u.username;
+        const btn = document.createElement('button');
+        btn.textContent = 'أرسل 0.1';
+        btn.addEventListener('click', async () => {
+          btn.disabled = true; msg.textContent = 'جاري الإرسال...';
+          const r = await call('/api/admin/payout', 'POST', { uid: u.uid });
+          if (r.ok) { btn.textContent = 'تم ✓'; msg.textContent = `أُرسلت إلى ${r.data.username}`; }
+          else { btn.disabled = false; msg.textContent = `فشل: ${r.data.detail || r.data.error}`; }
+        });
+        li.append(name, btn); list.append(li);
+      });
+    });
+  </script>
+</body>
+</html>
